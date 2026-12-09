@@ -1,0 +1,34 @@
+{
+  "name": "sky-skills",
+  "owner": {
+    "name": "Sky Skills Marketplace maintainers",
+    "url": "https://github.com/akashtalole/Sky-Skills-Marketplace"
+  },
+  "metadata": {
+    "description": "Curated enterprise Agent Skills for Claude Code and GitHub Copilot.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "engineering-standards",
+      "source": "./plugins/engineering-standards",
+      "description": "Code review, commit message and secure coding standards for every engineering team.",
+      "category": "Engineering",
+      "tags": ["code-review", "git", "security", "standards"]
+    },
+    {
+      "name": "devops-toolkit",
+      "source": "./plugins/devops-toolkit",
+      "description": "Blameless incident postmortems and release notes generated from git history.",
+      "category": "DevOps",
+      "tags": ["incident", "sre", "release", "changelog"]
+    },
+    {
+      "name": "architecture-docs",
+      "source": "./plugins/architecture-docs",
+      "description": "Architecture Decision Records and REST API design reviews against enterprise guidelines.",
+      "category": "Architecture",
+      "tags": ["adr", "architecture", "api", "documentation"]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+# Reviews are requested from the owners below. Replace these with your teams, e.g.
+#   /plugins/devops-toolkit/   @your-org/sre
+# and enable "Require review from Code Owners" in the branch protection for main.
+
+# Marketplace maintainers own everything by default, including the catalog itself.
+*                                   @akashtalole
+/.claude-plugin/marketplace.json    @akashtalole
+/.github/                           @akashtalole
+/scripts/                           @akashtalole
+
+# Plugin owners (one line per plugin).
+/plugins/engineering-standards/     @akashtalole
+/plugins/devops-toolkit/            @akashtalole
+/plugins/architecture-docs/         @akashtalole

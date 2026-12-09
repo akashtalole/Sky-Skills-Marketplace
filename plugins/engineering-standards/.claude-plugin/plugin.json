@@ -1,0 +1,11 @@
+{
+  "name": "engineering-standards",
+  "displayName": "Engineering Standards",
+  "version": "1.0.0",
+  "description": "Code review, commit message and secure coding standards for every engineering team.",
+  "author": {
+    "name": "Platform Engineering"
+  },
+  "license": "Apache-2.0",
+  "keywords": ["code-review", "git", "security", "standards"]
+}

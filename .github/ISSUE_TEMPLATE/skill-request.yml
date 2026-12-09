@@ -1,0 +1,52 @@
+name: Skill request
+description: Propose a new skill, or a change to an existing one
+title: "[Skill]: "
+labels: ["skill-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Tell us what you want agents to do better. Requests with a clear owning team move fastest.
+  - type: input
+    id: name
+    attributes:
+      label: Proposed skill name
+      description: Lowercase letters, digits and hyphens, e.g. `dependency-upgrade`
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What should the skill do, and when should agents use it?
+      placeholder: "When someone asks to upgrade a dependency, the agent should read the changelog, ..."
+    validations:
+      required: true
+  - type: textarea
+    id: standard
+    attributes:
+      label: Standard or source material
+      description: Link the internal standard, template or runbook the skill should encode.
+  - type: dropdown
+    id: plugin
+    attributes:
+      label: Which plugin should it live in?
+      options:
+        - engineering-standards
+        - devops-toolkit
+        - architecture-docs
+        - New plugin
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: owner
+    attributes:
+      label: Owning team
+      description: Who will review and maintain it?
+  - type: checkboxes
+    id: agents
+    attributes:
+      label: Agents you use
+      options:
+        - label: Claude Code
+        - label: GitHub Copilot (CLI, VS Code or coding agent)

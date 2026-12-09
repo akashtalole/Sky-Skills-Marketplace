@@ -1,0 +1,77 @@
+name: Validate marketplace
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate marketplace
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: pip install -r scripts/requirements.txt
+
+      - name: Marketplace policy checks
+        run: python3 scripts/catalog.py validate --strict
+
+      - name: Changed plugins bump their version
+        if: github.event_name == 'pull_request'
+        run: python3 scripts/catalog.py check-versions --base "origin/${{ github.base_ref }}"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Official Claude Code plugin validation
+        run: |
+          npm install --global @anthropic-ai/claude-code
+          claude plugin validate .
+          for plugin in plugins/*/; do claude plugin validate "$plugin"; done
+
+      - name: Install script smoke test
+        run: |
+          bash -n scripts/install-skills.sh
+          scripts/install-skills.sh --list
+          scripts/install-skills.sh --dest "$RUNNER_TEMP/skills"
+          test -f "$RUNNER_TEMP/skills/code-review/SKILL.md"
+
+  site:
+    name: Build catalog site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate catalog pages
+        run: |
+          pip install -r scripts/requirements.txt
+          python3 scripts/catalog.py build-site --branch "${{ github.event.repository.default_branch }}"
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+          working-directory: docs
+
+      - name: Build with Jekyll
+        working-directory: docs
+        run: bundle exec jekyll build
+        env:
+          JEKYLL_ENV: production
