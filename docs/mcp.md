@@ -1,7 +1,7 @@
 ---
 title: MCP servers
 layout: default
-nav_order: 5
+nav_order: 6
 permalink: /mcp/
 description: "Pre-configured MCP servers for Azure, Azure DevOps, Terraform and GitHub: what they do, how they sign in, and how to govern them."
 ---

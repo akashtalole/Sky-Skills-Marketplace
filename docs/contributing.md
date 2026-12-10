@@ -1,7 +1,7 @@
 ---
 title: Publish a skill
 layout: default
-nav_order: 8
+nav_order: 9
 permalink: /contributing/
 description: "Author, test and publish a skill in the Sky Skills Marketplace."
 ---
@@ -33,6 +33,8 @@ plugins/
       <skill>/
         SKILL.md                       # frontmatter + instructions
         template.md, references/…      # optional supporting files
+catalog.yml                            # categories and persona kits
+scenarios.yml                          # end-to-end scenarios
 scripts/catalog.py                     # validate, scaffold, build the site
 scripts/install-skills.sh              # copy skills into skill folders
 docs/                                  # this site (Just the Docs)
@@ -156,7 +158,7 @@ make serve    # http://127.0.0.1:4000/Sky-Skills-Marketplace/
 | Check | Command |
 |:--|:--|
 | Official manifest validation | `claude plugin validate` on the marketplace and every first-party plugin |
-| Marketplace policy (names, frontmatter, limits, links, duplicates) | `python3 scripts/catalog.py validate --strict` |
+| Marketplace policy (names, frontmatter, limits, links, duplicates, persona and scenario references) | `python3 scripts/catalog.py validate --strict` |
 | Changed plugins bump their version | `python3 scripts/catalog.py check-versions --base origin/main` |
 | The catalog site builds | `make site` |
 
@@ -167,6 +169,20 @@ make serve    # http://127.0.0.1:4000/Sky-Skills-Marketplace/
 - When the pull request merges to `main`, the site rebuilds and publishes the new
   skill within minutes. Users with auto-update get the new plugin version
   automatically. Everyone else gets it at their next `/plugin marketplace update`.
+
+## Add a scenario
+
+[Scenarios]({{ '/scenarios/' | relative_url }}) live in
+[`scenarios.yml`](https://github.com/{{ site.data.catalog.repository | default: "akashtalole/Sky-Skills-Marketplace" }}/blob/main/scenarios.yml).
+Each one has a situation, goals, prerequisites, phases and the measures and guardrails that close it. Inside a phase:
+
+- `lead` is a persona id from `catalog.yml` (linked on the page) or a business role such as `Compliance analyst`.
+- Each step names a skill as `<plugin>:<skill>`, an example `prompt` and the `output` it produces.
+- `gate` is the evidence that has to exist before the next phase starts.
+
+Add the scenario to one `program` stage, then run `make validate`. Validation fails if a skill, persona, MCP plugin
+or related scenario doesn't exist, so a renamed upstream skill is caught in the weekly sync pull request rather than
+on the live site. Keep outcomes as measures to track, not claimed results, and use made-up organisations.
 
 ## Upstream (vendored) plugins
 

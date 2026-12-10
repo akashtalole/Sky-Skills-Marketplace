@@ -43,6 +43,7 @@ copilot plugin install terraform-platform@sky-skills
 git clone https://github.com/akashtalole/Sky-Skills-Marketplace.git
 cd Sky-Skills-Marketplace
 ./scripts/install-skills.sh --target copilot --persona devops            # one persona kit
+./scripts/install-skills.sh --target claude --scenario azure-landing-zone # one scenario's skills
 ./scripts/install-skills.sh --target repo --dest ../svc --tier first-party  # ../svc/.github/skills
 ```
 
@@ -62,6 +63,22 @@ brownfield journeys. See [Personas](https://akashtalole.github.io/Sky-Skills-Mar
 | Low-code maker & fusion team | `low-code-fusion`, the Power Platform plugins, `powercat-*`, `copilot-studio` |
 | Architect | `delivery-playbooks`, `architecture-docs`, `terraform-platform` |
 | Data & analytics | `fabric-skills`, `powerbi-authoring`, `azure-kusto-graph-skills` |
+
+## End-to-end scenarios
+
+[Scenarios](https://akashtalole.github.io/Sky-Skills-Marketplace/scenarios/) walk through real-world enterprise
+programmes phase by phase: who leads, the skill for each step, an example prompt, what you get back, and the gate
+before the next phase. They are defined in [`scenarios.yml`](scenarios.yml), and validation fails if any step
+points at a skill that doesn't exist.
+
+| Stage | Scenarios |
+|---|---|
+| Foundation | Azure landing zone and platform pipeline · Bring a click-ops estate under Terraform · Azure DevOps to GitHub Enterprise |
+| Secure delivery | Secure SDLC for a regulated team · New customer API from idea to production |
+| Modernise | Legacy .NET onto Azure · Retire InfoPath, Access and Nintex forms · Business Central quality gate |
+| Build with low-code, data and AI | Fusion-team inspection app · Microsoft Fabric analytics · Copilot Studio help-desk agent · Agent 365 AI teammate |
+| Run and optimise | Incident to blameless postmortem · Cut Azure spend without cutting reliability |
+| Industry outcomes | Bank regulatory change and KYC · Prior authorisation and denial appeals · Plant maintenance, quality and supply |
 
 ## First-party plugins
 
@@ -102,6 +119,7 @@ commit, licence, and the sources reviewed but not vendored.
 ```text
 .claude-plugin/marketplace.json     # marketplace manifest (Claude Code + Copilot CLI)
 catalog.yml                         # categories and persona kits (plugins, MCP, greenfield/brownfield steps)
+scenarios.yml                       # end-to-end scenarios: phases, steps (skill, prompt, output) and gates
 plugins/<plugin>/
   .claude-plugin/plugin.json        # name, version, owner, license
   .mcp.json                         # MCP servers, for plugins that start one
@@ -112,7 +130,7 @@ templates/skill/SKILL.md            # starting point for new skills
 scripts/catalog.py                  # validate, scaffold, check versions, generate site pages
 scripts/sync_upstream.py            # vendor and bump upstream plugins
 scripts/install-skills.sh           # copy skills into ~/.copilot/skills, .github/skills, ...
-docs/                               # Just the Docs site (catalog and persona pages generated at build time)
+docs/                               # Just the Docs site (catalog, persona and scenario pages generated at build time)
 .github/workflows/                  # validation on every PR, weekly upstream sync PR, Pages deployment
 ```
 

@@ -23,6 +23,7 @@ community, each with its source and licence recorded.
 {: .fs-6 .fw-300 }
 
 [Find your persona kit]({{ '/personas/' | relative_url }}){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
+[See end-to-end scenarios]({{ '/scenarios/' | relative_url }}){: .btn .fs-5 .mb-4 .mb-md-0 .mr-2 }
 [Browse the catalog]({{ '/catalog/' | relative_url }}){: .btn .fs-5 .mb-4 .mb-md-0 .mr-2 }
 [Install in 2 minutes]({{ '/install/' | relative_url }}){: .btn .fs-5 .mb-4 .mb-md-0 }
 </div>
@@ -35,6 +36,7 @@ community, each with its source and licence recorded.
   <div class="stat"><div class="stat-value">{{ catalog.stats.sources }}</div><div class="stat-label">Upstream sources</div></div>
   <div class="stat"><div class="stat-value">{{ catalog.stats.mcp_plugins }}</div><div class="stat-label">Plugins with MCP</div></div>
   <div class="stat"><div class="stat-value">{{ catalog.stats.personas }}</div><div class="stat-label">Persona kits</div></div>
+  <div class="stat"><div class="stat-value">{{ catalog.stats.scenarios }}</div><div class="stat-label">End-to-end scenarios</div></div>
 </div>
 
 ## Start with your persona
@@ -73,6 +75,28 @@ deployments onto governed pipelines, close identity gaps and plan the modernizat
 [Brownfield playbook]({{ '/playbooks/' | relative_url }}#brownfield)
   </div>
 </div>
+
+{% if catalog and catalog.scenarios.size > 0 %}
+## Real-world, end to end
+
+{{ catalog.stats.scenarios }} scenarios walk through a whole enterprise programme, from landing zone to industry
+agents. Every step names the skill, what to ask and the gate to pass, across {{ catalog.stats.scenario_steps }} guided steps.
+
+<ol class="program">
+{% for stage in catalog.program %}
+  <li class="program-stage">
+    <div class="program-head"><span class="program-num">{{ stage.number }}</span><span class="program-name">{{ stage.name }}</span></div>
+    <ul class="program-items">
+    {% for s in stage.scenarios %}
+      <li><a href="{{ s.url | relative_url }}"><span aria-hidden="true">{{ s.icon }}</span> {{ s.title }}</a></li>
+    {% endfor %}
+    </ul>
+  </li>
+{% endfor %}
+</ol>
+
+[Explore all scenarios]({{ '/scenarios/' | relative_url }}){: .btn .btn-outline }
+{% endif %}
 
 ## Quick start
 

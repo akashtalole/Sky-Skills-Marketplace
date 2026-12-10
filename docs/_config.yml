@@ -79,6 +79,10 @@ defaults:
       path: "personas"
     values:
       layout: default
+  - scope:
+      path: "scenarios"
+    values:
+      layout: default
 
 exclude:
   - Gemfile
