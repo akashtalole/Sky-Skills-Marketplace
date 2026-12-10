@@ -1,7 +1,7 @@
 ---
 title: Sources and licences
 layout: default
-nav_order: 9
+nav_order: 10
 permalink: /sources/
 description: "Where every vendored plugin comes from, the commit it is pinned to, its licence, and the official sources we link to instead of vendoring."
 ---

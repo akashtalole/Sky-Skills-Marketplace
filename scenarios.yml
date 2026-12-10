@@ -1,0 +1,2051 @@
+# End-to-end enterprise scenarios.
+#
+# scripts/catalog.py validates every reference in this file (skills, personas,
+# MCP plugins and related scenarios) and generates one page per scenario under
+# docs/scenarios/. Skills are referenced as <plugin>:<skill>. A phase `lead` is
+# either a persona id from catalog.yml (linked on the page) or a business role.
+#
+# Scenarios are reference designs, not case studies: outcomes are the measures
+# to track, not results anyone has reported.
+
+program:
+  - name: Foundation
+    description: Land the platform and move engineering onto governed tooling.
+    scenarios: [azure-landing-zone, terraform-brownfield-estate, ado-to-github-migration]
+  - name: Secure delivery
+    description: Make secure, evidenced delivery the default path for every team.
+    scenarios: [secure-sdlc-regulated, greenfield-api-service]
+  - name: Modernise
+    description: Move legacy applications and forms without stopping the business.
+    scenarios: [dotnet-app-modernization, forms-modernization, business-central-quality]
+  - name: Build with low-code, data and AI
+    description: Fusion teams, one data platform and agents with their own guardrails.
+    scenarios: [fusion-inspection-app, fabric-analytics-platform, helpdesk-agent, ai-teammate-agent365]
+  - name: Run and optimise
+    description: Operate reliably, learn from incidents and keep spend explained.
+    scenarios: [incident-to-postmortem, finops-azure-spend]
+  - name: Industry outcomes
+    description: Microsoft-built skills for regulated and operational work, rolled out safely.
+    scenarios: [fsi-regulatory-change, healthcare-revenue-cycle, manufacturing-operations]
+
+scenarios:
+  # ------------------------------------------------------------------ Foundation
+  - id: azure-landing-zone
+    title: Azure landing zone and platform pipeline from day zero
+    icon: "🏗️"
+    type: greenfield
+    industry: Cross-industry
+    personas: [architect, devops, security]
+    summary: >-
+      A platform team stands up a governed Azure landing zone in Terraform, with the Azure DevOps
+      project, repositories and approval pipeline defined as code, so application teams get a
+      subscription through a pull request instead of a ticket.
+    situation: >-
+      The company has signed its Azure agreement and the first three application teams want to move
+      in this quarter. There is a new Microsoft Entra tenant and an empty Azure DevOps organisation,
+      but no management groups, network or policy. Security will not allow production workloads until
+      guardrails exist, and the platform team has four engineers.
+    goals:
+      - Management groups, policy, connectivity and subscription vending in Terraform with Azure Verified Modules.
+      - The Azure DevOps project, repositories, branch policies and service connections managed as code.
+      - Every change planned on the pull request and applied from `main` after an approval.
+      - Application teams request a landing zone with a pull request, not a ticket.
+    prerequisites:
+      - Rights to create management groups and subscriptions, or a billing role for subscription vending.
+      - A project collection administrator to bootstrap Azure DevOps once.
+      - A storage account or HCP Terraform workspace for state.
+      - Workload identity federation allowed for Azure service connections.
+    mcp: [mcp-azure-devops, mcp-terraform, mcp-azure]
+    phases:
+      - name: Frame the platform
+        lead: architect
+        goal: Agree scope, quality attributes and the decisions that are expensive to change later.
+        steps:
+          - title: Run the kickoff
+            skill: delivery-playbooks:greenfield-kickoff
+            prompt: >-
+              We are building the Azure platform for three application teams this quarter and forty next
+              year. Run a greenfield kickoff: goals, quality attributes, constraints, risks and the first
+              decisions we need.
+            output: Kickoff brief, risk list and a decision backlog.
+          - title: Plan the landing zone
+            skill: azure:azure-enterprise-infra-planner
+            prompt: >-
+              Plan the landing zone: management group hierarchy, platform and application subscriptions,
+              hub-and-spoke networking in two regions, private DNS, and the policies we need for ISO 27001.
+            output: Infrastructure plan with address ranges and policy assignments.
+          - title: Record the decisions
+            skill: architecture-docs:adr
+            prompt: >-
+              Write ADRs for hub-and-spoke versus Virtual WAN, the Terraform state backend, and
+              subscription vending through pull requests.
+            output: Three ADRs in `docs/adr`, ready for the architecture board.
+        gate: The architecture board accepts the ADRs and the network plan.
+      - name: Set up the project as code
+        lead: devops
+        goal: Create the Azure DevOps project, repositories and policies before writing any infrastructure.
+        steps:
+          - title: Create the project
+            skill: azure-devops-platform:ado-project-as-code
+            prompt: >-
+              Create the platform project with Terraform: repos for landing-zone and modules, teams, area
+              paths, environments with approvals, and service connections that use workload identity
+              federation.
+            output: Terraform for the project, applied once by the bootstrap administrator.
+          - title: Protect main
+            skill: azure-devops-platform:ado-repo-governance
+            prompt: >-
+              Apply branch policies to `main` in every platform repo: two reviewers, linked work items,
+              build validation and required reviewers for `/modules`.
+            output: Branch policies as code and an audit of exceptions.
+          - title: Fill the backlog
+            skill: azure-devops-platform:ado-boards-planning
+            prompt: >-
+              Turn the infrastructure plan into epics, features and user stories with acceptance criteria
+              for the next three sprints.
+            output: A sprint-ready backlog in Azure Boards.
+        gate: "`main` is protected in every repo and no service connection holds a secret."
+      - name: Build the landing zone
+        lead: devops
+        goal: Write the platform in small, reviewed Terraform changes.
+        steps:
+          - title: Check provider and module versions
+            skill: mcp-terraform:terraform-mcp-research
+            prompt: >-
+              Find the current azurerm and alz provider versions and the inputs of the Azure Verified
+              Module pattern for the hub network.
+            output: Pinned versions and exact module inputs from the live registry.
+          - title: Generate the platform code
+            skill: terraform-platform:azure-landing-zone
+            prompt: >-
+              Generate Terraform for the management groups and policy (avm-ptn-alz), the connectivity hub
+              with Azure Firewall and private DNS, and a subscription-vending module.
+            output: Landing-zone code in small modules.
+          - title: Review against standards
+            skill: terraform-platform:terraform-azure-standards
+            prompt: >-
+              Review this branch against our Terraform standards: layout, version pinning, backend
+              authentication, naming, tagging and variables.
+            output: Review comments with exact fixes.
+        gate: Validate, format and lint pass, and the standards review has no blockers.
+      - name: Secure the design
+        lead: security
+        goal: Find exposure and excess privilege before anything reaches production.
+        steps:
+          - title: Review the IaC
+            skill: security-engineering:iac-security-review
+            prompt: >-
+              Review the landing-zone Terraform for public exposure, network isolation, Key Vault access,
+              diagnostic settings and privileged role assignments.
+            output: Findings with severity and the exact provider arguments to change.
+          - title: Review identities
+            skill: security-engineering:azure-identity-review
+            prompt: >-
+              Review the RBAC design: who holds Owner at which scope, PIM-eligible roles, break-glass
+              accounts and the pipeline identities.
+            output: Identity findings and a target role model.
+          - title: Threat-model subscription vending
+            skill: security-engineering:threat-model-stride
+            prompt: >-
+              Threat-model the subscription-vending flow from pull request to apply, including the
+              pipeline identity and the state file.
+            output: Data flow diagram, rated threats and mitigations.
+        gate: No high findings open, and the identity model is signed off.
+      - name: Ship through the pipeline
+        lead: devops
+        goal: Make the pipeline the only way to change the platform.
+        steps:
+          - title: Build the Terraform pipeline
+            skill: terraform-platform:terraform-ado-pipeline
+            prompt: >-
+              Build the pipeline: validate and scan, plan each environment on pull requests, publish the
+              saved plan, approve through the prod environment and apply from `main` only.
+            output: Pipeline YAML and environment checks.
+          - title: Harden the supply chain
+            skill: security-engineering:pipeline-supply-chain
+            prompt: >-
+              Harden the platform pipeline: pinned task versions, least-privilege service connections,
+              protected environments and plan integrity.
+            output: Hardening changes and a short control list for audit.
+          - title: Publish templates for application teams
+            skill: azure-devops-platform:ado-pipeline-templates
+            prompt: >-
+              Extract an extends template so application teams can plan and apply their own spokes with
+              the same checks.
+            output: A central templates repository that every pipeline extends.
+        gate: The first application landing zone is vended end to end through a pull request.
+      - name: Operate and prove compliance
+        lead: devops
+        goal: Hand over a platform that reports its own health and compliance.
+        steps:
+          - title: Check compliance
+            skill: azure:azure-compliance
+            prompt: >-
+              Run a compliance and best-practice assessment of the platform subscriptions and list what
+              fails, by severity.
+            output: A baseline compliance report.
+          - title: Inspect the live estate
+            skill: mcp-azure:azure-mcp-operations
+            prompt: >-
+              Using Azure MCP in read-only mode, confirm every subscription sits under the right management
+              group and has the required diagnostic settings.
+            output: Evidence for the operations handover.
+          - title: Publish release notes
+            skill: devops-toolkit:release-notes
+            prompt: Write release notes for platform v1.0 from the merged pull requests, for application teams.
+            output: Release notes and a changelog entry.
+        gate: The compliance baseline is recorded and operations accepts the runbook.
+    outcomes:
+      - Time from a landing-zone request to a ready subscription.
+      - Share of platform changes that went through the pipeline (aim for all of them).
+      - Policy compliance score per management group.
+      - Portal changes caught by drift detection.
+    guardrails:
+      - Only the pipeline identity can change production; people hold PIM-eligible roles.
+      - Azure MCP runs with `--read-only`; the agent proposes, the pipeline applies.
+      - State lives in a private, versioned storage account with Microsoft Entra ID authentication.
+      - Every apply needs an approval on the prod environment.
+    related: [terraform-brownfield-estate, greenfield-api-service, finops-azure-spend]
+
+  - id: terraform-brownfield-estate
+    title: Bring a click-ops Azure estate under Terraform
+    icon: "🔁"
+    type: brownfield
+    industry: Cross-industry
+    personas: [devops, architect, security]
+    summary: >-
+      An operations team takes over years of portal-built Azure resources, imports them into Terraform
+      without downtime, and switches on drift detection so the portal stops being the source of truth.
+    situation: >-
+      Thirty subscriptions were built by hand over five years. Nobody is sure what runs in production,
+      changes happen in the portal at night, and the last audit raised a finding for missing change
+      control. The team must bring the estate under Terraform without recreating anything and without
+      a change freeze.
+    goals:
+      - An inventory of every production resource with an owner.
+      - Critical workloads imported into Terraform with a plan that shows no changes.
+      - A nightly drift check that raises work items.
+      - Standing write access in the portal removed.
+    prerequisites:
+      - Reader on every subscription, and Contributor for the pipeline identity.
+      - Agreement from application owners on the import order.
+      - A state backend and an Azure DevOps project (see the landing-zone scenario).
+    mcp: [mcp-azure, mcp-terraform, mcp-azure-devops]
+    phases:
+      - name: Discover
+        lead: architect
+        goal: Know what exists, who owns it and what breaks if it changes.
+        steps:
+          - title: Onboard to the estate
+            skill: delivery-playbooks:brownfield-onboarding
+            prompt: >-
+              We have inherited 30 subscriptions built in the portal. Run a read-only onboarding:
+              resources, pipelines, identities, the risks, and what to stabilise first.
+            output: An onboarding report with a stabilisation list.
+          - title: Inventory resources
+            skill: azure:azure-resource-lookup
+            prompt: >-
+              List every resource in the production subscriptions by resource group, with type, location,
+              and the owner and cost-centre tags.
+            output: An inventory with ownership gaps highlighted.
+          - title: Map dependencies
+            skill: azure:azure-resource-visualizer
+            prompt: Draw the architecture of the payments resource groups, showing how the resources depend on each other.
+            output: A Mermaid diagram per resource group.
+        gate: Application owners confirm the inventory and agree the import order.
+      - name: Import without changes
+        lead: devops
+        goal: Generate Terraform that matches what is running, one workload at a time.
+        steps:
+          - title: Generate the import code
+            skill: terraform-platform:terraform-brownfield-import
+            prompt: >-
+              Bring the payments resource groups under Terraform with import blocks. The plan must show
+              zero changes before we merge.
+            output: Import blocks, generated configuration and a clean plan.
+          - title: Find what is still unmanaged
+            skill: terraform:terraform-search-import
+            prompt: >-
+              Search the production subscriptions for storage accounts and key vaults that no state file
+              manages yet, and bulk-import them.
+            output: A list of unmanaged resources with import configuration.
+          - title: Refactor into modules
+            skill: terraform:refactor-module
+            prompt: Refactor the generated payments code into reusable modules, with moved blocks so the plan stays clean.
+            output: Modules that other workloads can reuse.
+        gate: Every imported stack plans with no changes.
+      - name: Fix what the import revealed
+        lead: security
+        goal: Use the new code to find and fix risky live settings.
+        steps:
+          - title: Review the imported code
+            skill: security-engineering:iac-security-review
+            prompt: >-
+              Review the imported Terraform for the payments workload. These settings are live in
+              production, so rank the findings by risk.
+            output: Findings with the exact provider arguments to change.
+          - title: Write policy as code
+            skill: terraform:terraform-policy
+            prompt: >-
+              Write Terraform policies that block public storage accounts and resources without owner and
+              cost-centre tags, with tests.
+            output: Policy files and policy tests.
+          - title: Triage and plan fixes
+            skill: security-engineering:security-findings-triage
+            prompt: >-
+              Merge these IaC findings with the Defender for Cloud recommendations for the same
+              subscriptions, remove duplicates and rank the fixes.
+            output: A ranked fix list with owners.
+        gate: Every high finding has an owner and a date in the backlog.
+      - name: Detect drift
+        lead: devops
+        goal: Make the pipeline the only route to production, and catch anything else.
+        steps:
+          - title: Add plan, apply and drift checks
+            skill: terraform-platform:terraform-ado-pipeline
+            prompt: >-
+              Add a pipeline for the imported stacks: plan on pull requests, approved apply from `main`, and
+              a nightly plan that fails when it finds drift.
+            output: Pipeline YAML with a scheduled drift job.
+          - title: Raise drift as work
+            skill: mcp-azure-devops:ado-mcp-workflows
+            prompt: >-
+              The nightly drift job failed for the payments stack. Create a bug in the Platform area path
+              with the plan summary and assign it to the stack owner.
+            output: Drift tracked in Azure Boards.
+        gate: Two weeks of clean nightly drift checks.
+      - name: Close the door
+        lead: security
+        goal: Remove the access that made click-ops possible.
+        steps:
+          - title: Remove standing write access
+            skill: security-engineering:azure-identity-review
+            prompt: >-
+              List everyone with standing Contributor or Owner on the imported subscriptions and propose
+              PIM-eligible roles instead, keeping the break-glass accounts.
+            output: An access change plan for the identity team.
+          - title: Record the decision
+            skill: architecture-docs:adr
+            prompt: >-
+              Write an ADR that records Terraform as the source of truth for these subscriptions, the
+              drift process and the allowed exceptions.
+            output: A decision record to attach to the audit response.
+        gate: Portal changes need an emergency role, and the audit finding is closed.
+    outcomes:
+      - Share of production resources managed by Terraform.
+      - Drift events per week, trending to zero.
+      - Time to rebuild a workload from code in a test subscription.
+      - Standing Owner and Contributor assignments removed.
+    guardrails:
+      - Nothing is recreated; an import merges only when its plan shows no changes.
+      - Discovery uses Azure MCP in read-only mode.
+      - Break-glass accounts stay outside the PIM change and are tested.
+    related: [azure-landing-zone, finops-azure-spend, incident-to-postmortem]
+
+  - id: ado-to-github-migration
+    title: Move engineering from Azure DevOps to GitHub Enterprise
+    icon: "🚚"
+    type: brownfield
+    industry: Cross-industry
+    personas: [devops, developer, security]
+    summary: >-
+      A platform team migrates hundreds of repositories and their pipelines from Azure DevOps to GitHub
+      Enterprise Cloud in waves, with security controls on from the first day.
+    situation: >-
+      The company has standardised on GitHub Enterprise Cloud for Copilot and Advanced Security, but 400
+      repositories, 600 pipelines and the release process still live in Azure DevOps. Teams cannot stop
+      delivering during the move, and auditors expect branch protection and secret scanning on the first
+      day in GitHub.
+    goals:
+      - A wave plan that moves low-risk repositories first.
+      - Repositories and history migrated with GitHub Enterprise Importer.
+      - Pipelines converted to GitHub Actions with OIDC to Azure.
+      - Rulesets, code scanning, secret protection and Dependabot on before teams switch over.
+    prerequisites:
+      - GitHub Enterprise Cloud with GitHub Advanced Security.
+      - Owner on the GitHub organisation and project collection administrator in Azure DevOps.
+      - A pilot team willing to move first.
+    mcp: [mcp-azure-devops, mcp-github]
+    phases:
+      - name: Plan the waves
+        lead: devops
+        goal: Know what moves when, and what will not move at all.
+        steps:
+          - title: Plan the migration
+            skill: azure-devops-platform:ado-to-github-migration
+            prompt: >-
+              Plan our move from Azure DevOps to GitHub Enterprise Cloud: inventory, waves by risk, and what
+              to do with Boards, classic pipelines and service connections.
+            output: A migration plan with waves, owners and a rollback plan.
+          - title: Inventory the source
+            skill: mcp-azure-devops:ado-mcp-workflows
+            prompt: >-
+              List every project with its repositories, pipelines, last commit date and active
+              contributors, so we can find repositories nobody uses.
+            output: An inventory that drives the wave plan.
+        gate: Each wave has an owner, a date and a rollback plan.
+      - name: Prepare GitHub
+        lead: security
+        goal: Make the secure settings the default before the first repository arrives.
+        steps:
+          - title: Check rulesets and security settings
+            skill: mcp-github:github-mcp-workflows
+            prompt: >-
+              For the new organisation, check that a ruleset protects `main`, and list repositories where
+              code scanning, secret protection or Dependabot is off.
+            output: A gap list against the target settings.
+          - title: Set the Actions baseline
+            skill: security-engineering:pipeline-supply-chain
+            prompt: >-
+              Define our GitHub Actions baseline: allowed actions pinned to SHAs, read-only default token,
+              OIDC to Azure, and environments with required reviewers.
+            output: Organisation policy and a reusable workflow baseline.
+        gate: The organisation blocks unpinned actions and pushes that contain secrets.
+      - name: Move a pilot wave
+        lead: devops
+        goal: Prove the method with a real team.
+        steps:
+          - title: Migrate the repositories
+            skill: azure-devops-platform:ado-to-github-migration
+            prompt: >-
+              Run wave 1: migrate the six payments repositories with GitHub Enterprise Importer, keep the
+              Boards links working and lock the source repositories.
+            output: Migrated repositories and a migration log.
+          - title: Convert the Terraform pipelines
+            skill: terraform-platform:terraform-github-pipeline
+            prompt: >-
+              Convert the payments Terraform pipeline to GitHub Actions: plan on pull requests with a
+              comment, apply the saved plan from `main` through a protected environment.
+            output: A workflow that replaces the Azure Pipelines definition.
+          - title: Review the converted workflows
+            skill: engineering-standards:code-review
+            prompt: >-
+              Review the converted workflows in this pull request for correctness and for anything the
+              conversion dropped, such as approvals or variable groups.
+            output: Review comments before the team switches over.
+        gate: The pilot team ships a release from GitHub.
+      - name: Scale and decommission
+        lead: devops
+        goal: Repeat by wave and switch off what is no longer used.
+        steps:
+          - title: Triage the first alerts
+            skill: security-engineering:security-findings-triage
+            prompt: >-
+              Code scanning and Dependabot raised 900 alerts across waves 1 and 2. Remove duplicates, rank
+              by exploitability and propose a fix order per team.
+            output: A ranked backlog instead of an alert flood.
+          - title: Tell teams what changed
+            skill: devops-toolkit:release-notes
+            prompt: >-
+              Write the wave 2 change notes for developers: where code lives now, how to run pipelines,
+              and what to do with open pull requests.
+            output: Change notes for each wave.
+        gate: Source repositories are read-only and the old pipelines are disabled.
+    outcomes:
+      - Repositories migrated per wave against plan.
+      - Converted pipelines running green.
+      - Repositories with code scanning, secret protection and Dependabot on.
+      - Azure DevOps agents and licences retired.
+    guardrails:
+      - The GitHub MCP server uses read-only toolsets during inventory and triage.
+      - Source repositories become read-only at cutover; nothing is deleted during the migration.
+      - Secrets are replaced with OIDC trust or environment secrets, never copied in bulk.
+    related: [secure-sdlc-regulated, azure-landing-zone]
+
+  # ------------------------------------------------------------- Secure delivery
+  - id: secure-sdlc-regulated
+    title: Secure software delivery for a regulated product team
+    icon: "🛡️"
+    type: hybrid
+    industry: Financial services
+    personas: [security, developer, devops]
+    summary: >-
+      A bank's payments API team makes threat modelling, code scanning, secret protection, dependency
+      control and build provenance part of every release, with evidence ready for the regulator.
+    situation: >-
+      The payments API team releases every week from GitHub. A supervisory review asked for evidence
+      that each release was threat-modelled, scanned and built from reviewed code. Today the evidence is
+      put together by hand in spreadsheets, and hundreds of alerts sit untriaged. Security has two
+      engineers for twelve product teams, so the controls have to run themselves.
+    goals:
+      - A living threat model in the repository, updated with each significant change.
+      - Code scanning, secret protection and Dependabot required on every pull request.
+      - A build provenance attestation for every release artefact.
+      - Release evidence produced by the pipeline, not by hand.
+    prerequisites:
+      - GitHub Advanced Security (code security and secret protection).
+      - Azure subscriptions reachable from GitHub Actions with OIDC.
+    mcp: [mcp-github, mcp-azure]
+    phases:
+      - name: Model the threats
+        lead: security
+        goal: Agree what can go wrong before choosing controls.
+        steps:
+          - title: Threat-model the API
+            skill: security-engineering:threat-model-stride
+            prompt: >-
+              Threat-model the payments API: data flows from the mobile app through API Management to the
+              service and Azure SQL, trust boundaries, STRIDE threats rated by likelihood and impact, and
+              mitigations.
+            output: A Markdown threat model in the repository, with threats as backlog items.
+          - title: Review the API design
+            skill: architecture-docs:api-design-review
+            prompt: >-
+              Review the OpenAPI spec for the new refunds endpoint against our API guidelines, especially
+              authorisation, idempotency and error disclosure.
+            output: Design findings before any code is written.
+        gate: Every high-rated threat has a mitigation and an owner.
+      - name: Turn on the guardrails
+        lead: security
+        goal: Make scanning and secret protection required, not optional.
+        steps:
+          - title: Configure code scanning
+            skill: awesome-copilot-security:codeql
+            prompt: >-
+              Set up CodeQL for C# and JavaScript on the payments repositories with the security-extended
+              suite, and make it a required check.
+            output: A CodeQL workflow and ruleset changes.
+          - title: Configure secret protection
+            skill: awesome-copilot-security:secret-scanning
+            prompt: Turn on push protection and add custom patterns for our internal API keys and connection strings.
+            output: Secret scanning settings and custom patterns.
+          - title: Configure Dependabot
+            skill: awesome-copilot-security:dependabot
+            prompt: >-
+              Write `dependabot.yml` for NuGet, npm and GitHub Actions with grouped weekly updates and
+              security updates on.
+            output: "`dependabot.yml` with grouping rules."
+        gate: Pull requests cannot merge with failed scans or new secrets.
+      - name: Build it securely
+        lead: developer
+        goal: Catch issues while the code is being written.
+        steps:
+          - title: Secure coding review
+            skill: engineering-standards:secure-coding
+            prompt: >-
+              Review the refunds handler for OWASP Top 10 issues, especially broken access control and
+              injection, and propose fixes.
+            output: Findings with code fixes.
+          - title: Standard code review
+            skill: engineering-standards:code-review
+            prompt: >-
+              Review this pull request against our standard: correctness, tests, error handling, and
+              logging of payment data.
+            output: Review comments graded by severity.
+        gate: Two approvals, required checks green, and no open high findings.
+      - name: Prove the build
+        lead: devops
+        goal: Show where every artefact came from.
+        steps:
+          - title: Harden the release workflow
+            skill: security-engineering:pipeline-supply-chain
+            prompt: >-
+              Harden the release workflow: SHA-pinned actions, read-only default token, OIDC to Azure, an
+              SBOM, and a build provenance attestation for the container image.
+            output: Workflow changes and an attestation for each release.
+          - title: Check for workflow injection
+            skill: awesome-copilot-security:github-actions-hardening
+            prompt: >-
+              Review our workflows for script injection, unsafe `pull_request_target` use and over-broad
+              permissions.
+            output: Findings with fixed workflow snippets.
+        gate: Every release image has an attestation that verifies.
+      - name: Triage and report
+        lead: security
+        goal: Turn findings into decisions and evidence.
+        steps:
+          - title: Triage the backlog
+            skill: security-engineering:security-findings-triage
+            prompt: >-
+              Triage the 340 open code scanning and Dependabot alerts on the payments repositories: remove
+              duplicates, rank by exploitability and reachability, and draft dismissals with reasons for my
+              review.
+            output: A ranked fix list and draft dismissals for review.
+          - title: Record accepted risks
+            skill: architecture-docs:adr
+            prompt: >-
+              Record our decision to accept the risk of the legacy TLS endpoint until the partner migrates
+              next quarter, with compensating controls and an expiry date.
+            output: A risk acceptance with an expiry date.
+          - title: Write the release evidence
+            skill: devops-toolkit:release-notes
+            prompt: >-
+              Write release notes for v4.12 with a security section: threats addressed, scans passed, alerts
+              fixed and risks accepted.
+            output: Release notes that double as audit evidence.
+        gate: No critical alert is open past the agreed fix time.
+    outcomes:
+      - Median time to fix critical and high alerts.
+      - Releases with a verified provenance attestation.
+      - Secrets blocked by push protection.
+      - Hours spent assembling evidence for each release.
+    guardrails:
+      - The agent drafts alert dismissals; a security engineer approves each one.
+      - The GitHub MCP server uses read-only toolsets for triage.
+      - No production payment data in prompts; use synthetic examples.
+    related: [ado-to-github-migration, greenfield-api-service, fsi-regulatory-change]
+
+  - id: greenfield-api-service
+    title: New customer API from idea to production
+    icon: "✨"
+    type: greenfield
+    industry: Retail
+    personas: [developer, architect, devops, security]
+    summary: >-
+      A product team takes a new order-tracking API from a one-page brief to a monitored production
+      service on Azure Container Apps, with infrastructure, pipeline and threat model built in from the
+      first commit.
+    situation: >-
+      The digital team needs an order-tracking API for the mobile app before the holiday season. The
+      brief is one page, the team has two developers and a borrowed platform engineer. The company has a
+      landing zone and GitHub, but new services have taken months to reach production because security
+      and operations reviews happen at the end.
+    goals:
+      - A production-ready skeleton in the first week.
+      - Infrastructure as code and a pipeline from the first commit.
+      - Threat model and API review done before the first endpoint.
+      - Telemetry and a health check in place before launch.
+    prerequisites:
+      - An application landing zone (see the landing-zone scenario).
+      - A GitHub repository with OIDC trust to the target subscription.
+    mcp: [mcp-github, mcp-azure, mcp-terraform]
+    phases:
+      - name: Shape the service
+        lead: architect
+        goal: Decide the hosting model and the API contract, with reasons.
+        steps:
+          - title: Blueprint the service
+            skill: pro-code-delivery:greenfield-service-blueprint
+            prompt: >-
+              Blueprint an order-tracking API for the mobile app: 2,000 requests per second at peak, 99.9%
+              availability, reading from the order system's event stream. Pick the hosting model with
+              reasons and lay out the repository.
+            output: A service blueprint, repository layout and quality attributes.
+          - title: Review the API contract
+            skill: architecture-docs:api-design-review
+            prompt: Review this OpenAPI draft for the order-tracking API - naming, versioning, pagination, errors and caching headers.
+            output: Contract fixes before any code.
+          - title: Record the hosting decision
+            skill: architecture-docs:adr
+            prompt: Write the ADR for Azure Container Apps versus App Service for this API.
+            output: An ADR the team can point to later.
+        gate: The contract and the hosting decision are agreed.
+      - name: Design for threats
+        lead: security
+        goal: Build the mitigations in from the start.
+        steps:
+          - title: Threat-model the service
+            skill: security-engineering:threat-model-stride
+            prompt: >-
+              Threat-model the order-tracking API: the event stream consumer, the public endpoint behind
+              Front Door, and customer data in the cache.
+            output: Rated threats with mitigations to build in.
+        gate: Mitigations are in the first sprint's backlog.
+      - name: Build the skeleton
+        lead: developer
+        goal: Get a deployable service with infrastructure in the first week.
+        steps:
+          - title: Prepare the Azure project
+            skill: azure:azure-prepare
+            prompt: >-
+              Prepare this repository for Azure Container Apps with azd: Terraform infrastructure, a
+              Dockerfile, and managed identity to Event Hubs and Key Vault.
+            output: "`azure.yaml`, Terraform and a Dockerfile."
+          - title: Hold the infrastructure to standards
+            skill: terraform-platform:terraform-azure-standards
+            prompt: Review the generated Terraform against our standards before the first merge.
+            output: Fixes for naming, tags, version pinning and backend configuration.
+          - title: Add telemetry
+            skill: azure:appinsights-instrumentation
+            prompt: >-
+              Instrument the API with Application Insights through OpenTelemetry: requests, dependencies,
+              and a custom metric for tracking lookups.
+            output: Instrumentation code and configuration.
+        gate: The service runs locally and in a dev environment from `main`.
+      - name: Ship
+        lead: devops
+        goal: Release through a pipeline with checks, never by hand.
+        steps:
+          - title: Build the workflow
+            skill: terraform-platform:terraform-github-pipeline
+            prompt: >-
+              Create the GitHub Actions workflows: plan infrastructure on pull requests with a comment, and
+              apply the saved plan through staging and production environments with reviewers.
+            output: Workflows and environment protection rules.
+          - title: Validate before deploying
+            skill: azure:azure-validate
+            prompt: Validate the staging deployment - configuration, Terraform, role assignments and managed identity permissions.
+            output: A readiness report with blockers.
+          - title: Deploy to staging
+            skill: azure:azure-deploy
+            prompt: Deploy the prepared app to staging and report the endpoints and health.
+            output: A running staging deployment.
+        gate: Staging passes load and smoke tests.
+      - name: Launch and learn
+        lead: devops
+        goal: Know the service is healthy and improve it each sprint.
+        steps:
+          - title: Check health after launch
+            skill: azure-observability:assess-observability-health
+            prompt: >-
+              Assess the order-tracking API's health in the 48 hours after launch: failed requests,
+              dependency errors and latency.
+            output: A health summary with anything that needs attention.
+          - title: Run a Well-Architected review
+            skill: delivery-playbooks:well-architected-review
+            prompt: >-
+              Review the service against the five Well-Architected pillars using the code, the Terraform and
+              the first week of telemetry.
+            output: Prioritised improvements for the next sprints.
+        gate: The error budget is intact two weeks after launch.
+    outcomes:
+      - Lead time from brief to first production release.
+      - Deployment frequency and change failure rate.
+      - p95 latency against the target.
+      - Security findings found after launch versus before.
+    guardrails:
+      - Production changes go through the protected environment; no one deploys from a laptop.
+      - Managed identity everywhere; no connection strings in configuration.
+      - Azure MCP stays read-only; deployments run in the pipeline.
+    related: [azure-landing-zone, secure-sdlc-regulated, incident-to-postmortem]
+
+  # ------------------------------------------------------------------- Modernise
+  - id: dotnet-app-modernization
+    title: Modernise a legacy .NET application onto Azure
+    icon: "🚀"
+    type: brownfield
+    industry: Financial services
+    personas: [developer, architect, devops]
+    summary: >-
+      An insurer moves its claims application from ageing Windows servers to containers on Azure in safe
+      slices, starting with a test baseline and ending with the old servers switched off.
+    situation: >-
+      The claims application is a ten-year-old ASP.NET solution on Windows Server virtual machines in the
+      data centre. It has few tests, deployments take a weekend, and the servers leave support next year.
+      The business will not accept a big-bang rewrite, and claims handlers must not notice the move.
+    goals:
+      - A roadmap that slices the move into releasable steps.
+      - A test baseline that proves behaviour has not changed.
+      - Containers on Azure with a pipeline, telemetry and rollback.
+      - The data-centre servers decommissioned.
+    prerequisites:
+      - Source and build access for the whole solution.
+      - An application landing zone and a non-production copy of the database.
+    mcp: [mcp-azure, mcp-github, github-copilot-modernization]
+    phases:
+      - name: Assess
+        lead: architect
+        goal: Decide what to move, how, and in what order, from evidence.
+        steps:
+          - title: Assess the codebase
+            skill: pro-code-delivery:brownfield-codebase-assessment
+            prompt: >-
+              Assess the claims solution: architecture, framework and library versions with end-of-support
+              dates, build and test health, change hotspots and security debt.
+            output: An assessment with evidence and risks.
+          - title: Run the modernisation assessment
+            skill: github-copilot-modernization:assessment
+            prompt: Run a local modernisation assessment of the claims repository for a move to Azure.
+            output: Issues that block the move, by effort.
+          - title: Build the roadmap
+            skill: pro-code-delivery:modernization-roadmap
+            prompt: >-
+              Turn the assessments into a roadmap: rehost, replatform or refactor per component,
+              strangler-fig slices, and the release order.
+            output: A phased roadmap with releasable slices.
+        gate: The business accepts the slices and their order.
+      - name: Build a safety net
+        lead: developer
+        goal: Make behaviour changes visible before changing anything.
+        steps:
+          - title: Find untested code
+            skill: dotnet-test:find-untested-sources
+            prompt: List the source files in Claims.Core and Claims.Rules that have no matching tests.
+            output: Untested modules, ranked by how often they change.
+          - title: Freeze current behaviour
+            skill: github-copilot-modernization:create-test-baseline
+            prompt: Create a test baseline for the claims application so we can prove behaviour is unchanged after the move.
+            output: A baseline specification and tests.
+        gate: The baseline runs green against the current system.
+      - name: Upgrade and prepare for Azure
+        lead: developer
+        goal: Change the platform, not the behaviour.
+        steps:
+          - title: Plan the move to Azure
+            skill: github-copilot-modernization:create-modernization-plan
+            prompt: Create the plan to move the claims API to modern .NET on Azure Container Apps, with Azure SQL and Key Vault.
+            output: A modernisation plan with tasks.
+          - title: Fix vulnerable dependencies
+            skill: github-copilot-modernization:cve-remediation
+            prompt: Scan the claims solution's packages for known CVEs, upgrade to patched versions and rebuild.
+            output: Upgraded dependencies with a before-and-after scan.
+          - title: Prepare the deployment
+            skill: azure:azure-prepare
+            prompt: Prepare the upgraded claims API for Container Apps with azd - Terraform, a Dockerfile and managed identity to Azure SQL.
+            output: A deployment-ready project.
+        gate: The baseline tests pass on the upgraded build.
+      - name: Release in slices
+        lead: devops
+        goal: Move traffic a slice at a time with a rehearsed rollback.
+        steps:
+          - title: Validate the deployment
+            skill: azure:azure-validate
+            prompt: Validate the staging deployment of the claims API, including role assignments and managed identity access to Azure SQL.
+            output: A readiness report.
+          - title: Deploy to staging
+            skill: azure:azure-deploy
+            prompt: Deploy the claims API to staging and report the endpoints.
+            output: A running staging deployment.
+          - title: Verify behaviour
+            skill: github-copilot-modernization:verify-test-baseline
+            prompt: Run the post-migration tests from the frozen baseline against staging.
+            output: A pass or fail report against the baseline.
+        gate: The baseline passes in staging and rollback has been rehearsed.
+      - name: Cut over and switch off
+        lead: devops
+        goal: Run on Azure with confidence, then retire the old servers.
+        steps:
+          - title: Instrument the service
+            skill: azure:appinsights-instrumentation
+            prompt: Add Application Insights to the claims API with dependency tracking for Azure SQL and the document service.
+            output: Telemetry from the first request.
+          - title: Check health after cutover
+            skill: azure-observability:assess-observability-health
+            prompt: Assess the claims API's health for the first week on Azure and compare error rates with the old servers.
+            output: A health report for the decommission decision.
+          - title: Tell the business
+            skill: devops-toolkit:release-notes
+            prompt: Write release notes for claims handlers and the service desk about the move, the maintenance window and who to call.
+            output: Release notes for the business.
+        gate: Servers stay off for 30 days with no rollback, then are deleted.
+    outcomes:
+      - Deployment time, from a weekend to minutes.
+      - Behaviour differences caught by the baseline before release.
+      - Incidents during and after cutover.
+      - Data-centre servers retired.
+    guardrails:
+      - No slice ships unless the frozen baseline passes.
+      - Rollback is rehearsed before every traffic switch.
+      - Production data stays out of the agent's context; use the masked copy.
+    related: [greenfield-api-service, incident-to-postmortem, business-central-quality]
+
+  - id: forms-modernization
+    title: Retire InfoPath, Access and Nintex forms
+    icon: "📋"
+    type: brownfield
+    industry: Public sector
+    personas: [lowcode, architect]
+    summary: >-
+      A government agency moves hundreds of legacy forms and Access databases to Power Apps and Dataverse
+      in waves, with a decision for every form and clear communication for the staff who use them.
+    situation: >-
+      The agency runs 300 InfoPath forms on SharePoint, 40 Access databases on file shares and a set of
+      Nintex forms whose licence ends next year. InfoPath is out of support, several Access databases hold
+      personal data with no audit trail, and the small Power Platform team cannot rebuild everything by
+      hand.
+    goals:
+      - A decision for every form - migrate, merge, replace or retire.
+      - Forms rebuilt as canvas apps, and Access data moved to Dataverse.
+      - Old workflows replaced by reviewed cloud flows.
+      - Staff told what changes and when.
+    prerequisites:
+      - The `.xsn`, `.accdb` and Nintex export files.
+      - Managed Power Platform environments for development, test and production.
+    mcp: [canvas-apps, power-automate]
+    phases:
+      - name: Triage the portfolio
+        lead: architect
+        goal: Decide the fate of every form before migrating any.
+        steps:
+          - title: Discover the estate
+            skill: delivery-playbooks:brownfield-onboarding
+            prompt: >-
+              We need to retire 300 InfoPath forms, 40 Access databases and our Nintex forms. Plan a
+              read-only discovery: usage, owners, data sensitivity, and what to stabilise first.
+            output: A portfolio inventory with risks.
+          - title: Pick target patterns
+            skill: powercat-architecture-advisor:powercat-pp-architecture-advisor
+            prompt: >-
+              For each form type in this inventory, recommend a target: canvas app on SharePoint lists,
+              canvas or model-driven app on Dataverse, or retire.
+            output: Target patterns and a wave plan.
+        gate: Every form has a decision and an owner.
+      - name: Move the data
+        lead: lowcode
+        goal: Get records into Dataverse with security and audit.
+        steps:
+          - title: Migrate Access databases
+            skill: powercat-migration-factory:powercat-accessmigration
+            prompt: >-
+              Migrate the Grants Tracking Access database to Dataverse with a model-driven app, keeping the
+              lookups and validation rules.
+            output: Dataverse tables and a model-driven app.
+          - title: Move app data to Dataverse
+            skill: powercat-migration-factory:migrate-to-dataverse
+            prompt: Replace the SharePoint list calls in the Permit Request canvas app with the equivalent Dataverse tables.
+            output: Updated Power Fx that uses Dataverse.
+        gate: Migrated data reconciles with the source.
+      - name: Rebuild the forms
+        lead: lowcode
+        goal: Keep the rules people rely on, lose the technology.
+        steps:
+          - title: Convert InfoPath forms
+            skill: powercat-migration-factory:infopath-to-canvas
+            prompt: Convert the Travel Request InfoPath form to a canvas app, keeping its rules, views and validation.
+            output: A canvas app that matches the form.
+          - title: Convert Nintex forms
+            skill: powercat-migration-factory:powercat-nintex-form-to-canvas
+            prompt: Convert the Nintex Leave Request form to a canvas app.
+            output: A canvas app with the same fields and rules.
+          - title: Replace the workflows
+            skill: power-automate:create-flow
+            prompt: >-
+              Create the approval flow for travel requests: line manager first, then finance above £1,000,
+              with a reminder after two days.
+            output: A cloud flow in the solution.
+        gate: Form owners sign off each app in test.
+      - name: Review and release
+        lead: lowcode
+        goal: Ship each wave as managed solutions under governance.
+        steps:
+          - title: Review the flows
+            skill: powercat-overflow:powercat-overflow
+            prompt: Review every cloud flow in the wave 1 solution export against Microsoft's guidelines.
+            output: Findings with fixes.
+          - title: Release through ALM
+            skill: low-code-fusion:power-platform-alm
+            prompt: Deploy the wave 1 solution as managed to test and production through pipelines with approvals.
+            output: Pipelines and a release record.
+          - title: Apply governance
+            skill: low-code-fusion:power-platform-governance
+            prompt: >-
+              Apply DLP policies and Managed Environment rules to the forms environments, and set up maker
+              onboarding for the form owners.
+            output: Governance settings and a maker guide.
+        gate: Each wave is deployed as managed solutions.
+      - name: Bring people along
+        lead: lowcode
+        goal: Make sure staff use the new apps, and switch off the old forms.
+        steps:
+          - title: Write the change pack
+            skill: sharepoint-skills:change-communication-pack
+            prompt: >-
+              Write the change pack for wave 1: an announcement, a service desk FAQ and a SharePoint news
+              post about the new travel and leave apps.
+            output: Communications ready to publish.
+        gate: Old forms become read-only after 30 days, then are archived.
+    outcomes:
+      - Forms retired per wave.
+      - Personal data moved out of unaudited Access files.
+      - Time to approve a request.
+      - Service desk tickets about forms.
+    guardrails:
+      - Personal data moves only into environments with DLP and auditing on.
+      - Original files stay read-only until their retention period ends.
+      - Makers build in development; test and production receive managed solutions only.
+    related: [fusion-inspection-app, helpdesk-agent]
+
+  - id: business-central-quality
+    title: Quality gate for Business Central extensions
+    icon: "🧾"
+    type: brownfield
+    industry: Professional services
+    personas: [developer, devops]
+    summary: >-
+      A Business Central partner adds cited AL guidance to planning, rule-based AL review to every pull
+      request and one shared pipeline, so update waves stop breaking customer extensions.
+    situation: >-
+      A Microsoft partner maintains 25 AL extensions for wholesale customers on Business Central online.
+      Each major update breaks a few customisations, review quality depends on which senior developer is
+      free, and new developers repeat the same mistakes with events and permissions.
+    goals:
+      - Plans checked against BCQuality guidance before coding.
+      - Every pull request reviewed with BCQuality's rules.
+      - One pipeline template for all extensions.
+      - Release notes customers can read.
+    prerequisites:
+      - PowerShell 7 for the BCQuality tools.
+      - The AL extensions in Azure Repos.
+    mcp: [mcp-azure-devops]
+    phases:
+      - name: Plan the change
+        lead: developer
+        goal: Apply known guidance before writing code.
+        steps:
+          - title: Enrich the plan
+            skill: bcquality:al-plan-guidance
+            prompt: >-
+              Here is our plan to add consignment stock to the warehouse extension. Add the BCQuality
+              guidance that applies before we start.
+            output: The plan with cited guidance.
+          - title: Answer design questions
+            skill: bcquality:al-knowledge
+            prompt: What is the right way to extend posting in Business Central without changing base app code? Cite the articles.
+            output: An answer with exact citations.
+        gate: The plan names the events and permissions it will use.
+      - name: Review every change
+        lead: developer
+        goal: Consistent reviews, whoever is on the rota.
+        steps:
+          - title: AL code review
+            skill: bcquality:al-code-review
+            prompt: Review this pull request in the warehouse extension with BCQuality's rules.
+            output: Findings with rule references.
+          - title: General code review
+            skill: engineering-standards:code-review
+            prompt: Review the same pull request for tests, naming and maintainability against our standard.
+            output: Review comments graded by severity.
+        gate: No blocking findings at merge.
+      - name: Standardise the pipeline
+        lead: devops
+        goal: Every extension builds, tests and is reviewed the same way.
+        steps:
+          - title: Template the pipeline
+            skill: azure-devops-platform:ado-pipeline-templates
+            prompt: >-
+              Create an extends template for AL extensions: compile, run tests in a container, run the AL
+              review on pull requests and publish the app artefact.
+            output: A pipeline template that all 25 extensions use.
+          - title: Govern the repositories
+            skill: azure-devops-platform:ado-repo-governance
+            prompt: >-
+              Apply branch policies to every extension repository: a required build, one reviewer from the
+              BC leads, and linked work items.
+            output: Policies and an audit of exceptions.
+        gate: All extensions build from the template.
+      - name: Release
+        lead: devops
+        goal: Ship with notes customers understand, ahead of each update.
+        steps:
+          - title: Check the sprint
+            skill: azure-devops:boards-team-active-work
+            prompt: Show the BC team's active work for this sprint, and anything blocked by the next Business Central update.
+            output: A sprint status summary.
+          - title: Write release notes
+            skill: devops-toolkit:release-notes
+            prompt: Write customer-facing release notes for warehouse extension 3.4 from the merged pull requests.
+            output: Release notes for customers.
+        gate: Extensions are tested against the next update's preview before it ships.
+    outcomes:
+      - Extensions broken by a Business Central update.
+      - Review findings per pull request, trending down.
+      - Time for a new developer's first merged change.
+      - Extensions on the shared pipeline template.
+    guardrails:
+      - BCQuality guidance is cited; developers check the citation before applying it.
+      - Customer data from production tenants never goes into prompts.
+    related: [dotnet-app-modernization, secure-sdlc-regulated]
+
+  # ------------------------------------------------- Build with low-code, data and AI
+  - id: fusion-inspection-app
+    title: Plant inspection app built by a fusion team
+    icon: "🧩"
+    type: greenfield
+    industry: Manufacturing
+    personas: [lowcode, developer, architect]
+    summary: >-
+      Makers and a pro developer replace paper safety inspections with a Dataverse-based Power Apps
+      solution, flows and pipelines, inside managed environments that IT can support.
+    situation: >-
+      Safety inspections across six plants are done on paper and typed into Excel at the end of the
+      week, so critical findings wait days for action. Two plant engineers can build in Power Apps and IT
+      can spare one .NET developer. IT will only support the app if it follows the company's ALM and data
+      policies.
+    goals:
+      - Inspectors record findings on a tablet, including offline.
+      - Critical findings raise a work order and alert the supervisor within minutes.
+      - Data in Dataverse with role-based security.
+      - Managed solutions deployed through pipelines with approvals.
+    prerequisites:
+      - Power Apps and Dataverse licences for inspectors and makers.
+      - Development, test and production environments, or the rights to create them.
+    mcp: [canvas-apps, model-apps, power-automate]
+    phases:
+      - name: Shape the solution
+        lead: architect
+        goal: Choose the right mix of low-code and pro-code before building.
+        steps:
+          - title: Choose the architecture
+            skill: powercat-architecture-advisor:powercat-pp-architecture-advisor
+            prompt: >-
+              Design a solution for plant safety inspections: offline tablet use, photos, six plants, and
+              critical findings that create work orders. Recommend app types, data and integration, with the
+              licensing impact.
+            output: A recommended architecture with trade-offs.
+          - title: Agree the fusion split
+            skill: low-code-fusion:fusion-team-delivery
+            prompt: >-
+              Two makers and one .NET developer will build this. Decide what is low-code and what is
+              pro-code, the seams between them, and the definition of done.
+            output: A working agreement and an owner for each part.
+        gate: IT approves the architecture and licensing.
+      - name: Set up governed environments
+        lead: lowcode
+        goal: Give makers a safe place to build.
+        steps:
+          - title: Design environments and DLP
+            skill: low-code-fusion:power-platform-governance
+            prompt: >-
+              Set up Managed Environments for development, test and production for the inspections app, with
+              a DLP policy that allows only Dataverse, Teams and our work-order connector.
+            output: Environment and DLP design.
+          - title: Create the solution
+            skill: dataverse:dv-solution
+            prompt: Create the Inspections solution with our publisher prefix in the development environment.
+            output: A solution ready for components.
+        gate: Security approves the DLP policy.
+      - name: Model the data
+        lead: lowcode
+        goal: A data model the plants agree on, secured by plant.
+        steps:
+          - title: Create the tables
+            skill: dataverse:dv-metadata
+            prompt: Create tables Site, Asset, Inspection and Finding with relationships, a severity choice and required columns.
+            output: The data model in the solution.
+          - title: Secure the data
+            skill: dataverse:dv-security
+            prompt: Create security roles for inspector, supervisor and auditor, scoped by plant business unit.
+            output: Roles and business units.
+        gate: Plant leads review the data model.
+      - name: Build the apps and flows
+        lead: lowcode
+        goal: Apps that work on the shop floor and a flow that acts on critical findings.
+        steps:
+          - title: Build the inspector app
+            skill: canvas-apps:canvas-app
+            prompt: >-
+              Build a tablet canvas app for inspectors: pick a site and asset, run the checklist, add
+              findings with photos, and work offline with sync.
+            output: The canvas app in the solution.
+          - title: Build the supervisor app
+            skill: model-apps:app-builder
+            prompt: Build a model-driven app for supervisors to review findings by plant and severity, with a dashboard.
+            output: A model-driven app.
+          - title: Automate critical findings
+            skill: power-automate:build-flow
+            prompt: >-
+              When a Finding with severity Critical is created, create a work order through the maintenance
+              connector and post an adaptive card to the plant supervisor in Teams.
+            output: A cloud flow in the solution.
+        gate: Plant leads accept the apps in test.
+      - name: Review and release
+        lead: developer
+        goal: Ship like any other enterprise application.
+        steps:
+          - title: Review the flows
+            skill: powercat-overflow:powercat-overflow
+            prompt: Review every cloud flow in the Inspections solution export against Microsoft's guidelines.
+            output: Findings with fixes.
+          - title: Set up ALM
+            skill: low-code-fusion:power-platform-alm
+            prompt: >-
+              Put the unpacked solution in Azure Repos and build pipelines that deploy managed to test and
+              production, with approvals and environment variables.
+            output: Pipelines and a branching model.
+          - title: Share the pipeline
+            skill: azure-devops-platform:ado-pipeline-templates
+            prompt: Make the Power Platform deployment an extends template so the next maker team can reuse it.
+            output: A reusable pipeline template.
+        gate: The managed solution reaches production through the pipeline, never by hand.
+    outcomes:
+      - Time from a critical finding to a work order.
+      - Inspections recorded on tablets instead of paper.
+      - Releases deployed through the pipeline.
+      - Active inspectors per plant.
+    guardrails:
+      - Makers build in development; test and production receive managed solutions from the pipeline.
+      - DLP keeps business data away from personal or unapproved connectors.
+      - Photos and findings stay in Dataverse with roles scoped by plant.
+    related: [forms-modernization, manufacturing-operations, helpdesk-agent]
+
+  - id: fabric-analytics-platform
+    title: Unified analytics on Microsoft Fabric
+    icon: "📊"
+    type: hybrid
+    industry: Retail
+    personas: [data, architect, devops]
+    summary: >-
+      A retailer consolidates Synapse, scattered pipelines and conflicting Power BI reports into one
+      Fabric medallion platform with Git integration, deployment pipelines and a certified revenue model.
+    situation: >-
+      Sales, stock and loyalty data flow through a Synapse dedicated SQL pool, Data Factory pipelines and
+      dozens of Power BI datasets that disagree about revenue. Month-end reporting takes four days of
+      reconciliation and nobody can say which report is right. The data team wants one platform with
+      promotion between environments and clear ownership.
+    goals:
+      - Bronze, silver and gold layers for sales, stock and loyalty.
+      - Synapse workloads and pipelines migrated to Fabric.
+      - One certified semantic model for revenue.
+      - Changes promoted through Git and deployment pipelines.
+    prerequisites:
+      - A Fabric capacity and workspace admin rights.
+      - Access to the Synapse workspace and the source systems.
+    mcp: [fabric-skills, powerbi-authoring]
+    phases:
+      - name: Plan and size
+        lead: architect
+        goal: Know the cost and the shape before building.
+        steps:
+          - title: Estimate capacity
+            skill: fabric-skills:e2e-fabric-cost-estimation
+            prompt: >-
+              Profile our Synapse Spark, dedicated SQL and Power BI workloads and recommend a Fabric capacity
+              SKU, comparing reserved and pay-as-you-go.
+            output: A SKU recommendation and cost comparison.
+          - title: Decide the platform shape
+            skill: architecture-docs:adr
+            prompt: >-
+              Write ADRs for lakehouse versus warehouse for the gold layer, and for one workspace per domain
+              versus one per layer.
+            output: Two ADRs.
+        gate: The capacity budget is approved.
+      - name: Build the medallion
+        lead: data
+        goal: One trusted path from source to gold.
+        steps:
+          - title: Design bronze, silver and gold
+            skill: fabric-skills:e2e-medallion-architecture
+            prompt: >-
+              Plan and build a medallion platform for sales, stock and loyalty: ingestion, PySpark
+              transformations, Delta tables and orchestration.
+            output: Lakehouses, notebooks and pipelines.
+          - title: Migrate Synapse
+            skill: fabric-skills:synapse-migration
+            prompt: >-
+              Convert the Synapse workspace: Spark notebooks, lake databases, and the dedicated pool's schema
+              and procedures to a Fabric warehouse.
+            output: Migrated items and a conversion report.
+          - title: Migrate the pipelines
+            skill: fabric-skills:pipeline-migration
+            prompt: Migrate the Synapse Data Factory pipelines to Fabric Data Factory.
+            output: Fabric pipelines with connections.
+        gate: Gold tables reconcile with the finance ledger.
+      - name: Model and report
+        lead: data
+        goal: One version of revenue.
+        steps:
+          - title: Build the semantic model
+            skill: fabric-skills:semantic-model-authoring
+            prompt: Create the Revenue semantic model on the gold layer with the agreed measures, and run a best-practice review.
+            output: A semantic model ready for certification.
+          - title: Rebuild the reports
+            skill: powerbi-authoring:powerbi-report-cli
+            prompt: Rebuild the weekly trading report on the Revenue model, with pages for region, store and category.
+            output: A report in source control.
+        gate: Finance certifies the Revenue model.
+      - name: Promote with ALM
+        lead: devops
+        goal: Changes reach production only through Git and pipelines.
+        steps:
+          - title: Connect to Git
+            skill: fabric-skills:git-integration-operations-cli
+            prompt: Connect the development workspaces to the analytics repository in Azure DevOps and commit the current state.
+            output: Workspaces under source control.
+          - title: Set up deployment pipelines
+            skill: fabric-skills:deployment-pipelines-authoring-cli
+            prompt: Create a deployment pipeline with development, test and production stages, and assign the workspaces.
+            output: A deployment pipeline with rules.
+        gate: Production changes arrive only through the deployment pipeline.
+      - name: Govern
+        lead: data
+        goal: Every important item has an owner and the right restrictions.
+        steps:
+          - title: Apply governance policies
+            skill: fabric-skills:fabric-policies-cli
+            prompt: Review our Fabric governance policies and propose ones that restrict export of loyalty data.
+            output: Policy changes for approval.
+          - title: Curate the catalogue
+            skill: fabric-skills:onelake-catalog-cli
+            prompt: Audit the OneLake catalogue for items without an owner or endorsement and list them by workspace.
+            output: A catalogue clean-up list.
+        gate: Every gold item has an owner and an endorsement.
+    outcomes:
+      - Days to close month-end reporting.
+      - Revenue datasets in use (aim for one).
+      - Capacity utilisation against the budget.
+      - Failed pipeline runs per week.
+    guardrails:
+      - Loyalty data with personal information stays in governed workspaces with restricted export.
+      - Production changes go through Git and deployment pipelines only.
+      - The agent reads data through least-privilege workspace roles, never as a tenant admin.
+    related: [finops-azure-spend, fusion-inspection-app]
+
+  - id: helpdesk-agent
+    title: Employee help-desk agent in Copilot Studio
+    icon: "🤖"
+    type: greenfield
+    industry: Cross-industry
+    personas: [lowcode, security, developer]
+    summary: >-
+      IT and HR build a help-desk agent for Teams and Microsoft 365 Copilot that answers from curated
+      SharePoint knowledge, raises tickets through a flow, and passes evaluation and a security review
+      before launch.
+    situation: >-
+      The service desk handles 6,000 tickets a month, and about a third are how-to questions already
+      answered somewhere in SharePoint. The answers are spread across sites with stale pages and broad
+      permissions. Leadership wants an agent in Teams, but security will not approve one that can surface
+      overshared documents.
+    goals:
+      - An agent that answers IT and HR how-to questions with citations.
+      - A ticket raised from the conversation when the agent cannot help.
+      - Knowledge cleaned up and oversharing fixed before grounding.
+      - Evaluation results above an agreed bar before launch.
+    prerequisites:
+      - A Copilot Studio environment and licences.
+      - Owners for the IT and HR SharePoint sites.
+      - An empty agent created in Copilot Studio, to clone.
+    mcp: [power-automate]
+    phases:
+      - name: Design the agent
+        lead: lowcode
+        goal: Agree scope, success measures and controls up front.
+        steps:
+          - title: Design for the enterprise
+            skill: low-code-fusion:copilot-studio-enterprise
+            prompt: >-
+              Design an IT and HR help-desk agent for Teams: scope, success measures, generative versus
+              topic orchestration, knowledge with permissions, the ticketing tool, authentication and
+              channels.
+            output: An agent design with success measures.
+          - title: Threat-model the agent
+            skill: security-engineering:threat-model-stride
+            prompt: >-
+              Threat-model the help-desk agent: prompt injection through SharePoint pages, data exposure
+              through answers, and misuse of the ticketing action.
+            output: Threats and the controls to build in.
+        gate: Security agrees the controls.
+      - name: Prepare the knowledge
+        lead: lowcode
+        goal: Ground the agent only on current, correctly shared content.
+        steps:
+          - title: Assess knowledge readiness
+            skill: sharepoint-skills:knowledge-readiness-advisor
+            prompt: Assess the IT Help and HR Policies sites as agent knowledge - currency, clarity, duplicates and ownership.
+            output: A readiness report with pages to fix or retire.
+          - title: Find oversharing
+            skill: sharepoint-skills:permission-report
+            prompt: Report who has access to the HR Policies site and its libraries, including sharing links and guests.
+            output: A permission report for the site owner.
+          - title: Fix the metadata
+            skill: sharepoint-skills:metadata-completeness-auditor
+            prompt: Audit the IT Help library for missing owner, review date and audience values.
+            output: Items to fix, grouped by owner.
+        gate: Site owners fix oversharing and retire stale pages.
+      - name: Build
+        lead: lowcode
+        goal: Build the agent as source files you can review.
+        steps:
+          - title: Clone the agent
+            skill: copilot-studio:clone-agent
+            prompt: Clone the Help Desk agent from the IT Services environment into this folder.
+            output: Agent YAML files on disk.
+          - title: Add knowledge
+            skill: copilot-studio:add-knowledge
+            prompt: Add the IT Help and HR Policies SharePoint sites as knowledge sources.
+            output: Knowledge sources in the agent.
+          - title: Add a topic
+            skill: copilot-studio:new-topic
+            prompt: Create a topic for resetting multi-factor authentication that checks the user's identity and links to the self-service page.
+            output: A topic YAML file.
+          - title: Build the ticket flow
+            skill: power-automate:build-flow
+            prompt: >-
+              Build a flow the agent can call to create a service desk ticket with the conversation summary,
+              the category and the user's details.
+            output: A flow the agent calls as a tool.
+          - title: Validate
+            skill: copilot-studio:validate
+            prompt: Validate the agent files before I push them.
+            output: Diagnostics to fix before publishing.
+        gate: The agent validates and pushes cleanly.
+      - name: Evaluate
+        lead: lowcode
+        goal: Prove answer quality with evidence, not demos.
+        steps:
+          - title: Create a test set
+            skill: copilot-studio:create-eval-set
+            prompt: Create an evaluation set of 80 questions from real ticket categories, including questions the agent must refuse.
+            output: A test set CSV.
+          - title: Run the evaluation
+            skill: copilot-studio:run-eval
+            prompt: Run the help-desk test set against the draft agent and summarise the pass rates.
+            output: Evaluation results.
+          - title: Analyse the failures
+            skill: copilot-studio:analyze-evals
+            prompt: Analyse the failed cases and suggest fixes to instructions, topics or knowledge.
+            output: A fix list.
+        gate: Answer quality meets the bar agreed in design.
+      - name: Govern and launch
+        lead: security
+        goal: Launch inside the tenant's rules.
+        steps:
+          - title: Check tenant governance
+            skill: low-code-fusion:power-platform-governance
+            prompt: Check the environment's DLP, sharing limits and authentication settings for the help-desk agent before publishing.
+            output: A pass, or a list of changes.
+          - title: Release through ALM
+            skill: low-code-fusion:power-platform-alm
+            prompt: Move the agent's solution from development to production with a pipeline and approvals.
+            output: The agent in production as a managed solution.
+        gate: Security and the service desk manager sign off.
+    outcomes:
+      - Tickets resolved by the agent without a person.
+      - Evaluation pass rate for each release.
+      - Conversations escalated to a person.
+      - Time to update a knowledge article.
+    guardrails:
+      - Answers respect the user's own permissions; fix oversharing before grounding, not after.
+      - Every change runs the evaluation set before production.
+      - The ticket action uses the signed-in user's identity, never a shared account.
+    related: [ai-teammate-agent365, forms-modernization, fusion-inspection-app]
+
+  - id: ai-teammate-agent365
+    title: Pro-code AI teammate governed with Agent 365
+    icon: "🧠"
+    type: greenfield
+    industry: Professional services
+    personas: [developer, security, architect]
+    summary: >-
+      A consultancy's engineers build a staffing agent on Microsoft Foundry and register it as an Agent
+      365 AI teammate with its own Entra identity, Work IQ tools, Purview DLP and telemetry, tested before
+      rollout.
+    situation: >-
+      Staffing managers spend hours matching consultants to new engagements across spreadsheets, CVs and
+      calendars. The engineering team has a Python prototype on Microsoft Foundry, but the CISO will not
+      let an agent touch Microsoft 365 data without its own identity, data loss prevention and audit.
+    goals:
+      - The agent registered as an AI teammate with its own identity.
+      - Microsoft 365 context through Work IQ tools, not broad Graph permissions.
+      - Sensitive prompts blocked by Purview DLP, and every action audited.
+      - Traces and metrics in the observability stack.
+    prerequisites:
+      - A Microsoft Foundry project and an Azure subscription.
+      - Agent 365 enabled in the tenant, and the A365 CLI.
+      - A Microsoft Entra administrator for the identity setup.
+    mcp: [mcp-azure]
+    phases:
+      - name: Design
+        lead: architect
+        goal: Agree what the agent may do before building it.
+        steps:
+          - title: Plan the agent on Foundry
+            skill: azure:microsoft-foundry
+            prompt: Plan the staffing agent on Microsoft Foundry - model choice, tools, evaluation and deployment for a Python agent.
+            output: A Foundry design and deployment plan.
+          - title: Threat-model the agent
+            skill: security-engineering:threat-model-stride
+            prompt: >-
+              Threat-model the staffing agent: its identity, Work IQ access to mail and calendars, prompt
+              injection through CVs, and the actions it can take.
+            output: Rated threats and the required controls.
+        gate: The CISO accepts the control set.
+      - name: Give it an identity
+        lead: security
+        goal: The agent is accountable on its own, not through a borrowed account.
+        steps:
+          - title: Register with Agent 365
+            skill: agent365:a365-setup
+            prompt: Set up the A365 CLI and register the staffing agent in our tenant.
+            output: A registered agent blueprint.
+          - title: Make it an AI teammate
+            skill: agent365:make-ai-teammate
+            prompt: Turn the Python staffing agent into an Agent 365 AI teammate.
+            output: Code and configuration changes.
+          - title: Review the agent identity
+            skill: azure:entra-agent-id
+            prompt: >-
+              Check the agent identity blueprint, the per-instance identities, and the token exchange the
+              agent uses to call downstream APIs.
+            output: Identity configuration for review.
+        gate: The agent runs under its own identity with least privilege.
+      - name: Add tools and controls
+        lead: developer
+        goal: Give the agent the context it needs, with the controls on.
+        steps:
+          - title: Add Work IQ tools
+            skill: agent365:add-workiq-tools
+            prompt: Add the Work IQ calendar and people tools to the staffing agent.
+            output: MCP tool servers wired into the agent.
+          - title: Integrate Purview DLP
+            skill: agent365:purview-dlp-integration
+            prompt: Integrate Purview DLP and audit so prompts with client-confidential data are blocked and every action is audited.
+            output: DLP and audit integration.
+          - title: Instrument observability
+            skill: agent365:instrument-observability
+            prompt: Add Agent 365 observability with OpenTelemetry tracing to the staffing agent.
+            output: Traces and metrics for every turn.
+          - title: Validate the telemetry code
+            skill: agent365:a365-code-validator
+            prompt: Check that the observability code really emits telemetry, and fix it if it does not.
+            output: A validation report and fixes.
+        gate: DLP blocks the test prompts and traces appear in the dashboard.
+      - name: Test and release
+        lead: developer
+        goal: Ship a reviewed, attested build to a pilot group.
+        steps:
+          - title: Test locally
+            skill: agent365:test-local
+            prompt: Run the staffing agent locally and open the playground with three test engagements.
+            output: A local test session.
+          - title: Security-review the code
+            skill: engineering-standards:secure-coding
+            prompt: Security-review the agent's tool handlers and prompt construction before release.
+            output: Findings and fixes.
+          - title: Harden the release
+            skill: security-engineering:pipeline-supply-chain
+            prompt: Harden the agent's deployment workflow - OIDC to Azure, pinned actions and an attested container image.
+            output: A hardened release workflow.
+        gate: A pilot group of staffing managers signs off.
+    outcomes:
+      - Time to staff a new engagement.
+      - Share of the agent's suggestions that managers accept.
+      - DLP blocks and audit events reviewed.
+      - Agent errors per 1,000 turns.
+    guardrails:
+      - The agent acts with its own identity; never a user's stored token or a shared service account.
+      - Purview DLP and audit are on before real data reaches the agent.
+      - The agent recommends; a staffing manager decides and books people.
+    related: [helpdesk-agent, secure-sdlc-regulated]
+
+  # ---------------------------------------------------------- Run and optimise
+  - id: incident-to-postmortem
+    title: Production incident from alert to blameless postmortem
+    icon: "🚨"
+    type: brownfield
+    industry: Retail
+    personas: [devops, developer]
+    summary: >-
+      On-call engineers use read-only diagnostics to find the cause of a checkout slowdown on AKS during
+      peak trading, coordinate in Azure DevOps, verify the fix and turn the lessons into owned work.
+    situation: >-
+      At 14:05 on the busiest trading day of the year, checkout latency on the e-commerce platform jumps
+      from 300 ms to 4 seconds and the error budget starts to burn. The checkout service runs on AKS, a
+      deployment went out at 13:30, and three teams in the incident channel have three different theories.
+    goals:
+      - Find the cause from evidence, not guesses.
+      - Keep stakeholders updated on a fixed rhythm.
+      - Verify recovery against the original symptoms.
+      - Turn lessons into owned backlog items within a week.
+    prerequisites:
+      - Reader access to the AKS cluster, Log Analytics and Application Insights.
+      - The Azure DevOps MCP server configured for the operations project.
+    mcp: [mcp-azure, mcp-azure-devops, aks-skills]
+    phases:
+      - name: Triage
+        lead: devops
+        goal: Know what is broken and how badly.
+        steps:
+          - title: Diagnose the service
+            skill: azure:azure-diagnostics
+            prompt: >-
+              Checkout p95 latency rose from 300 ms to 4 s at 14:05. Diagnose the checkout service and its
+              dependencies with AppLens, metrics and resource health. Read-only.
+            output: Likely causes, ranked, with evidence.
+          - title: Investigate the cluster
+            skill: aks-skills:aks-troubleshooting
+            prompt: >-
+              Investigate the checkout namespace on the production cluster: pod restarts, OOMKills, pending
+              pods and node pressure since 13:30.
+            output: Cluster evidence and the failing component.
+          - title: Query the logs
+            skill: azure:azure-kusto
+            prompt: >-
+              Write and run KQL for 5xx errors and latency by pod and dependency in one-minute bins from
+              13:30, compared with the same time yesterday.
+            output: Queries and charts for the incident record.
+        gate: Severity set, incident commander named, hypothesis agreed.
+      - name: Coordinate
+        lead: devops
+        goal: One record, one timeline, regular updates.
+        steps:
+          - title: Open the incident record
+            skill: mcp-azure-devops:ado-mcp-workflows
+            prompt: >-
+              Create a Sev-1 incident work item in the Operations project, link the alert and the 13:30
+              deployment, and assign the on-call engineer.
+            output: The incident work item with links.
+          - title: Check what changed
+            skill: azure-devops:pipelines-build-summary
+            prompt: Show the checkout pipeline runs from the last six hours and what each one changed.
+            output: The suspect release and its changes.
+        gate: Stakeholders get an update every 30 minutes.
+      - name: Mitigate and verify
+        lead: developer
+        goal: Restore service safely, and prove it.
+        steps:
+          - title: Review the hotfix
+            skill: engineering-standards:code-review
+            prompt: Review this hotfix that restores the connection pool limit. Is it safe to ship now, and what could it break?
+            output: A go or no-go, with risks.
+          - title: Verify recovery
+            skill: azure-observability:verify-observability-fix
+            prompt: >-
+              Verify the checkout service recovered after the 15:10 rollback, comparing latency and errors
+              with the 14:05 symptoms.
+            output: Evidence that the fix worked, or that it did not.
+        gate: Latency and error rate stay within SLO for 60 minutes.
+      - name: Learn
+        lead: devops
+        goal: Make sure it does not happen the same way twice.
+        steps:
+          - title: Write the postmortem
+            skill: devops-toolkit:incident-postmortem
+            prompt: Write the blameless postmortem from the incident timeline, the chat export and the work items.
+            output: A postmortem with timeline, impact, causes and actions.
+          - title: Track the actions
+            skill: azure-devops-platform:ado-boards-planning
+            prompt: Create backlog items for each postmortem action with owners, acceptance criteria and target sprints.
+            output: Owned actions in Azure Boards.
+        gate: The postmortem is reviewed within five working days.
+    outcomes:
+      - Time to detect and time to mitigate.
+      - Repeat incidents with the same cause.
+      - Postmortem actions closed on time.
+      - Error budget burned per incident.
+    guardrails:
+      - Diagnostics run read-only; mitigations go through the pipeline or a named person.
+      - Customer data from logs is masked or summarised, never pasted into prompts.
+      - The agent confirms every work item before creating it.
+    related: [finops-azure-spend, greenfield-api-service, terraform-brownfield-estate]
+
+  - id: finops-azure-spend
+    title: Cut Azure spend without cutting reliability
+    icon: "💰"
+    type: brownfield
+    industry: Cross-industry
+    personas: [architect, devops]
+    summary: >-
+      A cloud centre of excellence finds and delivers savings across subscriptions and AKS, decides on
+      commitments with the reliability trade-offs written down, and puts budgets and tagging in place so
+      the bill stays explained.
+    situation: >-
+      Azure spend has grown faster than revenue for three quarters. Finance wants a savings plan within
+      the quarter, but the last cost drive switched off a disaster-recovery database by mistake. A third
+      of resources have no cost-centre tag, so nobody can say which team owns the growth.
+    goals:
+      - Know where the money goes, by team and service.
+      - A savings backlog ranked by value and risk.
+      - Commitment decisions (reservations or savings plans) recorded with reasons.
+      - Budgets, alerts and tag policy so new spend has an owner.
+    prerequisites:
+      - Cost Management Reader on the billing scope, and Reader on the subscriptions.
+      - A named owner for each subscription.
+    mcp: [azure-cost, azure-advisor, mcp-azure-devops]
+    phases:
+      - name: Baseline
+        lead: architect
+        goal: Agree the numbers before arguing about them.
+        steps:
+          - title: Analyse the bill
+            skill: azure-cost:cost-analysis
+            prompt: >-
+              Break down the last six months of Azure spend by subscription, service and cost-centre tag,
+              and explain the three biggest increases.
+            output: A spend baseline and the drivers of growth.
+          - title: Run a cost health check
+            skill: azure-cost-health-check:azure-cost-health-check
+            prompt: Run a read-only cost health check - forecast, budgets, governance gaps and AI billing.
+            output: A health check with gaps.
+        gate: Finance agrees the baseline.
+      - name: Find savings
+        lead: devops
+        goal: Find savings with the risk of each one stated.
+        steps:
+          - title: Idle and unused resources
+            skill: azure-advisor:azure-advisor-cost-optimization
+            prompt: List Advisor cost recommendations and idle resources, and check whether each one is safe to delete.
+            output: Savings with a safety check for each.
+          - title: Rightsizing and commitments
+            skill: azure-cost:cost-optimization
+            prompt: Find rightsizing opportunities and compare reservations with savings plans for our steady compute.
+            output: Options with savings and commitment terms.
+          - title: AKS efficiency
+            skill: aks-skills:aks-cost-optimization
+            prompt: Analyse bin packing, node scaling and storage cost on the three production AKS clusters.
+            output: Cluster changes with expected savings.
+        gate: Each saving has an owner and a risk rating.
+      - name: Decide
+        lead: architect
+        goal: Do not trade reliability for savings by accident.
+        steps:
+          - title: Check the reliability trade-offs
+            skill: delivery-playbooks:well-architected-review
+            prompt: >-
+              Review the proposed savings for the order platform against the reliability and cost pillars,
+              and flag anything that weakens disaster recovery.
+            output: Savings that are safe, and ones to drop.
+          - title: Record the commitment decision
+            skill: architecture-docs:adr
+            prompt: Record the decision on a three-year compute savings plan versus reservations, with the numbers and the exit risk.
+            output: An ADR for finance and audit.
+        gate: Finance and the architecture board approve.
+      - name: Deliver
+        lead: devops
+        goal: Make the changes through the normal delivery path.
+        steps:
+          - title: Plan the work
+            skill: azure-devops-platform:ado-boards-planning
+            prompt: >-
+              Create a savings epic with a feature per team and a story for each approved change, with the
+              expected monthly saving in the description.
+            output: A savings backlog with owners.
+          - title: Review the changes
+            skill: terraform-platform:terraform-azure-standards
+            prompt: Review the pull requests that resize the SQL databases and App Service plans so they follow our standards.
+            output: Approved, consistent changes.
+        gate: Savings are tracked against plan every sprint.
+      - name: Govern
+        lead: architect
+        goal: Keep new spend owned and predictable.
+        steps:
+          - title: Budgets, alerts and tags
+            skill: azure-cost:cost-governance
+            prompt: Create budgets and alerts per subscription, and a policy that requires cost-centre and owner tags on new resources.
+            output: Budgets, alerts and tag policy.
+          - title: Estimate before building
+            skill: azure-cost:cost-estimation
+            prompt: Estimate the monthly cost of the new analytics workload before it is approved.
+            output: An estimate attached to the design review.
+        gate: All new resources carry owner and cost-centre tags.
+    outcomes:
+      - Monthly run rate against the baseline.
+      - Share of spend with an owner tag.
+      - Commitment coverage of steady compute.
+      - Reliability incidents caused by savings (should be none).
+    guardrails:
+      - Cost skills run read-only; changes and deletions go through Terraform pull requests.
+      - Disaster-recovery and compliance resources need their owner's sign-off before any change.
+    related: [terraform-brownfield-estate, azure-landing-zone, fabric-analytics-platform]
+
+  # ---------------------------------------------------------- Industry outcomes
+  - id: fsi-regulatory-change
+    title: Regulatory change, policy gaps and KYC in a bank
+    icon: "🏦"
+    type: hybrid
+    industry: Financial services
+    personas: [architect, security, lowcode]
+    audience: Compliance, risk and KYC analysts, with the agent platform team
+    summary: >-
+      A bank's compliance teams use Microsoft-built skills to triage new regulation, compare it with
+      policy clause by clause, answer examiner requests and assemble KYC research, with every output
+      cited and owned by a person.
+    situation: >-
+      Compliance analysts read dozens of regulatory updates a month, map them to policies in Word
+      documents and answer examiner request lists by email. KYC analysts gather adverse-media research by
+      hand. The bank wants help from agents but requires a citation for every statement and a named
+      person for every decision.
+    goals:
+      - A decision-ready brief for each regulatory change within days of publication.
+      - Policy gaps found clause by clause, with suggested edits.
+      - Examiner request lists tracked with owners and evidence.
+      - KYC research records that cite their public sources.
+    prerequisites:
+      - Microsoft 365 Copilot Cowork, Claude Code or GitHub Copilot with the plugins installed.
+      - Access to the policy library and the regulators' publications.
+    mcp: []
+    phases:
+      - name: Set up safely
+        lead: architect
+        goal: Agree the controls before analysts use real documents.
+        steps:
+          - title: Threat-model the use
+            skill: security-engineering:threat-model-stride
+            prompt: >-
+              Threat-model compliance analysts using agent skills over the policy library and customer
+              files: data exposure, prompt injection from external documents, and over-reliance on drafts.
+            output: Controls to put in place before rollout.
+          - title: Govern the environment
+            skill: low-code-fusion:power-platform-governance
+            prompt: Set up an environment and DLP policy for the compliance team's agents so customer data cannot leave approved connectors.
+            output: Environment and DLP settings.
+        gate: Risk and the CISO approve the controls.
+      - name: Triage regulatory change
+        lead: Compliance analyst
+        goal: From publication to a decision-ready brief.
+        steps:
+          - title: Triage the change
+            skill: fsi-risk-and-compliance:reg-change-triage
+            prompt: >-
+              Triage this new consultation on operational resilience: what changed, the date ladder, who is
+              affected and the obligations, with citations.
+            output: A decision-ready brief.
+          - title: Compare with policy
+            skill: fsi-risk-and-compliance:policy-gap-analysis
+            prompt: Compare our Operational Resilience Policy with the new rules clause by clause and suggest edits.
+            output: A coverage table with excerpts, suggested edits and a memo.
+          - title: Trace requirements to controls
+            skill: legal-for-cowork:identify-regulatory-gaps
+            prompt: Build a requirement inventory from the final rule and trace each requirement to our controls.
+            output: A requirement-to-control trace with gaps.
+        gate: The policy owner accepts or rejects each suggested edit.
+      - name: Respond to examiners
+        lead: Compliance analyst
+        goal: Every request tracked, owned and evidenced.
+        steps:
+          - title: Track the request list
+            skill: fsi-risk-and-compliance:exam-request-response
+            prompt: Turn this first-day letter into a response register with the original numbering, owners, candidate evidence and due dates.
+            output: A tracked response register.
+          - title: Read across enforcement actions
+            skill: fsi-risk-and-compliance:enforcement-action-review
+            prompt: Read this consent order against a peer bank and compare the alleged failures with our controls.
+            output: A read-across with control gaps.
+        gate: Every request has an owner and a due date.
+      - name: Research customers and vendors
+        lead: KYC analyst
+        goal: Faster research, with the decision left to the analyst.
+        steps:
+          - title: Assemble KYC research
+            skill: fsi-risk-and-compliance:kyc-research-pack
+            prompt: >-
+              Assemble a public-source research record on this corporate customer and its beneficial owners,
+              including adverse media, with citations.
+            output: A cited research record for the analyst's file.
+          - title: Review a vendor
+            skill: fsi-risk-and-compliance:vendor-risk-review
+            prompt: Review this cloud vendor's SOC 2 Type II report for scope, exceptions and complementary user entity controls.
+            output: A vendor review against the third-party risk lifecycle.
+        gate: A named analyst owns each KYC and vendor decision.
+    outcomes:
+      - Days from publication to a decision-ready brief.
+      - Policy gaps closed before the effective date.
+      - Examiner requests answered on time.
+      - Analyst hours per KYC file.
+    guardrails:
+      - Outputs are drafts; a named person owns every decision and submission.
+      - Every statement cites its source; uncited content is not used.
+      - Customer data stays in approved environments under DLP.
+    related: [secure-sdlc-regulated, healthcare-revenue-cycle]
+
+  - id: healthcare-revenue-cycle
+    title: Prior authorisation and denial appeals in a health system
+    icon: "🏥"
+    type: hybrid
+    industry: Healthcare
+    personas: [security, architect]
+    audience: Utilisation management nurses and revenue cycle teams
+    summary: >-
+      A health system's utilisation management and revenue cycle teams use cited skills to build
+      prior-authorisation packets and appeal denied claims by deadline, with PHI controls and clinical
+      sign-off on every submission.
+    situation: >-
+      Nurses spend most of each prior-authorisation request finding the right payer policy and searching
+      notes for evidence. Denied claims pile up, appeals miss deadlines and recoverable revenue is written
+      off. Any help from agents must keep PHI inside approved systems and leave clinical judgement with a
+      person.
+    goals:
+      - Prior-authorisation packets with every criterion cited to the chart.
+      - Denials classified and worked in deadline order.
+      - Appeals drafted from the governing policy and the evidence.
+      - PHI handled only in approved systems.
+    prerequisites:
+      - Approved access to payer policies and the clinical record through your EHR integration.
+      - The privacy officer's approval of the data flow.
+    mcp: []
+    phases:
+      - name: Approve the data flow
+        lead: security
+        goal: PHI controls agreed before any real record is used.
+        steps:
+          - title: Threat-model PHI handling
+            skill: security-engineering:threat-model-stride
+            prompt: >-
+              Threat-model the prior-authorisation and appeals workflow: PHI in prompts and outputs, where
+              drafts are stored, and who can see them.
+            output: PHI controls and residual risks for the privacy officer.
+          - title: Review access
+            skill: security-engineering:azure-identity-review
+            prompt: Review who and what can read the clinical document store the agents use, including service principals.
+            output: Access findings and fixes.
+        gate: The privacy officer approves.
+      - name: Build the prior-authorisation packet
+        lead: Utilisation management nurse
+        goal: A complete, cited packet before the request goes to the payer.
+        steps:
+          - title: Find the governing policy
+            skill: prior-auth-assist:policy-ingest
+            prompt: Which payer coverage policy governs this ordered MRI of the lumbar spine?
+            output: The policy clause written into the packet.
+          - title: Check the criteria
+            skill: prior-auth-assist:criteria-extract
+            prompt: Check this patient's request against the policy checklist clause by clause.
+            output: Criteria marked met, unmet or unknown.
+          - title: Cite the evidence
+            skill: prior-auth-assist:evidence-match
+            prompt: Find the chart notes, dates and quotes that support each met criterion.
+            output: Citations attached to each criterion.
+          - title: List the gaps
+            skill: prior-auth-assist:gap-report
+            prompt: List the evidence still missing from this packet.
+            output: A gap report for the ordering clinician.
+          - title: Draft the narrative
+            skill: prior-auth-assist:necessity-draft
+            prompt: Write the medical-necessity narrative using only the criteria marked met and cited.
+            output: A draft narrative for clinical review.
+        gate: A nurse reviews and signs every packet before submission.
+      - name: Work the denials queue
+        lead: Revenue cycle specialist
+        goal: Appeal the right claims, on time, with evidence.
+        steps:
+          - title: Classify the denial
+            skill: denials-appeals-response:denial-classify
+            prompt: Parse this remittance into the denial type, reason codes, amounts and appeal level.
+            output: A structured denial record.
+          - title: Rank by deadline
+            skill: denials-appeals-response:deadline-track
+            prompt: Calculate the appeal deadlines for the queue and rank it by urgency, then recoverable value.
+            output: A ranked queue with urgent and expired items flagged.
+          - title: Retrieve the policy
+            skill: denials-appeals-response:policy-retrieve
+            prompt: Pull the payer policy clause and contract term that govern this denial reason.
+            output: Citations for the appeal.
+          - title: Assemble the evidence
+            skill: denials-appeals-response:evidence-assemble
+            prompt: Gather the clinical and coding evidence that answers the denial reason, and name the gaps.
+            output: Cited evidence and gaps.
+          - title: Draft the appeal
+            skill: denials-appeals-response:appeal-draft
+            prompt: Draft the first-level appeal letter from the cited policy and evidence.
+            output: A draft appeal letter for sign-off.
+        gate: A clinician or coder signs each appeal, and none misses its deadline.
+    outcomes:
+      - Time to submit a complete prior-authorisation request.
+      - Requests returned by payers for missing information.
+      - Appeals filed before their deadline.
+      - Revenue recovered from appealed denials.
+    guardrails:
+      - Drafts only; licensed clinicians make every medical-necessity judgement.
+      - PHI stays in approved systems and never goes into public tools.
+      - Every criterion and statement cites the chart or the policy.
+    related: [fsi-regulatory-change, manufacturing-operations]
+
+  - id: manufacturing-operations
+    title: Plant maintenance, quality and supply disruptions
+    icon: "🏭"
+    type: hybrid
+    industry: Manufacturing
+    personas: [architect, lowcode, data]
+    audience: Maintenance planners, quality engineers and supply planners
+    summary: >-
+      A manufacturer gives maintenance, quality and supply teams cited skills to triage faults, prepare
+      work orders, disposition inspection lots and respond to late suppliers, with deterministic engines
+      doing the maths and people making the calls.
+    situation: >-
+      In one morning a line stops for a gearbox fault, a supplier warns that a bearing shipment is three
+      weeks late, and an inspection lot of housings shows out-of-tolerance bores. Planners and engineers
+      pull manuals, history, BOMs and specifications from five systems by hand while the line waits.
+    goals:
+      - Faults prioritised by criticality and downtime cost within minutes.
+      - Work orders with the right procedure, history and parts check.
+      - Inspection lots dispositioned with a cited nonconformance report.
+      - Supplier delays mapped to affected orders, with a mitigation.
+    prerequisites:
+      - Exports or connectors for the maintenance system, ERP, quality records and document library.
+      - OT security approval for any write-back to plant systems.
+    mcp: [power-automate]
+    phases:
+      - name: Connect to the plant systems
+        lead: architect
+        goal: Decide how the skills reach plant data, and who owns each link.
+        steps:
+          - title: Plan the integration
+            skill: low-code-fusion:fusion-team-delivery
+            prompt: >-
+              Plan how maintenance, quality and supply teams get these skills with data from our CMMS, ERP
+              and quality system: connectors versus APIs, who owns each integration, and how we release it.
+            output: An integration plan with owners.
+          - title: Automate the hand-off
+            skill: power-automate:build-flow
+            prompt: When a fault is triaged as P1, create the work order in the CMMS and notify the maintenance lead in Teams.
+            output: A cloud flow, pending OT security review.
+        gate: OT security reviews every write-back.
+      - name: Triage the fault
+        lead: Maintenance planner
+        goal: Know what probably failed and how urgent it is.
+        steps:
+          - title: Take in the fault
+            skill: maintenance-triage:fault-intake
+            prompt: Read the operator's fault note and the alarm log for gearbox GB-14 on line 3.
+            output: Structured fault inputs.
+          - title: Pull the history
+            skill: maintenance-triage:history-retrieve
+            prompt: Retrieve GB-14's maintenance history, similar failures and the OEM troubleshooting section.
+            output: Cited history and manual sections.
+          - title: Rank failure modes
+            skill: maintenance-triage:failure-mode-rank
+            prompt: Rank the likely failure modes for this fault against the symptoms and repeat-failure history.
+            output: Ranked failure modes with evidence.
+          - title: Set the priority
+            skill: maintenance-triage:criticality-rank
+            prompt: Prioritise this fault by asset criticality and downtime cost.
+            output: A P1 to P4 priority with a response target.
+        gate: The shift lead agrees the priority.
+      - name: Prepare the work order
+        lead: Maintenance planner
+        goal: The technician arrives with the right procedure and parts.
+        steps:
+          - title: Rank similar jobs
+            skill: work-order-assist:similar-work-rank
+            prompt: Rank past work orders that are most similar to this gearbox fault.
+            output: Similar jobs and recurring-failure evidence.
+          - title: Check parts
+            skill: work-order-assist:parts-readiness
+            prompt: Check stock and replacement parts for the likely repair.
+            output: A cited parts readiness check.
+          - title: Write the work order
+            skill: work-order-assist:work-order-writeup
+            prompt: Draft the work order with the procedure, history and parts for the technician.
+            output: A cited work-order draft.
+        gate: Parts are confirmed before the technician is dispatched.
+      - name: Disposition the inspection lot
+        lead: Quality engineer
+        goal: A defensible disposition, fast.
+        steps:
+          - title: Load the documents
+            skill: quality-inspection:spec-ingest
+            prompt: Load the housing drawing, inspection plan and the CMM export for lot 2291.
+            output: Engine-ready inspection inputs.
+          - title: Check tolerances
+            skill: quality-inspection:tolerance-check
+            prompt: Compare every measurement against tolerance and summarise the deviations.
+            output: Deviation statistics.
+          - title: Grade the defects
+            skill: quality-inspection:defect-grade
+            prompt: Recommend severity and disposition for each out-of-tolerance bore.
+            output: Graded defects with recommended disposition.
+          - title: Draft the NCR
+            skill: quality-inspection:ncr-draft
+            prompt: Draft the nonconformance report and inspection summary.
+            output: A cited NCR draft.
+        gate: The quality engineer signs the NCR and the disposition.
+      - name: Respond to the supplier delay
+        lead: Supply planner
+        goal: Know what is at risk, and act before customers notice.
+        steps:
+          - title: Take in the notice
+            skill: supplier-disruption:disruption-intake
+            prompt: Process this supplier notice that the bearing shipment for PO 88412 is three weeks late.
+            output: Structured disruption inputs.
+          - title: Map the impact
+            skill: supplier-disruption:shortage-impact-map
+            prompt: Map which products, lines and customer orders are hit, and when.
+            output: An impact map with at-risk dates.
+          - title: Recommend a mitigation
+            skill: supplier-disruption:mitigation-recommend
+            prompt: Recommend whether to expedite, substitute or reallocate stock.
+            output: A draft mitigation and owner notifications.
+          - title: Write it up
+            skill: supplier-disruption:disruption-writeup
+            prompt: Draft the supplier follow-up and the internal escalation brief.
+            output: A cited follow-up and escalation brief.
+        gate: The supply manager approves the mitigation before customers are told.
+    outcomes:
+      - Time from fault report to a dispatched technician.
+      - Repeat failures on the same asset.
+      - Time to disposition an inspection lot.
+      - Customer orders saved from a supplier delay.
+    guardrails:
+      - Engines calculate; people decide priorities, dispositions and mitigations.
+      - Write-back to plant systems needs OT security approval.
+      - Drafts cite the manual, history or record they rely on.
+    related: [fusion-inspection-app, healthcare-revenue-cycle]

@@ -53,6 +53,13 @@ SKILL_TEMPLATE = ROOT / "templates" / "skill" / "SKILL.md"
 TAXONOMY_FILE = ROOT / "catalog.yml"
 UPSTREAM_FILE = ROOT / "upstream" / "sources.yaml"
 PERSONAS_DIR = DOCS_DIR / "personas"
+SCENARIOS_FILE = ROOT / "scenarios.yml"
+SCENARIOS_DIR = DOCS_DIR / "scenarios"
+SCENARIO_TYPES = {
+    "greenfield": ("Greenfield", "label-green"),
+    "brownfield": ("Brownfield", "label-yellow"),
+    "hybrid": ("Greenfield + brownfield", "label-blue"),
+}
 INDEX_FILE = DOCS_DIR / "assets" / "data" / "search-index.json"
 PROVENANCE_FILE = ".upstream.json"
 RESERVED_PLUGIN_NAMES = {"categories"}
@@ -510,6 +517,99 @@ def load_taxonomy(plugins: list[Plugin], report: Report) -> dict:
     return {"categories": categories, "personas": personas}
 
 
+def _strings(value) -> bool:
+    return isinstance(value, list) and bool(value) and all(isinstance(v, str) and v.strip() for v in value)
+
+
+def load_scenarios(plugins: list[Plugin], personas: list[dict], report: Report) -> dict:
+    """Read scenarios.yml and check every skill, persona, MCP plugin and scenario it names."""
+    empty = {"program": [], "scenarios": []}
+    if not SCENARIOS_FILE.is_file():
+        return empty
+    try:
+        data = yaml.safe_load(SCENARIOS_FILE.read_text(encoding="utf-8")) or {}
+    except yaml.YAMLError as exc:
+        report.error(SCENARIOS_FILE, f"invalid YAML: {exc}")
+        return empty
+
+    by_plugin = {p.name: p for p in plugins}
+    persona_ids = {p.get("id") for p in personas}
+    scenarios = data.get("scenarios") or []
+    ids = [s.get("id") for s in scenarios]
+    for dup in sorted({i for i in ids if ids.count(i) > 1}):
+        report.error(SCENARIOS_FILE, f"scenario '{dup}' is listed twice")
+
+    for sc in scenarios:
+        sid = sc.get("id")
+        where = f"{_rel(SCENARIOS_FILE)} scenario '{sid}'"
+        if not isinstance(sid, str) or not NAME_RE.match(sid):
+            report.error(where, "id must be a lowercase-hyphenated name")
+        for key in ("title", "summary", "situation", "industry"):
+            if not isinstance(sc.get(key), str) or not sc[key].strip():
+                report.error(where, f"'{key}' is required")
+        if sc.get("type") not in SCENARIO_TYPES:
+            report.error(where, f"type must be one of {', '.join(SCENARIO_TYPES)}")
+        for key in ("goals", "prerequisites", "outcomes", "guardrails"):
+            if not _strings(sc.get(key)):
+                report.error(where, f"'{key}' must be a non-empty list of strings")
+        sc_personas = sc.get("personas") or []
+        if not sc_personas:
+            report.error(where, "'personas' needs at least one persona id")
+        for pid in sc_personas:
+            if pid not in persona_ids:
+                report.error(where, f"persona '{pid}' is not defined in catalog.yml")
+        for ref in sc.get("mcp") or []:
+            plugin = by_plugin.get(ref)
+            if plugin is None:
+                report.error(where, f"mcp: plugin '{ref}' is not in the marketplace")
+            elif not (plugin.path / ".mcp.json").is_file():
+                report.error(where, f"mcp: plugin '{ref}' has no .mcp.json")
+        for ref in sc.get("related") or []:
+            if ref == sid or ref not in ids:
+                report.error(where, f"related: '{ref}' is not another scenario")
+        phases = sc.get("phases") or []
+        if not phases:
+            report.error(where, "needs at least one phase")
+        for n, phase in enumerate(phases, start=1):
+            pwhere = f"{where} phase {n}"
+            for key in ("name", "lead", "goal", "gate"):
+                if not isinstance(phase.get(key), str) or not phase[key].strip():
+                    report.error(pwhere, f"'{key}' is required")
+            if phase.get("lead") in persona_ids and phase["lead"] not in sc_personas:
+                report.error(pwhere, f"lead '{phase['lead']}' must also be listed in the scenario's personas")
+            steps = phase.get("steps") or []
+            if not steps:
+                report.error(pwhere, "needs at least one step")
+            for step in steps:
+                for key in ("title", "prompt", "output"):
+                    if not isinstance(step.get(key), str) or not step[key].strip():
+                        report.error(pwhere, f"every step needs a '{key}'")
+                ref = str(step.get("skill", ""))
+                plugin_name, _, skill_name = ref.partition(":")
+                plugin = by_plugin.get(plugin_name)
+                if plugin is None or not any(s.name == skill_name for s in plugin.skills):
+                    report.error(pwhere, f"skill '{ref}' does not exist (use <plugin>:<skill>)")
+        # Scenario pages go through Liquid; template tags in the text would break the build.
+        if re.search(r"\{\{|\{%", json.dumps(sc, ensure_ascii=False)):
+            report.error(where, "text must not contain Liquid tags ({{ or {%)")
+
+    program = data.get("program") or []
+    placed: list[str] = []
+    for stage in program:
+        swhere = f"{_rel(SCENARIOS_FILE)} program stage '{stage.get('name')}'"
+        if not stage.get("name") or not stage.get("description"):
+            report.error(swhere, "'name' and 'description' are required")
+        for ref in stage.get("scenarios") or []:
+            if ref not in ids:
+                report.error(swhere, f"scenario '{ref}' does not exist")
+            placed.append(ref)
+    if program:
+        for sid in ids:
+            if placed.count(sid) != 1:
+                report.error(SCENARIOS_FILE, f"scenario '{sid}' must appear in exactly one program stage")
+    return {"program": program, "scenarios": scenarios}
+
+
 # --------------------------------------------------------------------- site output
 
 
@@ -585,6 +685,15 @@ def yaml_str(value: str) -> str:
     return json.dumps(value, ensure_ascii=False)
 
 
+def no_liquid(text: str) -> str:
+    """Neutralise Liquid delimiters in upstream text: Jekyll would run `{{ }}` and `{% %}` in page bodies."""
+    return text.replace("{", "&#123;").replace("}", "&#125;")
+
+
+def esc(text: str) -> str:
+    return no_liquid(html.escape(text))
+
+
 def tier_label(tier: str) -> str:
     label, css, _ = TIERS.get(tier, (tier, "", ""))
     return f'<span class="label {css}">{html.escape(label)}</span>'
@@ -592,7 +701,7 @@ def tier_label(tier: str) -> str:
 
 def cell(text: str) -> str:
     """Escape text for a Markdown/HTML table cell."""
-    return html.escape(" ".join(str(text).split())).replace("|", "&#124;")
+    return no_liquid(html.escape(" ".join(str(text).split())).replace("|", "&#124;"))
 
 
 def skill_anchor(name: str) -> str:
@@ -737,6 +846,20 @@ def build_catalog_data(market: dict, plugins: list[Plugin], taxonomy: dict, repo
             }
         )
 
+    scenarios, program = scenario_data(taxonomy, data_plugins, skill_desc)
+    for p in data_plugins:
+        p["scenarios"] = [
+            {k: s[k] for k in ("id", "title", "icon", "url")}
+            for s in scenarios
+            if p["name"] in s["plugins"] or p["name"] in s["mcp_names"]
+        ]
+    for persona in personas:
+        persona["scenarios"] = [
+            {k: s[k] for k in ("id", "title", "icon", "url", "summary", "type", "type_label", "industry")}
+            for s in scenarios
+            if persona["id"] in s["persona_ids"]
+        ]
+
     meta = market.get("metadata") or {}
     tiers = {t: sum(1 for p in plugins if p.tier == t) for t in TIERS}
     sources = sorted({(p.provenance or {}).get("repository") for p in plugins if p.vendored})
@@ -761,14 +884,111 @@ def build_catalog_data(market: dict, plugins: list[Plugin], taxonomy: dict, repo
             "vendor_official_plugins": tiers["vendor-official"],
             "community_plugins": tiers["community"],
             "mcp_plugins": sum(1 for p in data_plugins if p["mcp"]),
+            "scenarios": len(scenarios),
+            "scenario_steps": sum(s["step_count"] for s in scenarios),
         },
         "tiers": [{"id": t, "label": v[0], "css": v[1], "description": v[2], "plugins": tiers[t]} for t, v in TIERS.items()],
         "sources": sources,
         "upstream": upstream_sources(data_plugins),
         "categories": categories,
         "personas": personas,
+        "scenarios": scenarios,
+        "program": program,
+        "scenario_industries": sorted({s["industry"] for s in scenarios}),
+        "scenario_types": [{"id": k, "label": v[0]} for k, v in SCENARIO_TYPES.items()],
         "plugins": data_plugins,
     }
+
+
+def scenario_data(taxonomy: dict, data_plugins: list[dict], skill_desc: dict) -> tuple[list[dict], list[dict]]:
+    by_name = {p["name"]: p for p in data_plugins}
+    persona_of = {p["id"]: p for p in taxonomy["personas"]}
+
+    def persona_ref(pid: str) -> dict:
+        p = persona_of[pid]
+        return {"id": pid, "title": p["title"], "icon": p.get("icon", ""), "url": f"/personas/{pid}/"}
+
+    scenarios = []
+    raw = taxonomy.get("scenarios") or []
+    for order, sc in enumerate(raw, start=1):
+        phases, used = [], []
+        for n, ph in enumerate(sc["phases"], start=1):
+            steps = []
+            for st in ph["steps"]:
+                plugin_name, _, skill_name = st["skill"].partition(":")
+                plugin = by_name[plugin_name]
+                steps.append(
+                    {
+                        "title": st["title"],
+                        "plugin": plugin_name,
+                        "plugin_title": plugin["display_name"],
+                        "skill": skill_name,
+                        "url": skill_desc[(plugin_name, skill_name)]["url"],
+                        "tier": plugin["tier"],
+                        "prompt": " ".join(st["prompt"].split()),
+                        "output": st["output"],
+                    }
+                )
+                used.append(plugin_name)
+            lead = ph["lead"]
+            phases.append(
+                {
+                    "number": n,
+                    "name": ph["name"],
+                    "goal": ph["goal"],
+                    "gate": ph["gate"],
+                    "lead": persona_of[lead]["title"] if lead in persona_of else lead,
+                    "lead_url": f"/personas/{lead}/" if lead in persona_of else None,
+                    "steps": steps,
+                }
+            )
+        plugins_used = list(dict.fromkeys(used))
+        mcp_names = list(sc.get("mcp") or [])
+        scenarios.append(
+            {
+                "id": sc["id"],
+                "title": sc["title"],
+                "icon": sc.get("icon", ""),
+                "type": sc["type"],
+                "type_label": SCENARIO_TYPES[sc["type"]][0],
+                "type_css": SCENARIO_TYPES[sc["type"]][1],
+                "industry": sc["industry"],
+                "audience": sc.get("audience", ""),
+                "summary": " ".join(sc["summary"].split()),
+                "situation": " ".join(sc["situation"].split()),
+                "goals": sc["goals"],
+                "prerequisites": sc["prerequisites"],
+                "outcomes": sc["outcomes"],
+                "guardrails": sc["guardrails"],
+                "url": f"/scenarios/{sc['id']}/",
+                "nav_order": order,
+                "persona_ids": list(sc["personas"]),
+                "personas": [persona_ref(pid) for pid in sc["personas"]],
+                "phases": phases,
+                "phase_count": len(phases),
+                "step_count": sum(len(p["steps"]) for p in phases),
+                "skill_count": len({(s["plugin"], s["skill"]) for p in phases for s in p["steps"]}),
+                "plugins": plugins_used,
+                "mcp_names": mcp_names,
+                "mcp": [{k: by_name[n][k] for k in ("name", "display_name", "url")} for n in mcp_names],
+                "community_steps": sum(1 for p in phases for s in p["steps"] if s["tier"] == "community"),
+                "related": list(sc.get("related") or []),
+            }
+        )
+
+    by_id = {s["id"]: s for s in scenarios}
+    for s in scenarios:
+        s["related"] = [{k: by_id[r][k] for k in ("id", "title", "icon", "url", "summary")} for r in s["related"]]
+    program = [
+        {
+            "name": stage["name"],
+            "description": stage["description"],
+            "number": n,
+            "scenarios": [{k: by_id[r][k] for k in ("id", "title", "icon", "url", "type", "type_label")} for r in stage["scenarios"]],
+        }
+        for n, stage in enumerate(taxonomy.get("program") or [], start=1)
+    ]
+    return scenarios, program
 
 
 def search_index(data: dict) -> dict:
@@ -825,12 +1045,12 @@ def plugin_page(plugin: Plugin, pdata: dict, market_name: str, repo: str) -> str
 
     note = ""
     if plugin.vendored and pdata["upstream"].get("note"):
-        note = f"\n{{: .note }}\n{pdata['upstream']['note']}\n"
+        note = f"\n{{: .note }}\n{no_liquid(pdata['upstream']['note'])}\n"
 
     if plugin.vendored:
         rows = "\n".join(
             f'<tr id="{skill_anchor(s["name"])}"><td><a href="{s["source_url"]}"><strong>{html.escape(s["name"])}</strong></a></td>'
-            f"<td>{html.escape(s['description']) or '<em>No description upstream.</em>'}</td></tr>"
+            f"<td>{esc(s['description']) or '<em>No description upstream.</em>'}</td></tr>"
             for s in pdata["skills"]
         )
         skills = f"""Skills are vendored unchanged from upstream; follow a name to read its `SKILL.md`.
@@ -852,6 +1072,9 @@ def plugin_page(plugin: Plugin, pdata: dict, market_name: str, repo: str) -> str
     if pdata["personas"]:
         links = ", ".join(f"[{pid}]({{{{ '/personas/{pid}/' | relative_url }}}})" for pid in pdata["personas"])
         personas = f"\nRecommended for: {links}.\n"
+    if pdata.get("scenarios"):
+        links = ", ".join(f"[{s['title']}]({{{{ '{s['url']}' | relative_url }}}})" for s in pdata["scenarios"])
+        personas += f"\nUsed in scenarios: {links}.\n"
 
     return f"""---
 title: {yaml_str(title)}
@@ -869,7 +1092,7 @@ description: {yaml_str(pdata['description'])}
 # {title}
 {{: .no_toc }}
 
-{pdata['description']}
+{no_liquid(pdata['description'])}
 {{: .fs-6 .fw-300 }}
 
 <p>
@@ -993,19 +1216,39 @@ description: {yaml_str(cdata['description'])}
 """
 
 
+def scenario_cards(items: list[dict]) -> str:
+    if not items:
+        return ""
+    cards = "\n".join(
+        f'  <li class="card"><div class="card-meta">{html.escape(s["type_label"])} · {html.escape(s["industry"])}</div>'
+        f'<h3 class="card-title"><a href="{{{{ \'{s["url"]}\' | relative_url }}}}">{s["icon"]} {html.escape(s["title"])}</a></h3>'
+        f'<p class="card-desc">{html.escape(s["summary"])}</p></li>'
+        for s in items
+    )
+    return f"""
+## End-to-end scenarios
+
+Real-world walkthroughs where this persona leads or takes part. See all [scenarios]({{{{ '/scenarios/' | relative_url }}}}).
+
+<ul class="card-grid">
+{cards}
+</ul>
+"""
+
+
 def persona_page(persona: dict, market_name: str, repo: str) -> str:
     def cards(items: list[dict]) -> str:
         return "\n".join(
             f'  <li class="card"><div class="card-meta">{tier_label(p["tier"])} {html.escape(p["category"])} · {p["skill_count"]} skill{"" if p["skill_count"] == 1 else "s"}</div>'
             f'<h3 class="card-title"><a href="{{{{ \'{p["url"]}\' | relative_url }}}}">{html.escape(p["display_name"])}</a></h3>'
-            f'<p class="card-desc">{html.escape(p["description"])}</p></li>'
+            f'<p class="card-desc">{esc(p["description"])}</p></li>'
             for p in items
         )
 
     def steps(items: list[dict]) -> str:
         return "\n".join(
             f'  <li><strong>{html.escape(s["title"])}</strong>: <a href="{{{{ \'{s["url"]}\' | relative_url }}}}"><code>{s["plugin"]}:{s["skill"]}</code></a>'
-            f'<br><span class="step-desc">{html.escape(s["description"][:260])}{"…" if len(s["description"]) > 260 else ""}</span></li>'
+            f'<br><span class="step-desc">{esc(s["description"][:260])}{"…" if len(s["description"]) > 260 else ""}</span></li>'
             for s in items
         )
 
@@ -1056,7 +1299,7 @@ the Copilot equivalent; see [Enterprise rollout]({{{{ '/enterprise/' | relative_
 <ol class="steps">
 {steps(persona['brownfield'])}
 </ol>
-
+{scenario_cards(persona.get('scenarios') or [])}
 ## Recommended plugins
 
 <ul class="card-grid">
@@ -1073,6 +1316,164 @@ These plugins connect the agent to live systems. See [MCP servers]({{{{ '/mcp/' 
 """
 
 
+def plural(n: int, word: str) -> str:
+    return word if n == 1 else word + "s"
+
+
+def inline_html(text: str) -> str:
+    """Escape text for HTML and render `code` spans, for prose placed inside HTML blocks."""
+    return re.sub(r"`([^`]+)`", r"<code>\1</code>", html.escape(" ".join(text.split()), quote=False))
+
+
+def link(url: str, text: str, cls: str = "") -> str:
+    attr = f' class="{cls}"' if cls else ""
+    return f'<a{attr} href="{{{{ \'{url}\' | relative_url }}}}">{text}</a>'
+
+
+def scenario_page(sc: dict, market_name: str, repo: str) -> str:
+    def bullets(items: list[str]) -> str:
+        return "\n".join(f"- {' '.join(i.split())}" for i in items)
+
+    personas = " ".join(link(p["url"], p["icon"] + " " + html.escape(p["title"]), "label") for p in sc["personas"])
+    mcp = ", ".join(link(m["url"], html.escape(m["display_name"])) for m in sc["mcp"]) or "None needed"
+
+    flow = []
+    for ph in sc["phases"]:
+        chips = "".join(f"<li><code>{html.escape(s['skill'])}</code></li>" for s in ph["steps"])
+        flow.append(
+            f'  <li class="e2e-phase"><a href="#phase-{ph["number"]}">'
+            f'<span class="e2e-num">{ph["number"]}</span>'
+            f'<span class="e2e-name">{html.escape(ph["name"])}</span>'
+            f'<span class="e2e-lead">{html.escape(ph["lead"])}</span></a>'
+            f'<ul class="e2e-skills">{chips}</ul>'
+            f'<span class="e2e-gate">{inline_html(ph["gate"])}</span></li>'
+        )
+
+    walkthrough = []
+    for ph in sc["phases"]:
+        lead = link(ph["lead_url"], html.escape(ph["lead"])) if ph["lead_url"] else html.escape(ph["lead"])
+        steps = []
+        for s in ph["steps"]:
+            tier = "" if s["tier"] == "first-party" else " " + tier_label(s["tier"])
+            skill_link = link(s["url"], "<code>" + s["plugin"] + ":" + s["skill"] + "</code>", "step-skill")
+            steps.append(
+                f'  <li class="scenario-step">\n'
+                f'    <div class="step-head"><strong>{html.escape(s["title"])}</strong> {skill_link}{tier}</div>\n'
+                f'    <div class="step-row step-ask"><span class="step-k">Ask</span><span>“{inline_html(s["prompt"])}”</span></div>\n'
+                f'    <div class="step-row"><span class="step-k">You get</span><span>{inline_html(s["output"])}</span></div>\n'
+                f"  </li>"
+            )
+        walkthrough.append(
+            f"""### {ph['number']}. {ph['name']}
+{{: #phase-{ph['number']} }}
+
+<p class="phase-meta"><span class="step-k">Led by</span> {lead} <span class="phase-goal">{inline_html(ph['goal'])}</span></p>
+
+<ol class="scenario-steps">
+{chr(10).join(steps)}
+</ol>
+
+<p class="phase-gate"><span class="step-k">Gate</span> {inline_html(ph['gate'])}</p>
+"""
+        )
+
+    names = list(dict.fromkeys(sc["plugins"] + sc["mcp_names"]))
+    community = ""
+    if sc["community_steps"]:
+        community = (
+            f"\n{{: .warning }}\n{sc['community_steps']} step(s) use community-tier skills. The recommended managed "
+            f"settings in [Enterprise rollout]({{{{ '/enterprise/' | relative_url }}}}) keep community plugins off: "
+            "review those skills before enabling them, or do those steps by hand.\n"
+        )
+    audience = f"\n**Who does the work:** {sc['audience']}.\n" if sc["audience"] else ""
+    related = "\n".join(
+        f'  <li class="card"><h3 class="card-title">{link(r["url"], r["icon"] + " " + html.escape(r["title"]))}</h3>'
+        f'<p class="card-desc">{html.escape(r["summary"])}</p></li>'
+        for r in sc["related"]
+    )
+    return f"""---
+title: {yaml_str(sc['title'])}
+layout: default
+parent: Scenarios
+nav_order: {sc['nav_order']}
+has_toc: false
+permalink: {sc['url']}
+description: {yaml_str(sc['summary'])}
+---
+
+<!-- Generated by scripts/catalog.py from scenarios.yml. Do not edit. -->
+
+# {sc['icon']} {sc['title']}
+{{: .no_toc }}
+
+{sc['summary']}
+{{: .fs-6 .fw-300 }}
+
+<p class="scenario-badges"><span class="label {sc['type_css']}">{sc['type_label']}</span> <span class="label label-purple">{html.escape(sc['industry'])}</span> {personas}</p>
+
+<ul class="scenario-glance">
+  <li><span class="glance-num">{sc['phase_count']}</span> {plural(sc['phase_count'], 'phase')}</li>
+  <li><span class="glance-num">{sc['step_count']}</span> {plural(sc['step_count'], 'step')}</li>
+  <li><span class="glance-num">{sc['skill_count']}</span> {plural(sc['skill_count'], 'skill')}</li>
+  <li><span class="glance-num">{len(sc['mcp'])}</span> {plural(len(sc['mcp']), 'MCP server')}</li>
+</ul>
+
+## The situation
+
+{sc['situation']}
+{audience}
+## Goals
+
+{bullets(sc['goals'])}
+
+## End-to-end flow
+
+Each card is a phase, in order: who leads it, the skills it uses and the gate that ends it. Select a phase to jump to its steps.
+
+<ol class="e2e-flow">
+{chr(10).join(flow)}
+</ol>
+
+## Before you start
+
+{bullets(sc['prerequisites'])}
+
+**MCP servers used:** {mcp}
+
+### Install the scenario kit
+
+{install_block(names, market_name, repo)}
+**Skills only** (Copilot coding agent, VS Code, or any agent that reads skill folders) installs just the
+{sc['skill_count']} {plural(sc['skill_count'], 'skill')} this scenario uses:
+
+```bash
+./scripts/install-skills.sh --target copilot --scenario {sc['id']}
+```
+{community}
+## Walkthrough
+
+Each step names the skill to use, an example of what to ask, and what you should get back. Adapt the
+prompts to your own systems; keep the gates.
+
+{chr(10).join(walkthrough)}
+## Measure success
+
+These are the measures to track for this scenario, not reported results.
+
+{bullets(sc['outcomes'])}
+
+## Guardrails
+
+{bullets(sc['guardrails'])}
+
+## Related scenarios
+
+<ul class="card-grid">
+{related}
+</ul>
+"""
+
+
 def write_site(market: dict, plugins: list[Plugin], taxonomy: dict, repo: str, branch: str) -> None:
     data = build_catalog_data(market, plugins, taxonomy, repo, branch)
     DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
@@ -1085,12 +1486,14 @@ def write_site(market: dict, plugins: list[Plugin], taxonomy: dict, repo: str, b
         for child in CATALOG_DIR.iterdir():
             if child.is_dir():
                 shutil.rmtree(child)
-    if PERSONAS_DIR.is_dir():
-        for child in PERSONAS_DIR.iterdir():
-            if child.is_file() and child.name != "index.md":
-                child.unlink()
+    for generated in (PERSONAS_DIR, SCENARIOS_DIR):
+        if generated.is_dir():
+            for child in generated.iterdir():
+                if child.is_file() and child.name != "index.md":
+                    child.unlink()
     CATALOG_DIR.mkdir(parents=True, exist_ok=True)
     PERSONAS_DIR.mkdir(parents=True, exist_ok=True)
+    SCENARIOS_DIR.mkdir(parents=True, exist_ok=True)
 
     market_name = market["name"]
     for plugin, pdata in zip(plugins, data["plugins"]):
@@ -1110,9 +1513,12 @@ def write_site(market: dict, plugins: list[Plugin], taxonomy: dict, repo: str, b
         (cat_dir / f"{cdata['slug']}.md").write_text(category_page(cdata, members), encoding="utf-8")
     for persona in data["personas"]:
         (PERSONAS_DIR / f"{persona['id']}.md").write_text(persona_page(persona, market_name, repo), encoding="utf-8")
+    for sc in data["scenarios"]:
+        (SCENARIOS_DIR / f"{sc['id']}.md").write_text(scenario_page(sc, market_name, repo), encoding="utf-8")
     print(
         f"Generated catalog for {data['stats']['plugins']} plugins, {data['stats']['skills']} skills, "
-        f"{len(data['categories'])} categories and {len(data['personas'])} personas"
+        f"{len(data['categories'])} categories, {len(data['personas'])} personas and "
+        f"{len(data['scenarios'])} scenarios"
     )
 
 
@@ -1247,7 +1653,8 @@ def cmd_check_versions(args: argparse.Namespace) -> int:
 def cmd_validate(args: argparse.Namespace) -> int:
     report = Report()
     market, plugins = load_marketplace(report)
-    load_taxonomy(plugins, report)
+    taxonomy = load_taxonomy(plugins, report)
+    scenarios = load_scenarios(plugins, taxonomy["personas"], report)["scenarios"]
     report.print(verbose=args.verbose)
     skills = sum(len(p.skills) for p in plugins)
     vendored = sum(1 for p in plugins if p.vendored)
@@ -1259,7 +1666,7 @@ def cmd_validate(args: argparse.Namespace) -> int:
         return 1
     print(
         f"✓ {market['name']}: {len(plugins)} plugins ({len(plugins) - vendored} first-party, {vendored} vendored), "
-        f"{skills} skills, {len(report.warnings)} warning(s){notices}"
+        f"{skills} skills, {len(scenarios)} scenarios, {len(report.warnings)} warning(s){notices}"
     )
     return 0
 
@@ -1268,6 +1675,7 @@ def cmd_build_site(args: argparse.Namespace) -> int:
     report = Report()
     market, plugins = load_marketplace(report)
     taxonomy = load_taxonomy(plugins, report)
+    taxonomy.update(load_scenarios(plugins, taxonomy["personas"], report))
     report.print()
     if report.errors:
         print(f"✗ Not building the site: {len(report.errors)} validation error(s)")

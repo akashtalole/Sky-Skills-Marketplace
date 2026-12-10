@@ -32,5 +32,5 @@ serve: ## Generate catalog pages and serve the site with live reload
 
 clean: ## Remove generated and build files
 	rm -rf docs/_site docs/.jekyll-cache docs/_data/catalog.json docs/assets/data/search-index.json
-	find docs/personas -type f ! -name index.md -delete
+	find docs/personas docs/scenarios -type f ! -name index.md -delete
 	find docs/catalog -mindepth 1 -type d -prune -exec rm -rf {} +

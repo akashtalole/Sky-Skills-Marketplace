@@ -44,6 +44,12 @@ examples, is on the catalog site:
 The plugin's owning team reviews through [CODEOWNERS](.github/CODEOWNERS). When the pull request merges, the
 catalog site updates automatically.
 
+## Scenarios
+
+End-to-end scenarios live in [`scenarios.yml`](scenarios.yml). Every step references a skill as
+`<plugin>:<skill>`, and `make validate` fails if one doesn't exist. See
+[Add a scenario](https://akashtalole.github.io/Sky-Skills-Marketplace/contributing/#add-a-scenario) for the format.
+
 ## Upstream (vendored) plugins
 
 Plugins with a `.upstream.json` file are copies of an official or community repository. Don't edit them here: the

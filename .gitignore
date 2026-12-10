@@ -11,6 +11,8 @@ docs/_data/catalog.json
 docs/catalog/*/
 docs/personas/*
 !docs/personas/index.md
+docs/scenarios/*
+!docs/scenarios/index.md
 docs/assets/data/search-index.json
 
 # scripts/sync_upstream.py working files

@@ -11,6 +11,7 @@
 #   scripts/install-skills.sh --target claude --plugin devops-toolkit
 #   scripts/install-skills.sh --target repo --dest ../svc --persona devops
 #   scripts/install-skills.sh --target agents --tier first-party
+#   scripts/install-skills.sh --target claude --scenario azure-landing-zone
 #   scripts/install-skills.sh --dest /some/dir --skill code-review --skill adr
 #   scripts/install-skills.sh --list
 #
@@ -23,12 +24,13 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PLUGINS_DIR="$ROOT/plugins"
 MARKETPLACE="$ROOT/.claude-plugin/marketplace.json"
 TAXONOMY="$ROOT/catalog.yml"
+SCENARIOS="$ROOT/scenarios.yml"
 
 usage() {
   cat <<'USAGE'
 Usage: install-skills.sh [--target copilot|claude|agents|repo] [--dest DIR]
-                         [--plugin NAME]... [--persona ID]... [--tier TIER]...
-                         [--skill NAME]... [--force] [--dry-run] [--list]
+                         [--plugin NAME]... [--persona ID]... [--scenario ID]...
+                         [--tier TIER]... [--skill NAME]... [--force] [--dry-run] [--list]
 
 Targets:
   copilot   ~/.copilot/skills          (GitHub Copilot CLI and coding agent, personal)
@@ -41,6 +43,8 @@ Options:
   --plugin NAME   Only skills from this plugin (repeatable)
   --persona ID    Only plugins in this persona kit from catalog.yml, e.g. devops,
                   security, developer, lowcode, architect, data (repeatable)
+  --scenario ID   Only the skills an end-to-end scenario in scenarios.yml uses, e.g.
+                  azure-landing-zone, helpdesk-agent (repeatable)
   --tier TIER     Only plugins of this trust tier: first-party, vendor-official,
                   community (repeatable)
   --skill NAME    Only this skill (repeatable)
@@ -51,7 +55,8 @@ USAGE
 }
 
 target="" dest="" force=0 dry_run=0 list=0
-plugins=() personas=() tiers=() skills=()
+plugins=() personas=() scenarios=() tiers=() skills=()
+pairs=" "           # "plugin:skill" pairs from --scenario, space-delimited
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -59,6 +64,7 @@ while [[ $# -gt 0 ]]; do
     --dest) dest="${2:?--dest needs a value}"; shift 2 ;;
     --plugin) plugins+=("${2:?--plugin needs a value}"); shift 2 ;;
     --persona) personas+=("${2:?--persona needs a value}"); shift 2 ;;
+    --scenario) scenarios+=("${2:?--scenario needs a value}"); shift 2 ;;
     --tier) tiers+=("${2:?--tier needs a value}"); shift 2 ;;
     --skill) skills+=("${2:?--skill needs a value}"); shift 2 ;;
     --force) force=1; shift ;;
@@ -103,6 +109,17 @@ persona_plugins() {
   ' "$TAXONOMY"
 }
 
+# "plugin:skill" references of one scenario id in scenarios.yml.
+scenario_skills() {
+  awk -v want="$1" '
+    /^scenarios:/ { in_scenarios = 1; next }
+    in_scenarios && /^[^ #]/ { in_scenarios = 0 }
+    !in_scenarios { next }
+    /^  - id: / { id = $3; gsub(/["'\'']/, "", id); next }
+    id == want && /^ +skill: / { ref = $2; gsub(/["'\'']/, "", ref); print ref }
+  ' "$SCENARIOS"
+}
+
 if [[ $list -eq 1 ]]; then
   while read -r plugin; do
     [[ -d "$PLUGINS_DIR/$plugin" ]] || continue
@@ -136,6 +153,11 @@ for id in ${personas[@]+"${personas[@]}"}; do
   [[ -n "$members" ]] || { echo "No such persona: $id (see catalog.yml)" >&2; exit 1; }
   while read -r p; do plugins+=("$p"); done <<< "$members"
 done
+for id in ${scenarios[@]+"${scenarios[@]}"}; do
+  refs="$(scenario_skills "$id")"
+  [[ -n "$refs" ]] || { echo "No such scenario: $id (see scenarios.yml)" >&2; exit 1; }
+  while read -r ref; do pairs="$pairs$ref "; done <<< "$refs"
+done
 for s in ${skills[@]+"${skills[@]}"}; do
   compgen -G "$PLUGINS_DIR/*/skills/$s/SKILL.md" >/dev/null || { echo "No such skill: $s (see --list)" >&2; exit 1; }
 done
@@ -155,6 +177,7 @@ while read -r plugin; do
     [[ -f "$skill_dir/SKILL.md" ]] || continue
     skill="$(basename "$skill_dir")"
     if [[ ${#skills[@]} -gt 0 ]] && ! contains "$skill" "${skills[@]}"; then continue; fi
+    if [[ "$pairs" != " " && "$pairs" != *" $plugin:$skill "* ]]; then continue; fi
 
     if [[ "$seen" == *" $skill "* ]]; then
       winner="$(printf '%s\n' "$seen_from" | sed -n "s/^$skill=//p" | head -n 1)"

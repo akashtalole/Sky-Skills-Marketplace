@@ -9,6 +9,7 @@
 /scripts/                           @akashtalole
 /upstream/                          @akashtalole
 /catalog.yml                        @akashtalole
+/scenarios.yml                      @akashtalole
 
 # Plugin owners (one line per plugin).
 /plugins/engineering-standards/     @akashtalole
