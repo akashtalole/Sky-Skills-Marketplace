@@ -1,0 +1,23 @@
+{
+  "name": "azure",
+  "displayName": "Azure Skills",
+  "version": "1.2.146+6a0142e9",
+  "description": "Microsoft Azure MCP and Skills integration for cloud resource management, deployments, and Azure services. Manage your Azure infrastructure, monitor applications, and deploy resources directly from Claude Code.",
+  "author": {
+    "name": "Microsoft",
+    "url": "https://www.microsoft.com"
+  },
+  "homepage": "https://github.com/microsoft/azure-skills/tree/196378d7df21574f4ede6c5ad1d7d6dcebc37669/.github/plugins/azure-skills",
+  "repository": "https://github.com/microsoft/azure-skills",
+  "license": "MIT",
+  "keywords": [
+    "azure",
+    "cloud",
+    "infrastructure",
+    "deployment",
+    "microsoft",
+    "devops",
+    "foundry",
+    "diagnostics"
+  ]
+}

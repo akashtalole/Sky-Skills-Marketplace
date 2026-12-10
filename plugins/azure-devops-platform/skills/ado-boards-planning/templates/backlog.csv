@@ -1,0 +1,7 @@
+Work Item Type,Title 1,Title 2,Title 3,Area Path,Iteration Path,Story Points,Tags,Acceptance Criteria
+Epic,Customers pay invoices online,,,Payments\Payments API,Payments,,payments,
+Feature,,Card payments through the payment gateway,,Payments\Payments API,Payments,,payments,
+User Story,,,"As a customer, I want to pay an invoice by card, so that it is settled immediately",Payments\Payments API,Payments\Sprint 1,5,payments,"<p>Given an open invoice, when I pay with a valid card, then the invoice is marked paid and I get a receipt.</p><p>Given a declined card, when I pay, then I see the decline reason and the invoice stays open.</p>"
+User Story,,,"As a finance user, I want payments reconciled daily, so that the ledger matches the gateway",Payments\Payments API,Payments\Sprint 2,8,payments,"<p>Given yesterday's gateway settlement file, when reconciliation runs, then every payment is matched or reported as an exception.</p>"
+Feature,,Payment platform enablers,,Payments\Payments Platform,Payments,,enabler,
+User Story,,,"As the payments team, I want a production landing zone with a deployment pipeline, so that we can release safely",Payments\Payments Platform,Payments\Sprint 1,5,enabler,"<p>Given the landing zone request is approved, when the pipeline runs on main, then dev deploys automatically and prod waits for approval.</p>"

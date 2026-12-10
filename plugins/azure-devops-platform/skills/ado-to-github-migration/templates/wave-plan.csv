@@ -1,0 +1,4 @@
+wave,ado_project,ado_repository,disposition,target_org,target_repository,visibility,owner_team,pipelines,boards,freeze_start,cutover,status,notes
+0-pilot,Payments,payments-api,migrate,contoso-payments,payments-api,internal,payments-api,rewire,azure-boards-app,2027-02-01,2027-02-03,planned,Pilot team volunteered
+1,Payments,payments-infra,migrate,contoso-payments,payments-infra,internal,payments-platform,convert-to-actions,azure-boards-app,2027-02-15,2027-02-17,planned,Terraform pipelines move to reusable workflows
+1,Payments,legacy-batch,archive,,,,payments-platform,none,none,2027-02-15,,planned,No commits in 2 years: disable in Azure DevOps

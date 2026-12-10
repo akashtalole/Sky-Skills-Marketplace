@@ -1,0 +1,100 @@
+# Central extends template.
+# Repository: Platform/pipeline-templates   Path: pipelines/extends/secure-pipeline.yml
+# Production environments and service connections carry a "required template" check on this
+# file, so only pipelines that extend it can deploy there.
+#
+# What it guarantees:
+#   - one build stage with dependency scanning (and CodeQL when languages are given)
+#   - build steps cannot deploy (Azure deployment tasks are rejected at compile time)
+#   - every deployment is a deployment job on an Azure DevOps environment (approvals and checks)
+#   - deployments only from main
+
+parameters:
+- name: pool
+  displayName: Agent pool image
+  type: string
+  default: ubuntu-latest
+  values:
+  - ubuntu-latest
+  - windows-latest
+
+- name: buildSteps
+  displayName: Build and test steps
+  type: stepList
+  default: []
+
+- name: codeqlLanguages
+  displayName: CodeQL languages (empty when CodeQL default setup scans the repository)
+  type: string
+  default: ''
+
+- name: artifactName
+  type: string
+  default: drop
+
+- name: deployments
+  displayName: Deployment stages, in promotion order
+  type: object
+  default: []
+  # - environment: app-payments-dev      # Azure DevOps environment (created by ado-project-as-code)
+  #   steps:                             # deployment steps; the build artifact is downloaded first
+  #   - task: AzureCLI@2
+  #     inputs: { azureSubscription: sc-dev, scriptType: bash, scriptLocation: inlineScript, inlineScript: ./deploy.sh dev }
+
+stages:
+- stage: build
+  displayName: Build, test and scan
+  jobs:
+  - job: build
+    pool:
+      vmImage: ${{ parameters.pool }}
+    steps:
+    - checkout: self
+
+    - ${{ if ne(parameters.codeqlLanguages, '') }}:
+      - task: AdvancedSecurity-Codeql-Init@1
+        displayName: Initialize CodeQL
+        inputs:
+          languages: ${{ parameters.codeqlLanguages }}
+          querysuite: security-extended
+          enableAutomaticCodeQLInstall: true
+
+    # Team build steps, with deployment tasks rejected. An unexpected key makes the pipeline
+    # fail to compile, so the rule cannot be bypassed at run time.
+    - ${{ each step in parameters.buildSteps }}:
+      - ${{ each pair in step }}:
+          ${{ if in(pair.value, 'AzureCLI@2', 'AzurePowerShell@5', 'AzureResourceManagerTemplateDeployment@3', 'AzureWebApp@1', 'AzureFunctionApp@2', 'KubernetesManifest@1') }}:
+            '${{ pair.value }} is not allowed in buildSteps. Deploy through the deployments parameter': error
+          ${{ else }}:
+            ${{ pair.key }}: ${{ pair.value }}
+
+    - ${{ if ne(parameters.codeqlLanguages, '') }}:
+      - task: AdvancedSecurity-Codeql-Analyze@1
+        displayName: Analyze with CodeQL
+
+    - task: AdvancedSecurity-Dependency-Scanning@1
+      displayName: Dependency scanning
+
+    - publish: $(Build.ArtifactStagingDirectory)
+      artifact: ${{ parameters.artifactName }}
+      displayName: Publish artifact
+
+- ${{ each d in parameters.deployments }}:
+  - stage: deploy_${{ replace(d.environment, '-', '_') }}
+    displayName: Deploy to ${{ d.environment }}
+    # Stages run in the order given: each waits for the previous one.
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    lockBehavior: sequential
+    jobs:
+    - deployment: deploy
+      displayName: Deploy ${{ d.environment }}
+      environment: ${{ d.environment }}
+      pool:
+        vmImage: ${{ parameters.pool }}
+      strategy:
+        runOnce:
+          deploy:
+            steps:
+            - download: current
+              artifact: ${{ parameters.artifactName }}
+            - ${{ d.steps }}

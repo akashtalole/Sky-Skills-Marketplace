@@ -1,0 +1,20 @@
+{
+  "name": "azure-sdk-java",
+  "version": "1.0.0+863e7873",
+  "description": "Azure SDK patterns and best practices for Java developers covering AI, communication, storage, identity, monitoring, and management libraries.",
+  "author": {
+    "name": "Microsoft",
+    "url": "https://www.microsoft.com"
+  },
+  "homepage": "https://github.com/microsoft/skills/tree/97ff865966d669c47be27703977f30df64d3533b/.github/plugins/azure-sdk-java",
+  "repository": "https://github.com/microsoft/skills",
+  "license": "MIT",
+  "keywords": [
+    "azure",
+    "java",
+    "sdk",
+    "communication",
+    "eventhub",
+    "identity"
+  ]
+}

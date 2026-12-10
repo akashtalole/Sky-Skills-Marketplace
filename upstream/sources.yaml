@@ -1,0 +1,486 @@
+# Upstream skill sources vendored into this marketplace.
+#
+# scripts/sync_upstream.py reads this file, checks out every source at its pinned
+# commit, and copies the selected plugins into plugins/<name>/ with a provenance
+# file (.upstream.json). Edit this file, never the vendored copies: the next sync
+# overwrites them.
+#
+#   python3 scripts/sync_upstream.py sync            # vendor everything at the pinned refs
+#   python3 scripts/sync_upstream.py sync --only dotnet-skills
+#   python3 scripts/sync_upstream.py bump            # move every ref to the upstream HEAD
+#
+# Tiers (shown in the catalog and usable in managed-settings allow/block lists):
+#   first-party      written and owned in this repository
+#   vendor-official  published by the product vendor (Microsoft, HashiCorp, .NET Foundation)
+#   community        community collections; review before enabling org-wide
+#
+# Each plugin is copied whole except the paths in `exclude` (defaults, the source
+# and the plugin entry all add to it). Hooks are removed unless a plugin sets
+# `keep_hooks: true` after a security review, because hooks run commands on every
+# developer machine that enables the plugin.
+#
+# Plugin options: path or glob, name, display_name, description, category, tier,
+# include (copy only these entries), exclude, skills_dir (folder or glob of skills),
+# flat_skills (skill folders sit at the plugin root, not under skills/), keep_hooks.
+# Skill folders whose names are not valid skill names (spaces, capitals) are renamed
+# to their frontmatter name. Plugins without a plugin.json take their name and
+# description from a gallery metadata.json when there is one.
+
+defaults:
+  max_file_bytes: 5000000
+  exclude:
+    - .git
+    - .github
+    - .vscode
+    - .claude-plugin
+    - .plugin
+    - .codex-plugin
+    - .cursor-plugin
+    - .antigravity-plugin
+    - .agents
+    - plugin.json
+    - gemini-extension.json
+    - hooks
+    - hooks.json
+    - node_modules
+    - tests
+    - evals
+    - .gitignore
+    - .gitattributes
+    - .npmrc
+    - SHA256SUMS
+    - checksums.json
+
+sources:
+  # ------------------------------------------------------------------ Azure
+  - id: azure-skills
+    repo: microsoft/azure-skills
+    ref: 196378d7df21574f4ede6c5ad1d7d6dcebc37669
+    publisher: Microsoft
+    tier: vendor-official
+    license: MIT
+    license_files: [LICENSE]
+    plugins:
+      - { path: .github/plugins/azure-skills, category: Azure, display_name: Azure Skills }
+      - { path: .github/plugins/aks-skills, category: Azure }
+      - { path: .github/plugins/azure-advisor, category: Azure }
+      - { path: .github/plugins/azure-cost, category: Azure }
+      - { path: .github/plugins/azure-observability, category: DevOps }
+      - { path: .github/plugins/azure-support, category: Azure }
+      - { path: .github/plugins/azure-local-skills, category: Azure }
+      - { path: .github/plugins/azure-kusto-graph-skills, category: Data & Analytics }
+      - { path: .github/plugins/foundry-iq-skills, category: AI & Agents }
+
+  # microsoft/skills mirrors the azure-skills plugins above; only its unique plugins are taken.
+  - id: microsoft-skills
+    repo: microsoft/skills
+    ref: 97ff865966d669c47be27703977f30df64d3533b
+    publisher: Microsoft
+    tier: vendor-official
+    license: MIT
+    license_files: [LICENSE]
+    plugins:
+      - { path: .github/plugins/azure-sdk-python, category: Developer }
+      - { path: .github/plugins/azure-sdk-dotnet, category: Developer }
+      - { path: .github/plugins/azure-sdk-java, category: Developer }
+      - { path: .github/plugins/azure-sdk-typescript, category: Developer }
+      - { path: .github/plugins/azure-sdk-rust, category: Developer }
+      - { path: .github/plugins/deep-wiki, category: Developer }
+      - { path: .github/plugins/microsoft-365-agents-toolkit, category: Microsoft 365 }
+
+  - id: azure-dev-tools
+    repo: microsoft/azure-dev-tools
+    ref: affff479d8f7e8ef75528279756262acc631a106
+    publisher: Microsoft
+    tier: vendor-official
+    license: MIT
+    license_files: [LICENSE]
+    note: Canvas plugins add interactive surfaces in GitHub Copilot; in Claude Code only their skills load.
+    plugins:
+      - { path: canvases/azure-app-platform, category: Azure }
+      - { path: canvases/azure-functions, category: Azure }
+      - { path: canvases/azure-functions-hosted-skills, category: Azure }
+      - { path: canvases/azure-cost-health-check, category: Azure }
+      - { path: canvases/azure-resources-query, category: Azure }
+      - { path: canvases/azure-sre-agent, category: DevOps }
+      - { path: canvases/azure-storage, category: Azure }
+      - { path: canvases/containers, category: Azure }
+      - { path: canvases/kusto-workbench, category: Data & Analytics }
+      - { path: plugins/canvas-authoring, category: Developer }
+
+  - id: postgres-skills
+    repo: microsoft/postgres-skills
+    ref: eb191ef09bc0a71c64a3916e5ac9f094021e1c7e
+    publisher: Microsoft
+    tier: vendor-official
+    license: MIT
+    license_files: [LICENSE]
+    plugins:
+      - { path: plugin, category: Data & Analytics }
+
+  # --------------------------------------------------------- DevOps and IaC
+  - id: azure-devops-skills
+    repo: microsoft/azure-devops-skills
+    ref: b418a6c8fa9fd622274882a1378e664df746f356
+    publisher: Microsoft
+    tier: vendor-official
+    license: MIT
+    license_files: [LICENSE.md]
+    plugins:
+      - path: .
+        name: azure-devops
+        description: "Azure DevOps skills that drive Boards, work items, iterations, pipelines and Advanced Security alerts through the Azure DevOps MCP Server."
+        skills_dir: .github/skills
+        include: [README.md]
+        category: DevOps
+
+  - id: hashicorp-agent-skills
+    repo: hashicorp/agent-skills
+    ref: 5e30fa5c867ba6777c37e4206babfd08049c396f
+    publisher: HashiCorp
+    tier: vendor-official
+    license: MPL-2.0
+    license_files: [LICENSE]
+    plugins:
+      - { path: plugins/terraform, category: Infrastructure as Code }
+      - { path: plugins/packer, category: Infrastructure as Code }
+
+  # ---------------------------------------------------------------- Developer
+  - id: dotnet-skills
+    repo: dotnet/skills
+    ref: be664fd4c036057473bf46a31023b243a45e00d4
+    publisher: .NET Foundation
+    tier: vendor-official
+    license: MIT
+    license_files: [LICENSE]
+    plugins:
+      - { glob: "plugins/*", category: Developer }
+
+  - id: typescript-skills
+    repo: microsoft/typescript-skills
+    ref: 7b3a142e06eb6c03ff4bd0d4e5ea373b32c1c0c9
+    publisher: Microsoft
+    tier: vendor-official
+    license: MIT
+    license_files: [LICENSE]
+    plugins:
+      - { path: plugins/typescript, category: Developer }
+
+  - id: github-copilot-modernization
+    repo: microsoft/github-copilot-modernization
+    ref: a9c9469d86e9dc078018e8fb391abc7744088078
+    publisher: Microsoft
+    tier: vendor-official
+    license: MIT
+    license_files: [LICENSE]
+    plugins:
+      - { path: plugins/github-copilot-modernization, category: Developer }
+
+  # ------------------------------------------------------ Low-code / Power Platform
+  - id: power-platform-skills
+    repo: microsoft/power-platform-skills
+    ref: 92d6b2c003b2cacc47b1eb386e6ccf1e815d9ac2
+    publisher: Microsoft
+    tier: vendor-official
+    license: MIT
+    license_files: [LICENSE]
+    plugins:
+      - { glob: "plugins/*", category: Low-code }
+
+  - id: dataverse-skills
+    repo: microsoft/dataverse-skills
+    ref: d4c596ab8607fe4d2093365ff5e260562fa70a62
+    publisher: Microsoft
+    tier: vendor-official
+    license: MIT
+    license_files: [LICENSE]
+    plugins:
+      - { path: .github/plugins/dataverse, category: Low-code }
+
+  - id: skills-for-copilot-studio
+    repo: microsoft/skills-for-copilot-studio
+    ref: 9c42d3a612c6e06389b6e5b4eed579aaed1a8b63
+    publisher: Microsoft
+    tier: vendor-official
+    license: MIT
+    license_files: [LICENSE]
+    note: The upstream SessionStart hook injects a routing system prompt; it is removed here. Invoke the agents or skills by name instead.
+    plugins:
+      - path: .
+        category: Low-code
+        include: [agents, skills, scripts, templates, patterns, reference, README.md, SETUP_GUIDE.md, requirements.txt]
+
+  - id: copilot-studio-plugin
+    repo: microsoft/copilot-studio-plugin
+    ref: 4014ae689d1228d86cb3aaab938b1e66f8e2e10d
+    publisher: Microsoft
+    tier: vendor-official
+    license: MIT
+    license_files: [LICENSE]
+    note: The upstream SessionStart hook installs native token-cache modules; without it chat-with-agent falls back to a plain token cache.
+    plugins:
+      - path: .
+        category: Low-code
+        include: [agents, commands, skills, scripts, reference, README.md]
+
+  # --------------------------------------------------------- Data & Analytics
+  - id: skills-for-fabric
+    repo: microsoft/skills-for-fabric
+    ref: 648d30851e7463701f879d700c2783d820deabba
+    publisher: Microsoft
+    tier: vendor-official
+    license: MIT
+    license_files: [LICENSE]
+    plugins:
+      - { path: plugins/fabric-skills, category: Data & Analytics }
+      - { path: plugins/powerbi-authoring, category: Data & Analytics }
+
+  # ------------------------------------------------------------ Microsoft 365
+  - id: microsoftgraph-dev-skills
+    repo: microsoftgraph/dev-skills
+    ref: 294ef95f43e5a455914f3e453ccb1dc85d521c88
+    publisher: Microsoft
+    tier: vendor-official
+    license: MIT
+    license_files: [LICENSE.txt]
+    plugins:
+      - path: .
+        category: Microsoft 365
+        include: [skills, README.md, CHANGELOG.md]
+
+  - id: microsoft-learn-mcp
+    repo: microsoftdocs/mcp
+    ref: f0a9478a954c9b3a7c6525a5183466902ca60731
+    publisher: Microsoft
+    tier: vendor-official
+    license: CC-BY-4.0 AND MIT
+    license_files: [LICENSE, LICENSE-CODE, ThirdPartyNotices.md]
+    plugins:
+      - path: .
+        category: MCP Servers
+        include: [skills, .mcp.json, README.md]
+
+  - id: sharepoint-skills
+    repo: pnp/sharepoint-skills
+    ref: 4716a1e6a228ef61f2cf8cd807e8056ba56b8e67
+    publisher: PnP (Microsoft 365 & Power Platform Community)
+    tier: community
+    license: MIT
+    license_files: [LICENSE]
+    plugins:
+      - path: .
+        name: sharepoint-skills
+        display_name: SharePoint Skills (PnP)
+        description: "85 SharePoint and Microsoft 365 skills from the PnP community: library and permission audits, information architecture, intranet governance, RFP responses, dashboards and page styling."
+        skills_dir: Skills/*/*
+        include: [README.md]
+        category: Microsoft 365
+        version: 1.0.0
+
+  # --------------------------------------------------------------- Community
+  # awesome-copilot keeps 470+ single skills in one folder. They are split into
+  # themed plugins by the first pattern that matches the skill name. Skills whose
+  # name is already provided by a first-party or vendor-official plugin are skipped.
+  - id: awesome-copilot
+    repo: github/awesome-copilot
+    ref: a79765242d31b158ce279f11a88f7eb155a52aea
+    publisher: GitHub awesome-copilot community
+    tier: community
+    license: MIT
+    license_files: [LICENSE]
+    collection:
+      skills_dir: skills
+      prefix: awesome-copilot-
+      version: 1.0.0
+      buckets:
+        - name: productivity
+          match: "^(gtm-|from-the-other-side)"
+        - name: business-apps
+          category: Low-code
+          description: "Community skills for Power Platform, Power BI, Dataverse, Dynamics 365, declarative agents, TypeSpec API plugins, Salesforce and SAP integration."
+          match: "^(power-|powerbi|flowstudio-|dataverse-|d365-|declarative-agents|mcp-create-declarative-agent|mcp-create-adaptive-cards|mcp-copilot-studio|mcp-deploy-manage-agents|typespec-|workiq|sap-|salesforce-|snowflake-)"
+        - name: security
+          category: Security
+          description: "Community security skills: threat modelling, CodeQL, secret scanning, Dependabot, GitHub Actions hardening, OWASP for agents, supply chain and GDPR reviews."
+          match: "(security|threat-model|tm7-|codeql|secret-scanning|dependabot|gdpr|owasp|supply-chain|hardening|data-breach|agent-governance|audit-integrity|rls-|ingress-nginx|trusted-publishing|sandbox-npm|entra-agent)"
+        - name: azure
+          category: Azure
+          description: "Community Azure skills: cost optimisation, pricing, deployment preflight, Well-Architected reviews, Static Web Apps, Logic Apps, AVM Bicep updates and IaC import."
+          match: "^(az-|azure-|appinsights|aspire|cosmosdb|update-avm|import-infrastructure|terraform-|logicapps|cloud-design-patterns|arduino-azure|python-azure-iot|foundry-|microsoft-docs|microsoft-code-reference|microsoft-skill-creator|msgraph)"
+        - name: devops
+          category: DevOps
+          description: "Community DevOps skills: GitHub Actions, containerisation, conventional commits, branching, releases, PR workflows, Linux triage and AWS operations."
+          match: "(github-actions|devops|ci-gate|containerize|dockerfile|^git-|^conventional-|gitmoji|rebase|github-release|codespaces|^pr-|copilot-pr-autopilot|linux-triage|^batch-|editorconfig|repo-standardizer|tugboat|incident-postmortem|^aws-|nuget-manager|msstore|microsoft-store|publish-to-pages|^diagnose|make-repo-contribution|github-issues|issue-fields|copilot-usage-metrics|copilot-spaces|gh-attach|npm-|bigquery-pipeline)"
+        - name: dotnet
+          category: Developer
+          description: "Community .NET skills: C# async and testing frameworks, ASP.NET Core, EF Core, Blazor, MVVM Toolkit, WinUI 3 migration and Roslyn analyzers."
+          match: "(dotnet|csharp|aspnet|ef-core|efcore|blazor|mvvm|winui|winmd|roslyn|resx|system-commandline|pester|nuget|polytype)"
+        - name: java
+          category: Developer
+          description: "Community Java and Kotlin skills: Spring Boot, Quarkus, Helidon, JPA, JUnit, Testcontainers, GraalVM native images and Jakarta migration."
+          match: "(^java|-java|spring|quarkus|kotlin|helidon|jakarta)"
+        - name: ai-agents
+          category: AI & Agents
+          description: "Community skills for building agents and MCP servers: prompt engineering, evals, tracing, RAG, vector stores and MCP server generators for many languages."
+          match: "(agent|arize|phoenix|prompt|eval|llms|copilot-sdk|semantic-kernel|^mcp-|-mcp-|pinecone|qdrant|embedding|(^|-)rag($|-)|context-matic|harness-engineering|structured-autonomy|on-device|nano-banana|generate-image|webmcpify|codebase-memory|mini-context-graph|memory-merger|remember|autoresearch|copilot-cli|copilot-instructions|generate-custom-instructions|github-copilot-starter|suggest-awesome|skill-distribution|intent-drift|what-context-needed|first-ask|boost-prompt|tldr-prompt|ai-ready|acreadiness)"
+        - name: web
+          category: Developer
+          description: "Community front-end skills: React 18/19 migrations, Playwright and Cypress, web performance, UI design review and VS Code extensions."
+          match: "(react|vue|typescript|javascript|next-intl|frontend|ui-|-ui|web|playwright|cypress|chrome-devtools|gsap|lightweight-charts|landing-page|markstream|penpot|lsp-setup|vscode-ext|v-development)"
+        - name: data
+          category: Data & Analytics
+          description: "Community data skills: SQL and PostgreSQL review and tuning, Oracle-to-PostgreSQL migration, SSMA, Fabric lakehouse and Redis."
+          match: "(sql|postgres|oracle|ssma|fabric|datanalysis|redis|upstash|shuffle-json|geofeed|data-)"
+        - name: testing
+          category: Engineering
+          description: "Community quality skills: test gap audits, pytest coverage, bug reproduction briefs, quality playbooks and verification checklists."
+          match: "(test|pytest|junit|xunit|nunit|mstest|tunit|quality|scoutqa|doublecheck|bug-|poka-yoke|verify|eyeball|caption-qa|coverage)"
+        - name: docs-planning
+          category: Architecture
+          description: "Community planning and documentation skills: specifications, implementation plans, epics and PRDs, ADRs, blueprints, diagrams, READMEs and refactoring plans."
+          match: "(readme|doc|specification|implementation-plan|blueprint|architect|breakdown-|^prd|technical-spike|plantuml|drawio|draw-io|excalidraw|diagram|tldr|code-tour|markdown|md-to|convert-|mkdocs|context-map|refactor|code-exemplars|coding-standards|comments|codebase-knowledge|gen-specs|create-github|impediment|rollout-plan|create-agentsmd|repo-story|project-workflow|folder-structure|technology-stack|api-breaking|openapi|protobuf|build-evidence-map|mentoring)"
+        - name: languages
+          category: Developer
+          description: "Community skills for Python, Go, Rust, C++ (vcpkg), scripting and creative tools (Adobe, FreeCAD, Rhino, ImageMagick, shaders)."
+          match: "(python|^go-|rust|ruby|php|swift|ruff|vcpkg|minecraft|game-engine|shader|freecad|rhino|adobe|transloadit|image|pdftk|cli-mastery|batch)"
+        - name: productivity
+          category: Productivity
+          description: "Community productivity skills: meeting minutes, email drafting, daily planning, writing aids, go-to-market playbooks and other general-purpose helpers."
+          match: ".*"
+
+  # ------------------------------------------------- Business Central and Agent 365
+  - id: bcquality
+    repo: microsoft/BCQuality
+    ref: 39daa488c3eb2bb5ecf90df519a3768d8abe69ec
+    publisher: Microsoft
+    tier: vendor-official
+    license: MIT
+    license_files: [LICENSE]
+    note: BCQuality's skills route through its knowledge base and run PowerShell (pwsh) tools to build a local index; install PowerShell 7 where it is used.
+    plugins:
+      # The three entry skills read the knowledge layers and tools at the plugin root, so those folders come along.
+      - path: .
+        name: bcquality
+        display_name: BCQuality for Business Central
+        include: [skills, microsoft, community, custom, schemas, tools, README.md]
+        category: Developer
+
+  - id: agent365-skills
+    repo: microsoft/agent365-skills
+    ref: f489823e0c3f2ca1eebb7ae90b8e7bb16bee2f70
+    publisher: Microsoft
+    tier: vendor-official
+    license: MIT
+    license_files: [LICENSE]
+    plugins:
+      # scripts/ only serves the SessionStart version-check hook, which the sync removes.
+      - { path: plugins/agent365, display_name: Agent 365, exclude: [scripts], category: AI & Agents }
+
+  # --------------------------------------------------------- Power CAT (Power Platform)
+  # Not vendored: powercat-admin-digest, powercat-adoption and powercat-dataverse (their skills are
+  # <name>.md files, not SKILL.md, so no agent loads them); powercat-template (applies Microsoft
+  # Power CAT's own branding); powercat-skills-router (proposes installs from marketplaces outside
+  # this governed one).
+  - id: power-cat-skills
+    repo: microsoft/power-cat-skills
+    ref: aefc419f1cb953bf26faf9bd315f5e321e989880
+    publisher: Microsoft
+    tier: vendor-official
+    license: MIT
+    license_files: [LICENSE]
+    plugins:
+      - { path: plugins/powercat-architecture-advisor, category: Low-code }
+      - { path: plugins/powercat-canvas-apps, category: Low-code }
+      - { path: plugins/powercat-code-apps, category: Low-code }
+      - { path: plugins/powercat-codeappscompact, category: Low-code }
+      - { path: plugins/powercat-governance, category: Low-code }
+      - { path: plugins/powercat-overflow, category: Low-code }
+      - { path: plugins/powercat-overpage, category: Low-code }
+      - { path: plugins/powercat-pcf, category: Low-code }
+      - path: plugins/powercat-procode-eval
+        name: powercat-procode-eval
+        description: "Automated eval generation for Power Apps Code Apps and Generative Pages: feature presence checks, unit tests, static security analysis and an HTML dashboard."
+        category: Low-code
+      - path: Power Platform Migration Factory
+        flat_skills: true
+        category: Low-code
+      - { path: plugins/loop-my-prompt, category: Productivity }
+
+  # ------------------------------------------------------------- CAT agent skills
+  # The gallery mixes Microsoft-built plugins and individual community submissions; they are
+  # vendored separately so each gets the right trust tier.
+  - id: cat-agent-skills
+    repo: microsoft/cat-agent-skills
+    ref: 8ae0d398403a7dc41b15773a2c93f48586297df6
+    publisher: Microsoft
+    tier: vendor-official
+    license: MIT
+    license_files: [LICENSE]
+    note: Built for Microsoft 365 Copilot Cowork; the skills also load in Claude Code and GitHub Copilot, but some steps assume Microsoft 365 data and connectors.
+    # Gallery icons and Cowork audience settings; manifest.json (the Cowork app manifest) is kept for Cowork deployment.
+    exclude: [color.png, outline.png, addendum.json]
+    plugins:
+      # Submissions whose metadata.json sets builtByMicrosoft: true.
+      - { path: submissions/accounting-for-cowork, flat_skills: true, category: Industry & Business }
+      - { path: submissions/capital-markets-for-cowork, flat_skills: true, category: Industry & Business }
+      - { path: submissions/clinical-documentation-companion, flat_skills: true, category: Industry & Business }
+      - { path: submissions/customer-service-order-support, flat_skills: true, category: Industry & Business }
+      - { path: submissions/deliverable-review-quality-gate, flat_skills: true, category: Industry & Business }
+      - { path: submissions/denials-appeals-response, flat_skills: true, category: Industry & Business }
+      - { path: submissions/discharge-care-transition, flat_skills: true, category: Industry & Business }
+      - { path: submissions/education-for-cowork, flat_skills: true, category: Industry & Business }
+      - { path: submissions/engagement-closeout-knowledge-harvest, flat_skills: true, category: Industry & Business }
+      - { path: submissions/engagement-mobilization-onboarding-pack, flat_skills: true, category: Industry & Business }
+      - { path: submissions/engagement-staffing-bench-match, flat_skills: true, category: Industry & Business }
+      - { path: submissions/finance-for-cowork, flat_skills: true, category: Industry & Business }
+      - { path: submissions/fsi-asset-management, flat_skills: true, category: Industry & Business }
+      - { path: submissions/fsi-commercial-banking, flat_skills: true, category: Industry & Business }
+      - { path: submissions/fsi-risk-and-compliance, flat_skills: true, category: Industry & Business }
+      - { path: submissions/legal-for-cowork, flat_skills: true, category: Industry & Business }
+      - { path: submissions/maintenance-triage, flat_skills: true, category: Industry & Business }
+      - { path: submissions/prior-auth-assist, flat_skills: true, category: Industry & Business }
+      - { path: submissions/product-content-catalog-enrichment, flat_skills: true, category: Industry & Business }
+      - { path: submissions/quality-inspection, flat_skills: true, category: Industry & Business }
+      - { path: submissions/reg-submission-authoring, flat_skills: true, category: Industry & Business }
+      - { path: submissions/returns-refund-case, flat_skills: true, category: Industry & Business }
+      - { path: submissions/safety-incident-assist, flat_skills: true, category: Industry & Business }
+      - { path: submissions/sales-for-cowork, flat_skills: true, category: Industry & Business }
+      - { path: submissions/service-for-cowork, flat_skills: true, category: Industry & Business }
+      - { path: submissions/store-associate-assist, flat_skills: true, category: Industry & Business }
+      - { path: submissions/store-task-promotion-execution, flat_skills: true, category: Industry & Business }
+      - { path: submissions/supplier-disruption, flat_skills: true, category: Industry & Business }
+      - { path: submissions/time-expense-narrative-compliance, flat_skills: true, category: Industry & Business }
+      - { path: submissions/work-order-assist, flat_skills: true, category: Industry & Business }
+
+  - id: cat-agent-skills-community
+    repo: microsoft/cat-agent-skills
+    ref: 8ae0d398403a7dc41b15773a2c93f48586297df6
+    publisher: CAT agent skills community contributors
+    tier: community
+    license: MIT
+    license_files: [LICENSE]
+    note: Individual community submissions, many written for Copilot Studio or Scout agents. Review before enabling.
+    collection:
+      skills_dir: submissions
+      prefix: cat-agent-skills-
+      title_prefix: CAT Agent Skills
+      keyword: cat-agent-skills
+      version: 1.0.0
+      buckets:
+        - name: community
+          category: AI & Agents
+          description: "Community-contributed agent skills from the CAT Agent Skills gallery for Cowork, Copilot Studio and Scout agents: productivity, document handling, agent development and line-of-business tasks."
+          match: "^[a-z0-9]"
+
+# Official sources reviewed but not vendored.
+link_only:
+  - repo: microsoft/power-cat-skills
+    reason: "Partly vendored (11 plugins). Not taken: powercat-admin-digest, powercat-adoption and powercat-dataverse (no SKILL.md files, so agents cannot load them), powercat-template (applies Microsoft Power CAT's own branding) and powercat-skills-router (proposes installs from marketplaces outside this one)."
+  - repo: microsoft/upgrade-agent-plugins
+    reason: Pre-release licence does not allow redistribution. Install it from its own marketplace.
+  - repo: dotnet/modernize-dotnet
+    reason: Pre-release licence and no Agent Skills.
+  - repo: microsoft/modernize-java
+    reason: No Agent Skills.
+  - repo: Azure/azure-resiliency-agent
+    reason: No Agent Skills.

@@ -1,0 +1,9 @@
+{
+  "name": "terraform-platform",
+  "displayName": "Terraform Platform",
+  "version": "1.0.0",
+  "description": "Terraform on Azure the enterprise way: module standards, plan/approve/apply pipelines for Azure DevOps and GitHub with workload identity federation, brownfield import and Azure landing zones.",
+  "author": { "name": "Platform Engineering" },
+  "license": "Apache-2.0",
+  "keywords": ["terraform", "azure", "iac", "pipelines", "landing-zone", "import", "oidc"]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "delivery-playbooks",
+  "displayName": "Delivery Playbooks",
+  "version": "1.0.0",
+  "description": "End-to-end playbooks that chain the marketplace's skills for whole engagements: a greenfield kickoff from idea to first production release, brownfield onboarding of an existing estate, and Azure Well-Architected reviews that end in a prioritised backlog.",
+  "author": { "name": "Architecture Office" },
+  "license": "Apache-2.0",
+  "keywords": ["architecture", "greenfield", "brownfield", "well-architected", "playbook", "azure", "onboarding"]
+}

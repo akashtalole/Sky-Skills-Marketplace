@@ -1,0 +1,19 @@
+{
+  "name": "safety-incident-assist",
+  "displayName": "Safety Incident Assist",
+  "version": "2.0.0-rc.7+f483bade",
+  "description": "Prepare cited incident drafts from supplied local evidence, with draft classification, proposed unsent routing, and a write-up for qualified EHS review.",
+  "author": {
+    "name": "Microsoft"
+  },
+  "homepage": "https://github.com/microsoft/cat-agent-skills/tree/8ae0d398403a7dc41b15773a2c93f48586297df6/submissions/safety-incident-assist",
+  "repository": "https://github.com/microsoft/cat-agent-skills",
+  "license": "MIT",
+  "keywords": [
+    "safety",
+    "ehs",
+    "incident",
+    "manufacturing",
+    "drafting"
+  ]
+}

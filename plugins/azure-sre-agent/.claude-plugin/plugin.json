@@ -1,0 +1,16 @@
+{
+  "name": "azure-sre-agent",
+  "version": "0.4.4+90e6fd3a",
+  "description": "Azure SRE Agent canvas for diagnosing failing Azure apps, correlating ICM/S360 tickets, and operating Azure SRE Agent resources.",
+  "author": {
+    "name": "Microsoft"
+  },
+  "homepage": "https://github.com/microsoft/azure-dev-tools/tree/affff479d8f7e8ef75528279756262acc631a106/canvases/azure-sre-agent",
+  "repository": "https://github.com/microsoft/azure-dev-tools",
+  "license": "MIT",
+  "extensions": {
+    "com.github.copilot": {
+      "logo": "assets/preview.png"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "mcpServers": {
+    "azure-devops": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@azure-devops/mcp@2.11.1",
+        "${AZURE_DEVOPS_ORG}",
+        "--authentication",
+        "azcli",
+        "-d",
+        "core",
+        "work",
+        "work-items",
+        "repositories",
+        "pipelines",
+        "wiki",
+        "search",
+        "test-plans",
+        "advanced-security"
+      ]
+    }
+  }
+}

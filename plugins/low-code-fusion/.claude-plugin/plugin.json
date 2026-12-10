@@ -1,0 +1,9 @@
+{
+  "name": "low-code-fusion",
+  "displayName": "Low-Code Fusion",
+  "version": "1.0.0",
+  "description": "Enterprise Power Platform and Copilot Studio: solution ALM with Azure DevOps or GitHub and workload identity federation, tenant governance with Managed Environments and data policies, enterprise-grade Copilot Studio agents, and fusion teams where makers and pro developers ship together.",
+  "author": { "name": "Business Applications Platform" },
+  "license": "Apache-2.0",
+  "keywords": ["power-platform", "copilot-studio", "low-code", "alm", "governance", "dataverse", "fusion-teams"]
+}

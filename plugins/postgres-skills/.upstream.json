@@ -1,0 +1,14 @@
+{
+  "source": "postgres-skills",
+  "repository": "microsoft/postgres-skills",
+  "ref": "eb191ef09bc0a71c64a3916e5ac9f094021e1c7e",
+  "path": "plugin",
+  "url": "https://github.com/microsoft/postgres-skills/tree/eb191ef09bc0a71c64a3916e5ac9f094021e1c7e/plugin",
+  "publisher": "Microsoft",
+  "tier": "vendor-official",
+  "license": "MIT",
+  "upstream_name": "postgres-skills",
+  "upstream_version": "0.3.0",
+  "removed": [],
+  "skipped_files": []
+}

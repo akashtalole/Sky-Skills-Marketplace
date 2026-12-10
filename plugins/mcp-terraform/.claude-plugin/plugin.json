@@ -1,0 +1,9 @@
+{
+  "name": "mcp-terraform",
+  "displayName": "Terraform MCP Server",
+  "version": "1.0.0",
+  "description": "Pre-configured HashiCorp Terraform MCP Server (1.4.1, Docker) for live provider, module and policy documentation from the Terraform Registry, plus a skill that grounds every generated Terraform change in it.",
+  "author": { "name": "Platform Engineering" },
+  "license": "Apache-2.0",
+  "keywords": ["mcp", "terraform", "registry", "azurerm", "avm", "hcp-terraform"]
+}

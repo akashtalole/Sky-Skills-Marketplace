@@ -1,0 +1,16 @@
+{
+  "name": "azure-cost-health-check",
+  "version": "0.4.5+2b3c6077",
+  "description": "Copilot canvas extension for direct ARM-based Azure Cost Management and AI Foundry usage health checks with native alerts and Flint-powered visualizations.",
+  "author": {
+    "name": "Microsoft"
+  },
+  "homepage": "https://github.com/microsoft/azure-dev-tools/tree/affff479d8f7e8ef75528279756262acc631a106/canvases/azure-cost-health-check",
+  "repository": "https://github.com/microsoft/azure-dev-tools",
+  "license": "MIT",
+  "extensions": {
+    "com.github.copilot": {
+      "logo": "assets/preview.png"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "source": "skills-for-fabric",
+  "repository": "microsoft/skills-for-fabric",
+  "ref": "648d30851e7463701f879d700c2783d820deabba",
+  "path": "plugins/powerbi-authoring",
+  "url": "https://github.com/microsoft/skills-for-fabric/tree/648d30851e7463701f879d700c2783d820deabba/plugins/powerbi-authoring",
+  "publisher": "Microsoft",
+  "tier": "vendor-official",
+  "license": "MIT",
+  "upstream_name": "powerbi-authoring",
+  "upstream_version": "0.3.24",
+  "removed": [],
+  "skipped_files": []
+}

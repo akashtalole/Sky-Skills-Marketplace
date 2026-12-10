@@ -1,7 +1,7 @@
 ---
 title: Install
 layout: default
-nav_order: 3
+nav_order: 6
 has_children: true
 has_toc: false
 permalink: /install/
@@ -37,6 +37,6 @@ that matches your agent.
 | **Manifest** | [`.claude-plugin/marketplace.json`](https://github.com/{{ repo }}/blob/main/.claude-plugin/marketplace.json) |
 
 {: .note }
-Plugins only change what your agent knows. They don't grant it new permissions. The
-skills here contain instructions and templates only, with no hooks, MCP servers or
-executables.
+Skills change what your agent knows, not what it may do. Plugins that start
+[MCP servers]({{ '/mcp/' | relative_url }}) (marked **MCP** in the catalog) give the agent tools that act with
+*your* identity, so they start read-only or ask before writing. Hooks are removed from every vendored plugin.

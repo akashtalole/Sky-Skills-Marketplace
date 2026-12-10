@@ -1,0 +1,5 @@
+# __APP_NAME__ agent
+
+__AGENT_INSTRUCTIONS__
+
+Ground every structural claim in the deterministic `analyze_text` metrics returned by the `__SKILL_NAME__` MCP Hosted Skill (`characters`, `words`, `lines`, `markdownHeadings`, `questions`, `estimatedTokens`). Never fabricate tool results or simulate responses when the MCP skill or Azure AI Gateway is unavailable.

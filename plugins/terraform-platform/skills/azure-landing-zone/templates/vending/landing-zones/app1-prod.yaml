@@ -1,0 +1,36 @@
+# Application landing zone request. File name = landing zone name: <app>-<dev|test|prod>.yaml
+# Open a PR with this file; the platform team reviews the plan and approves the apply.
+
+location: westeurope
+environment: prod                    # dev | test | prod
+management_group: corp               # corp (private, hub-connected) | online (internet-facing) | sandbox
+address_space:
+  - 10.20.16.0/22                    # from the region's supernet; CI rejects overlaps
+
+owner: app1-owners@contoso.com       # receives budget alerts
+cost_center: CC-1234
+data_classification: confidential    # public | internal | confidential | restricted
+monthly_budget: 5000
+budget_start_month: "2027-01"        # YYYY-MM, a current or future month
+
+hub_has_gateway: true                # false if the regional hub has no VPN/ExpressRoute gateway
+
+resource_groups:                     # extra resource groups for the workload (optional)
+  app: rg-app1-prod-weu-001
+  data: rg-app1-data-prod-weu-001
+
+# Where the workload deploys from. Keep one of the two blocks.
+github:
+  organization: contoso
+  repository: app1                   # environments "prod-plan" and "prod" must exist in the repo
+
+# azure_devops:
+#   # Copy issuer and subject from each service connection's "Workload identity federation"
+#   # details. New connections use the Microsoft Entra issuer; the old
+#   # https://vstoken.dev.azure.com issuer is deprecated (retirement 1 July 2027).
+#   plan:
+#     issuer: https://login.microsoftonline.com/<tenant-id>/v2.0
+#     subject: <subject shown on sc-app1-prod-plan>
+#   apply:
+#     issuer: https://login.microsoftonline.com/<tenant-id>/v2.0
+#     subject: <subject shown on sc-app1-prod>

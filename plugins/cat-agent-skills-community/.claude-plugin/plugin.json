@@ -1,0 +1,18 @@
+{
+  "name": "cat-agent-skills-community",
+  "displayName": "CAT Agent Skills: Community",
+  "version": "1.0.0+b75b0d8c",
+  "description": "Community-contributed agent skills from the CAT Agent Skills gallery for Cowork, Copilot Studio and Scout agents: productivity, document handling, agent development and line-of-business tasks.",
+  "author": {
+    "name": "CAT agent skills community contributors",
+    "url": "https://github.com/microsoft/cat-agent-skills"
+  },
+  "homepage": "https://github.com/microsoft/cat-agent-skills/tree/8ae0d398403a7dc41b15773a2c93f48586297df6/submissions",
+  "repository": "https://github.com/microsoft/cat-agent-skills",
+  "license": "MIT",
+  "keywords": [
+    "community",
+    "cat-agent-skills",
+    "community"
+  ]
+}

@@ -101,7 +101,8 @@ Re-run the script with `--force` to pick up new versions of those skills.
 If you'd rather not install plugins, copy skills to your personal folder:
 
 ```bash
-./scripts/install-skills.sh --target copilot                  # every skill
+./scripts/install-skills.sh --target copilot --persona devops  # one persona kit
+./scripts/install-skills.sh --target copilot --tier first-party  # only our own skills
 ./scripts/install-skills.sh --target copilot --skill code-review --skill adr
 ```
 
@@ -117,7 +118,18 @@ Then run `/skills reload` in an open session, or start a new one.
 | `--target repo --dest DIR` | Install into `DIR/.github/skills` |
 | `--dest DIR` | Install into any folder |
 | `--plugin NAME` | Only that plugin's skills (repeatable) |
+| `--persona ID` | Only the plugins in that persona kit: `devops`, `security`, `developer`, `lowcode`, `architect`, `data` (repeatable) |
+| `--tier TIER` | Only plugins of that trust tier: `first-party`, `vendor-official`, `community` (repeatable) |
 | `--skill NAME` | Only that skill (repeatable) |
 | `--force` | Replace skills that already exist |
 | `--dry-run` | Show what would be copied |
-| `--list` | List plugins and skills |
+| `--list` | List plugins (with tier) and skills |
+
+A skills folder is flat, so a few skill names (for example `report-issue` and `telemetry` in the Power Platform
+plugins) exist in more than one plugin. The script processes plugins in marketplace order, first-party first, keeps
+the first copy and reports the rest as `dup`. Pass `--plugin` to choose a specific one. Plugin installs don't have
+this problem because they namespace skills by plugin.
+
+A skills folder also can't carry MCP servers. To use the MCP plugins (`mcp-azure-devops`, `mcp-terraform`,
+`mcp-github`, `mcp-azure`), install them as plugins or copy their `.mcp.json` server entries into your client's MCP
+configuration. See [MCP servers]({{ '/mcp/' | relative_url }}).

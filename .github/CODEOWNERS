@@ -7,8 +7,24 @@
 /.claude-plugin/marketplace.json    @akashtalole
 /.github/                           @akashtalole
 /scripts/                           @akashtalole
+/upstream/                          @akashtalole
+/catalog.yml                        @akashtalole
 
 # Plugin owners (one line per plugin).
 /plugins/engineering-standards/     @akashtalole
 /plugins/devops-toolkit/            @akashtalole
 /plugins/architecture-docs/         @akashtalole
+/plugins/terraform-platform/        @akashtalole
+/plugins/azure-devops-platform/     @akashtalole
+/plugins/security-engineering/      @akashtalole
+/plugins/pro-code-delivery/         @akashtalole
+/plugins/low-code-fusion/           @akashtalole
+/plugins/delivery-playbooks/        @akashtalole
+/plugins/mcp-azure/                 @akashtalole
+/plugins/mcp-azure-devops/          @akashtalole
+/plugins/mcp-terraform/             @akashtalole
+/plugins/mcp-github/                @akashtalole
+
+# Vendored plugins (with .upstream.json) fall under the default owner above. Their
+# updates arrive as the weekly upstream-sync pull request; assign reviewers per
+# publisher here if you want, e.g. /plugins/terraform/ @your-org/platform

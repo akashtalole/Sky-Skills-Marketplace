@@ -1,0 +1,20 @@
+{
+  "name": "reg-submission-authoring",
+  "displayName": "Reg Submission Authoring",
+  "version": "1.0.3+4be62dc7",
+  "description": "A cited first draft of a clinical study report or 510(k) section set: plan the sections from the locked protocol, SAP and TLFs, draft each one from source facts, check every number and population against the sources and assemble the draft with its open items.",
+  "author": {
+    "name": "Microsoft"
+  },
+  "homepage": "https://github.com/microsoft/cat-agent-skills/tree/8ae0d398403a7dc41b15773a2c93f48586297df6/submissions/reg-submission-authoring",
+  "repository": "https://github.com/microsoft/cat-agent-skills",
+  "license": "MIT",
+  "keywords": [
+    "healthcare",
+    "life-sciences",
+    "regulatory",
+    "clinical-study-report",
+    "510k",
+    "medical-writing"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "EnvironmentVariables": [
+    {
+      "SchemaName": "contoso_ApiBaseUrl",
+      "Value": "https://api-test.contoso.com"
+    },
+    {
+      "SchemaName": "contoso_ApprovalThreshold",
+      "Value": "5000"
+    }
+  ],
+  "ConnectionReferences": [
+    {
+      "LogicalName": "contoso_sharedcommondataserviceforapps_1a2b3",
+      "ConnectionId": "00000000000000000000000000000000",
+      "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+    },
+    {
+      "LogicalName": "contoso_sharedoffice365_4c5d6",
+      "ConnectionId": "00000000000000000000000000000000",
+      "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+    }
+  ]
+}

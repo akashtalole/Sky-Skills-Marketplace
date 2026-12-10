@@ -1,0 +1,17 @@
+{
+  "name": "msgraph-developer-skills",
+  "version": "1.0.0+3bb0c1b7",
+  "description": "Build and modernize Microsoft Graph applications with minimal, purpose-built API clients.",
+  "author": {
+    "name": "Sergio Lopez",
+    "email": "t-sergiolo@microsoft.com"
+  },
+  "homepage": "https://github.com/microsoftgraph/dev-skills/tree/294ef95f43e5a455914f3e453ccb1dc85d521c88",
+  "repository": "https://github.com/microsoftgraph/dev-skills",
+  "license": "MIT",
+  "keywords": [
+    "microsoft-graph",
+    "agent-skills",
+    "sdk"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "fsi-asset-management",
+  "displayName": "Asset Management",
+  "version": "1.0.1+596e9114",
+  "description": "RFP and DDQ drafting, investment commentary, research briefs, peer product comparisons, client review prep, and consultant database refreshes for institutional asset managers.",
+  "author": {
+    "name": "Microsoft"
+  },
+  "homepage": "https://github.com/microsoft/cat-agent-skills/tree/8ae0d398403a7dc41b15773a2c93f48586297df6/submissions/fsi-asset-management",
+  "repository": "https://github.com/microsoft/cat-agent-skills",
+  "license": "MIT",
+  "keywords": [
+    "financial-services",
+    "asset-management",
+    "rfp",
+    "ddq",
+    "investment-commentary"
+  ]
+}

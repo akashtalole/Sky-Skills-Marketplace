@@ -1,0 +1,9 @@
+{
+  "name": "pro-code-delivery",
+  "displayName": "Pro-Code Delivery",
+  "version": "1.0.0",
+  "description": "Ship services on Azure quickly and safely: a greenfield service blueprint with repository, CI/CD, observability and security built in; an evidence-based assessment of existing codebases; and a phased modernization roadmap using the strangler fig pattern and GitHub Copilot modernization tools.",
+  "author": { "name": "Developer Platform" },
+  "license": "Apache-2.0",
+  "keywords": ["developer", "greenfield", "brownfield", "modernization", "azure", "dotnet", "java", "architecture"]
+}

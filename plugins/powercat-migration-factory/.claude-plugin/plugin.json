@@ -1,0 +1,23 @@
+{
+  "name": "powercat-migration-factory",
+  "version": "1.0.3+dd2f848b",
+  "description": "Power Platform Migration Factory skills for modernizing legacy forms and app data sources into Power Apps and Dataverse.",
+  "author": {
+    "name": "Microsoft",
+    "url": "https://www.microsoft.com"
+  },
+  "homepage": "https://github.com/microsoft/power-cat-skills/tree/aefc419f1cb953bf26faf9bd315f5e321e989880/Power Platform Migration Factory",
+  "repository": "https://github.com/microsoft/power-cat-skills",
+  "license": "MIT",
+  "keywords": [
+    "migration",
+    "airtable",
+    "power-platform",
+    "power-apps",
+    "dataverse",
+    "infopath",
+    "nintex",
+    "canvas-apps",
+    "sharepoint-lists"
+  ]
+}

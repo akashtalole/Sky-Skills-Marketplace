@@ -1,0 +1,20 @@
+{
+  "name": "engagement-closeout-knowledge-harvest",
+  "displayName": "Closeout Knowledge Harvest",
+  "version": "1.0.5+97c316a9",
+  "description": "Reusable knowledge from a finished engagement without leaking client confidences: assemble the final deliverables, decision log and retrospective, score reusable assets, cluster lessons learned, hold anything that fails the confidentiality gate and draft a sanitised knowledge record for practice review.",
+  "author": {
+    "name": "Microsoft"
+  },
+  "homepage": "https://github.com/microsoft/cat-agent-skills/tree/8ae0d398403a7dc41b15773a2c93f48586297df6/submissions/engagement-closeout-knowledge-harvest",
+  "repository": "https://github.com/microsoft/cat-agent-skills",
+  "license": "MIT",
+  "keywords": [
+    "professional-services",
+    "closeout",
+    "knowledge-management",
+    "lessons-learned",
+    "reuse",
+    "confidentiality"
+  ]
+}

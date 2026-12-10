@@ -1,0 +1,84 @@
+# Build → SBOM → provenance attestation → verify → deploy with OIDC (GitHub Actions).
+# Actions are pinned to full commit SHAs; Dependabot (package-ecosystem: github-actions) updates them.
+name: build-and-deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions: {}
+
+jobs:
+  dependency-review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: high
+          comment-summary-in-pr: on-failure
+
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write       # for the attestation signature (Sigstore)
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Build
+        run: |
+          mkdir -p dist
+          # replace with the real build, e.g. dotnet publish / npm ci && npm run build
+          tar -czf dist/app.tgz src
+
+      - name: SBOM (SPDX)
+        run: |
+          # Any SBOM generator works; pin its version. Example: Microsoft SBOM tool or Syft.
+          echo "generate SBOM into dist/sbom.spdx.json"
+
+      - name: Attest build provenance
+        if: github.ref == 'refs/heads/main'
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: dist/app.tgz
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: app
+          path: dist/
+
+  deploy-prod:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    environment: prod        # required reviewers + deployment branch policy: main
+    permissions:
+      contents: read
+      id-token: write        # OIDC to Azure
+      attestations: read
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: app
+          path: dist
+
+      - name: Verify provenance
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh attestation verify dist/app.tgz --repo "${{ github.repository }}"
+
+      - uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Deploy
+        run: echo "az webapp deploy … --src-path dist/app.tgz"

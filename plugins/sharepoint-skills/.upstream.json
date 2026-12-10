@@ -1,0 +1,14 @@
+{
+  "source": "sharepoint-skills",
+  "repository": "pnp/sharepoint-skills",
+  "ref": "4716a1e6a228ef61f2cf8cd807e8056ba56b8e67",
+  "path": ".",
+  "url": "https://github.com/pnp/sharepoint-skills/tree/4716a1e6a228ef61f2cf8cd807e8056ba56b8e67",
+  "publisher": "PnP (Microsoft 365 & Power Platform Community)",
+  "tier": "community",
+  "license": "MIT",
+  "upstream_name": "sharepoint-skills",
+  "upstream_version": "1.0.0",
+  "removed": [],
+  "skipped_files": []
+}

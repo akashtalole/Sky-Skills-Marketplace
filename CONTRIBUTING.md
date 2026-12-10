@@ -43,3 +43,14 @@ examples, is on the catalog site:
 
 The plugin's owning team reviews through [CODEOWNERS](.github/CODEOWNERS). When the pull request merges, the
 catalog site updates automatically.
+
+## Upstream (vendored) plugins
+
+Plugins with a `.upstream.json` file are copies of an official or community repository. Don't edit them here: the
+next sync overwrites your change.
+
+- **Add a source or plugin**: edit [`upstream/sources.yaml`](upstream/sources.yaml) (repository, full commit SHA,
+  publisher, tier, licence, and the plugin paths), then run `make sync ONLY=<source-id>` and `make validate`.
+- **Update**: the weekly [Sync upstream skills](.github/workflows/upstream-sync.yml) workflow opens a pull request.
+  Review new skills, new `.mcp.json` servers or scripts, and licence changes before merging.
+- **Report a problem in a vendored skill** to its upstream repository (the link is in `.upstream.json`).

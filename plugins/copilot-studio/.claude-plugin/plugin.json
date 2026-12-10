@@ -1,0 +1,11 @@
+{
+  "name": "copilot-studio",
+  "version": "1.0.11+4f434472",
+  "description": "Microsoft Copilot Studio YAML authoring toolkit. Create, edit, validate, and test Copilot Studio agents using YAML files.",
+  "author": {
+    "name": "Microsoft Copilot Studio CAT Team"
+  },
+  "homepage": "https://github.com/microsoft/skills-for-copilot-studio/tree/9c42d3a612c6e06389b6e5b4eed579aaed1a8b63",
+  "repository": "https://github.com/microsoft/skills-for-copilot-studio",
+  "license": "MIT"
+}

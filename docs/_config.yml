@@ -75,6 +75,10 @@ defaults:
       path: "catalog"
     values:
       layout: default
+  - scope:
+      path: "personas"
+    values:
+      layout: default
 
 exclude:
   - Gemfile

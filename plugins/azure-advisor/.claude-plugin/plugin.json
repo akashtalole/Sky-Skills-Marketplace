@@ -1,0 +1,19 @@
+{
+  "name": "azure-advisor",
+  "version": "1.0.22+f7e8cf34",
+  "description": "Azure Advisor recommendations, service-retirement impact, and customer-ready remediation guidance.",
+  "author": {
+    "name": "Microsoft",
+    "url": "https://www.microsoft.com"
+  },
+  "homepage": "https://github.com/microsoft/azure-skills/tree/196378d7df21574f4ede6c5ad1d7d6dcebc37669/.github/plugins/azure-advisor",
+  "repository": "https://github.com/microsoft/azure-skills",
+  "license": "MIT",
+  "keywords": [
+    "azure",
+    "cloud",
+    "advisor",
+    "recommendations",
+    "remediation"
+  ]
+}

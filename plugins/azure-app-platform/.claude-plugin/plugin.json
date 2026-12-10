@@ -1,0 +1,16 @@
+{
+  "name": "azure-app-platform",
+  "version": "0.5.9+29069d18",
+  "description": "Azure App Platform inventories, traces, and operates multi-tier agentic applications centered on ACA Sandboxes.",
+  "author": {
+    "name": "Microsoft"
+  },
+  "homepage": "https://github.com/microsoft/azure-dev-tools/tree/affff479d8f7e8ef75528279756262acc631a106/canvases/azure-app-platform",
+  "repository": "https://github.com/microsoft/azure-dev-tools",
+  "license": "MIT",
+  "extensions": {
+    "com.github.copilot": {
+      "logo": "assets/preview.png"
+    }
+  }
+}

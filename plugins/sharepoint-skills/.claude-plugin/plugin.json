@@ -1,0 +1,12 @@
+{
+  "name": "sharepoint-skills",
+  "displayName": "SharePoint Skills (PnP)",
+  "version": "1.0.0+aa7d125a",
+  "description": "85 SharePoint and Microsoft 365 skills from the PnP community: library and permission audits, information architecture, intranet governance, RFP responses, dashboards and page styling.",
+  "author": {
+    "name": "PnP (Microsoft 365 & Power Platform Community)"
+  },
+  "homepage": "https://github.com/pnp/sharepoint-skills/tree/4716a1e6a228ef61f2cf8cd807e8056ba56b8e67",
+  "repository": "https://github.com/pnp/sharepoint-skills",
+  "license": "MIT"
+}

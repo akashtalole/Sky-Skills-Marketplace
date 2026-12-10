@@ -1,0 +1,11 @@
+{
+  "name": "typescript",
+  "version": "0.2.0+7aa39865",
+  "description": "Skills for TypeScript upgrades, project setup, strictness, ESM, declaration publishing, and builds.",
+  "author": {
+    "name": "Microsoft"
+  },
+  "homepage": "https://github.com/microsoft/typescript-skills/tree/7b3a142e06eb6c03ff4bd0d4e5ea373b32c1c0c9/plugins/typescript",
+  "repository": "https://github.com/microsoft/typescript-skills",
+  "license": "MIT"
+}

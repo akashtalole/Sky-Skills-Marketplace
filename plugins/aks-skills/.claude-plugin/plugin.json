@@ -1,0 +1,22 @@
+{
+  "name": "aks-skills",
+  "version": "1.0.24+53694550",
+  "description": "AKS operational skills for troubleshooting, advanced cost-efficiency analysis, known issues, GPU inference, and packet capture.",
+  "author": {
+    "name": "Microsoft",
+    "url": "https://www.microsoft.com"
+  },
+  "homepage": "https://github.com/microsoft/azure-skills/tree/196378d7df21574f4ede6c5ad1d7d6dcebc37669/.github/plugins/aks-skills",
+  "repository": "https://github.com/microsoft/azure-skills",
+  "license": "MIT",
+  "keywords": [
+    "azure",
+    "aks",
+    "kubernetes",
+    "cost-optimization",
+    "troubleshooting",
+    "known-issues",
+    "gpu-inference",
+    "packet-capture"
+  ]
+}

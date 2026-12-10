@@ -1,0 +1,11 @@
+{
+  "name": "dotnet-aspnetcore",
+  "version": "0.1.2+adc31c5e",
+  "description": "ASP.NET Core web development skills including middleware, endpoints, real-time communication, and API patterns.",
+  "author": {
+    "name": ".NET Foundation"
+  },
+  "homepage": "https://github.com/dotnet/skills/tree/be664fd4c036057473bf46a31023b243a45e00d4/plugins/dotnet-aspnetcore",
+  "repository": "https://github.com/dotnet/skills",
+  "license": "MIT"
+}

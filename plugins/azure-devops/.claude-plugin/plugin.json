@@ -1,0 +1,11 @@
+{
+  "name": "azure-devops",
+  "version": "0.0.0+9f975e1b",
+  "description": "Azure DevOps skills that drive Boards, work items, iterations, pipelines and Advanced Security alerts through the Azure DevOps MCP Server.",
+  "author": {
+    "name": "Microsoft"
+  },
+  "homepage": "https://github.com/microsoft/azure-devops-skills/tree/b418a6c8fa9fd622274882a1378e664df746f356",
+  "repository": "https://github.com/microsoft/azure-devops-skills",
+  "license": "MIT"
+}

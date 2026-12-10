@@ -1,0 +1,11 @@
+{
+  "name": "mcs-assistant",
+  "version": "1.0.2+7adea616",
+  "description": "Microsoft Copilot Studio new orchestration YAML authoring toolkit. Create, edit, validate, and test Copilot Studio agents using YAML files.",
+  "author": {
+    "name": "Microsoft Copilot Studio CAT Team"
+  },
+  "homepage": "https://github.com/microsoft/copilot-studio-plugin/tree/4014ae689d1228d86cb3aaab938b1e66f8e2e10d",
+  "repository": "https://github.com/microsoft/copilot-studio-plugin",
+  "license": "MIT"
+}

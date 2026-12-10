@@ -1,7 +1,7 @@
 ---
 title: Publish a skill
 layout: default
-nav_order: 5
+nav_order: 8
 permalink: /contributing/
 description: "Author, test and publish a skill in the Sky Skills Marketplace."
 ---
@@ -155,7 +155,7 @@ make serve    # http://127.0.0.1:4000/Sky-Skills-Marketplace/
 
 | Check | Command |
 |:--|:--|
-| Official manifest validation | `claude plugin validate .` |
+| Official manifest validation | `claude plugin validate` on the marketplace and every first-party plugin |
 | Marketplace policy (names, frontmatter, limits, links, duplicates) | `python3 scripts/catalog.py validate --strict` |
 | Changed plugins bump their version | `python3 scripts/catalog.py check-versions --base origin/main` |
 | The catalog site builds | `make site` |
@@ -167,3 +167,10 @@ make serve    # http://127.0.0.1:4000/Sky-Skills-Marketplace/
 - When the pull request merges to `main`, the site rebuilds and publishes the new
   skill within minutes. Users with auto-update get the new plugin version
   automatically. Everyone else gets it at their next `/plugin marketplace update`.
+
+## Upstream (vendored) plugins
+
+Plugins with a `.upstream.json` file are copied from official and community repositories by
+`scripts/sync_upstream.py`. Don't edit them here: change [`upstream/sources.yaml`](https://github.com/{{ site.data.catalog.repository | default: "akashtalole/Sky-Skills-Marketplace" }}/blob/main/upstream/sources.yaml)
+and run `make sync ONLY=<source-id>`. A weekly workflow proposes upstream updates as a pull request. See
+[Sources and licences]({{ '/sources/' | relative_url }}).

@@ -1,7 +1,7 @@
 ---
 title: Enterprise rollout
 layout: default
-nav_order: 4
+nav_order: 7
 permalink: /enterprise/
 description: "Roll out the Sky Skills marketplace to every developer with managed settings, version pinning and governance."
 ---
@@ -78,6 +78,37 @@ including the official one. To block specific sources instead, use
 
 Full reference: [Manage plugins for your organization](https://code.claude.com/docs/en/plugins/org).
 
+### Roll out persona kits
+
+Each [persona page]({{ '/personas/' | relative_url }}) ends with a ready-made `enabledPlugins` block for that role.
+Deliver it to the matching group through server-managed settings or MDM: platform engineers get the DevOps kit,
+security engineers the Security kit, and so on. Kits overlap, so a person in two groups gets each plugin once.
+
+### Gate by trust tier
+
+Every plugin has a [trust tier]({{ '/sources/' | relative_url }}). A sensible default is to force-enable a few
+first-party plugins, leave vendor-official plugins available to install, and block community plugins until a team
+asks for one and it has been reviewed:
+
+{% assign catalog = site.data.catalog %}{% assign community = catalog.plugins | where: "tier", "community" %}
+```json
+{
+  "enabledPlugins": {
+    "engineering-standards@{{ market }}": true,
+    "security-engineering@{{ market }}": true{% for p in community %},
+    "{{ p.name }}@{{ market }}": false{% endfor %}
+  }
+}
+```
+
+Unblock a community plugin by deleting its line once its owning team has reviewed it.
+
+### Govern MCP servers
+
+MCP servers run code or call services with the user's identity. Start them read-only, scope tokens, and allowlist
+the exact servers you approve with `allowedMcpServers`. See [MCP servers]({{ '/mcp/' | relative_url }}#governance)
+for a ready-made allowlist.
+
 ## GitHub Copilot
 
 Copilot reads the same keys from an enterprise `managed-settings.json`:
@@ -130,7 +161,7 @@ Skills are prompts that run with a developer's permissions, so treat them like c
 2. **Branch protection.** Protect `main`: require pull requests, require a CODEOWNERS
    review, and require the **Validate marketplace** check to pass.
 3. **Automated checks.** On every pull request, CI runs:
-   - `claude plugin validate .`: the official manifest validator
+   - `claude plugin validate`: the official manifest validator, on the marketplace and every first-party plugin
    - `scripts/catalog.py validate --strict`: naming, frontmatter, size limits,
      duplicate skill names, broken links and catalog metadata
    - `scripts/catalog.py check-versions`: changed plugins must bump their version
@@ -140,7 +171,9 @@ Skills are prompts that run with a developer's permissions, so treat them like c
    - don't pre-approve broad tools such as unrestricted shell access
    - add no hooks, MCP servers or executables without a security sign-off. These
      run code on developers' machines.
-5. **Lifecycle.** Deprecate a skill by saying so at the top of its description and
+5. **Vendored updates.** Upstream plugins change only through the scheduled sync pull request, reviewed like any
+   other change. Read the diff for new MCP servers, hooks, scripts and licence changes before merging.
+6. **Lifecycle.** Deprecate a skill by saying so at the top of its description and
    naming its replacement. Remove it in the next major version.
 
 ## Hosting the catalog site

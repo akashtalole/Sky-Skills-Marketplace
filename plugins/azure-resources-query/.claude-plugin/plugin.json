@@ -1,0 +1,16 @@
+{
+  "name": "azure-resources-query",
+  "version": "0.1.7+f728def2",
+  "description": "Read-only Azure Resource Graph queries with explicit scope and saved views.",
+  "author": {
+    "name": "Microsoft"
+  },
+  "homepage": "https://github.com/microsoft/azure-dev-tools/tree/affff479d8f7e8ef75528279756262acc631a106/canvases/azure-resources-query",
+  "repository": "https://github.com/microsoft/azure-dev-tools",
+  "license": "MIT",
+  "extensions": {
+    "com.github.copilot": {
+      "logo": "assets/preview.png"
+    }
+  }
+}

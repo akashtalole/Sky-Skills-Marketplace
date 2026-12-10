@@ -1,0 +1,14 @@
+{
+  "source": "github-copilot-modernization",
+  "repository": "microsoft/github-copilot-modernization",
+  "ref": "a9c9469d86e9dc078018e8fb391abc7744088078",
+  "path": "plugins/github-copilot-modernization",
+  "url": "https://github.com/microsoft/github-copilot-modernization/tree/a9c9469d86e9dc078018e8fb391abc7744088078/plugins/github-copilot-modernization",
+  "publisher": "Microsoft",
+  "tier": "vendor-official",
+  "license": "MIT",
+  "upstream_name": "github-copilot-modernization",
+  "upstream_version": "1.24.0",
+  "removed": [],
+  "skipped_files": []
+}

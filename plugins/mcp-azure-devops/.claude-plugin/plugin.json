@@ -1,0 +1,9 @@
+{
+  "name": "mcp-azure-devops",
+  "displayName": "Azure DevOps MCP Server",
+  "version": "1.0.0",
+  "description": "Pre-configured Azure DevOps MCP Server (Boards, Repos, Pipelines, Wiki, Test Plans, Advanced Security) with Azure CLI sign-in, plus a skill for safe day-to-day workflows and the remote-server option.",
+  "author": { "name": "Platform Engineering" },
+  "license": "Apache-2.0",
+  "keywords": ["mcp", "azure-devops", "boards", "repos", "pipelines", "advanced-security"]
+}

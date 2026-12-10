@@ -1,0 +1,97 @@
+# Nightly drift detection for one stack. Plans every environment with -detailed-exitcode
+# and opens a Bug when the real infrastructure no longer matches the code.
+# The project's build service identity needs "Create work items" on the area path.
+
+trigger: none
+pr: none
+
+schedules:
+  - cron: "0 3 * * *"
+    displayName: Nightly drift check
+    branches:
+      include: [main]
+    always: true
+
+parameters:
+  - name: environments
+    type: object
+    default:
+      - name: prod
+        serviceConnection: sc-<stack>-prod-plan
+        serviceConnectionId: <service-connection-guid>
+        subscriptionId: <subscription-guid>
+        backendResourceGroup: rg-tfstate-prod-weu-001
+        backendStorageAccount: sttfstateprodweu001
+        backendContainer: prod
+
+variables:
+  stack: <stack>
+  workingDirectory: infra/stacks/<stack>
+  terraformVersion: 1.17.3
+  areaPath: <Project>\<Team>
+
+pool:
+  vmImage: ubuntu-latest
+
+jobs:
+  - ${{ each env in parameters.environments }}:
+      - job: drift_${{ env.name }}
+        displayName: Drift ${{ env.name }}
+        steps:
+          - bash: |
+              set -euo pipefail
+              v='$(terraformVersion)'
+              cd "$(Agent.TempDirectory)"
+              curl -fsSLO "https://releases.hashicorp.com/terraform/${v}/terraform_${v}_linux_amd64.zip"
+              curl -fsSLO "https://releases.hashicorp.com/terraform/${v}/terraform_${v}_SHA256SUMS"
+              grep "terraform_${v}_linux_amd64.zip" "terraform_${v}_SHA256SUMS" | sha256sum -c -
+              unzip -o -q "terraform_${v}_linux_amd64.zip" -d tfbin
+              echo "##vso[task.prependpath]$(Agent.TempDirectory)/tfbin"
+            displayName: Install Terraform
+
+          - task: AzureCLI@2
+            displayName: terraform plan (drift)
+            inputs:
+              azureSubscription: ${{ env.serviceConnection }}
+              addSpnToEnvironment: true
+              scriptType: bash
+              scriptLocation: inlineScript
+              workingDirectory: $(workingDirectory)
+              inlineScript: |
+                set -euo pipefail
+                export ARM_USE_OIDC=true ARM_CLIENT_ID="$servicePrincipalId" ARM_TENANT_ID="$tenantId"
+                export ARM_SUBSCRIPTION_ID='${{ env.subscriptionId }}'
+                export ARM_ADO_PIPELINE_SERVICE_CONNECTION_ID='${{ env.serviceConnectionId }}'
+                export ARM_OIDC_AZURE_SERVICE_CONNECTION_ID='${{ env.serviceConnectionId }}'
+                export TF_IN_AUTOMATION=true TF_INPUT=false
+
+                terraform init \
+                  -backend-config="resource_group_name=${{ env.backendResourceGroup }}" \
+                  -backend-config="storage_account_name=${{ env.backendStorageAccount }}" \
+                  -backend-config="container_name=${{ env.backendContainer }}" \
+                  -backend-config="key=$(stack)/${{ env.name }}.tfstate"
+
+                set +e
+                terraform plan -lock=false -refresh=true \
+                  -var-file="env/${{ env.name }}.tfvars" -var="subscription_id=${ARM_SUBSCRIPTION_ID}" \
+                  -detailed-exitcode -no-color > drift.txt
+                rc=$?
+                set -e
+                [ "$rc" -eq 1 ] && { cat drift.txt; exit 1; }
+                if [ "$rc" -eq 2 ]; then
+                  echo "##vso[task.logissue type=warning]Drift detected in $(stack)/${{ env.name }}"
+                  summary=$(grep -E '^Plan:' drift.txt || echo 'see run log')
+                  az boards work-item create \
+                    --org "$(System.CollectionUri)" --project "$(System.TeamProject)" \
+                    --type Bug --area "$(areaPath)" \
+                    --title "Terraform drift: $(stack) / ${{ env.name }}" \
+                    --description "Nightly plan found drift (${summary}). Run: $(System.CollectionUri)$(System.TeamProject)/_build/results?buildId=$(Build.BuildId)" \
+                    --output none
+                  echo "##vso[task.complete result=SucceededWithIssues;]Drift detected"
+                else
+                  echo "No drift in $(stack)/${{ env.name }}"
+                fi
+            env:
+              SYSTEM_ACCESSTOKEN: $(System.AccessToken)
+              SYSTEM_OIDCREQUESTURI: $(System.OidcRequestUri)
+              AZURE_DEVOPS_EXT_PAT: $(System.AccessToken)

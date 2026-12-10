@@ -1,0 +1,16 @@
+{
+  "source": "power-platform-skills",
+  "repository": "microsoft/power-platform-skills",
+  "ref": "92d6b2c003b2cacc47b1eb386e6ccf1e815d9ac2",
+  "path": "plugins/model-apps",
+  "url": "https://github.com/microsoft/power-platform-skills/tree/92d6b2c003b2cacc47b1eb386e6ccf1e815d9ac2/plugins/model-apps",
+  "publisher": "Microsoft",
+  "tier": "vendor-official",
+  "license": "MIT",
+  "upstream_name": "model-apps",
+  "upstream_version": "2.30.0",
+  "removed": [
+    "hooks"
+  ],
+  "skipped_files": []
+}

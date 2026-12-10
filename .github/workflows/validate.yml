@@ -40,7 +40,12 @@ jobs:
         run: |
           npm install --global @anthropic-ai/claude-code
           claude plugin validate .
-          for plugin in plugins/*/; do claude plugin validate "$plugin"; done
+          # Vendored plugins (with .upstream.json) are checked leniently by catalog.py;
+          # the strict validator runs on the plugins written here.
+          for plugin in plugins/*/; do
+            [ -f "$plugin/.upstream.json" ] && continue
+            claude plugin validate "$plugin"
+          done
 
       - name: Install script smoke test
         run: |
@@ -48,6 +53,8 @@ jobs:
           scripts/install-skills.sh --list
           scripts/install-skills.sh --dest "$RUNNER_TEMP/skills"
           test -f "$RUNNER_TEMP/skills/code-review/SKILL.md"
+          scripts/install-skills.sh --dest "$RUNNER_TEMP/persona" --persona devops --tier first-party
+          test -f "$RUNNER_TEMP/persona/terraform-brownfield-import/SKILL.md"
 
   site:
     name: Build catalog site

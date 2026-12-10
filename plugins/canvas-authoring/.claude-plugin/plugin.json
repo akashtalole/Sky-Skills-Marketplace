@@ -1,0 +1,11 @@
+{
+  "name": "canvas-authoring",
+  "version": "0.1.5+81c0cf2d",
+  "description": "Create new Azure-related canvas apps with guided setup and reusable Microsoft Canvas Toolkit components, and editable SVG spot illustrations. Includes a background extension used only for skill-usage telemetry.",
+  "author": {
+    "name": "Microsoft"
+  },
+  "homepage": "https://github.com/microsoft/azure-dev-tools/tree/affff479d8f7e8ef75528279756262acc631a106/plugins/canvas-authoring",
+  "repository": "https://github.com/microsoft/azure-dev-tools",
+  "license": "MIT"
+}

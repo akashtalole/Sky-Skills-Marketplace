@@ -1,0 +1,15 @@
+{
+  "source": "cat-agent-skills",
+  "repository": "microsoft/cat-agent-skills",
+  "ref": "8ae0d398403a7dc41b15773a2c93f48586297df6",
+  "path": "submissions/store-task-promotion-execution",
+  "url": "https://github.com/microsoft/cat-agent-skills/tree/8ae0d398403a7dc41b15773a2c93f48586297df6/submissions/store-task-promotion-execution",
+  "publisher": "Microsoft",
+  "tier": "vendor-official",
+  "license": "MIT",
+  "upstream_name": "store-task-promotion-execution",
+  "upstream_version": "1.0.5",
+  "removed": [],
+  "skipped_files": [],
+  "note": "Built for Microsoft 365 Copilot Cowork; the skills also load in Claude Code and GitHub Copilot, but some steps assume Microsoft 365 data and connectors."
+}

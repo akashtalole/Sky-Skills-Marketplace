@@ -1,0 +1,18 @@
+{
+  "name": "dataverse",
+  "version": "1.20.0+595e098a",
+  "description": "Microsoft Dataverse plugin for coding agents, covering record CRUD, bulk data operations, advanced queries, schema and metadata, administration, security, environment management, and solution lifecycle through MCP, CLI, and SDK workflows.",
+  "author": {
+    "name": "Microsoft",
+    "url": "https://www.microsoft.com"
+  },
+  "homepage": "https://github.com/microsoft/dataverse-skills/tree/d4c596ab8607fe4d2093365ff5e260562fa70a62/.github/plugins/dataverse",
+  "repository": "https://github.com/microsoft/dataverse-skills",
+  "license": "MIT",
+  "keywords": [
+    "dataverse",
+    "mcp",
+    "power-platform",
+    "dynamics-365"
+  ]
+}

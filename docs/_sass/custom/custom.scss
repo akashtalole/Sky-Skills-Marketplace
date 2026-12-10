@@ -193,3 +193,71 @@
   dt::after { content: none; }
 }
 .main-content td > a > strong { white-space: nowrap; }
+
+// ---------------------------------------------------------------- catalog filters v2
+.catalog-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-2;
+  font-size: 13px;
+  color: $body-text-color;
+}
+.catalog-select {
+  padding: 4px 8px;
+  font-size: 13px;
+  color: $body-text-color;
+  background: $body-background-color;
+  border: 1px solid $border-color;
+  border-radius: 6px;
+}
+.catalog-check input { margin: 0; }
+.chip-count { opacity: .7; font-size: 11px; margin-left: 2px; }
+.chip[aria-pressed="true"] .chip-count { opacity: .9; }
+.tag-more { opacity: .75; }
+.mcp-badge {
+  display: inline-block;
+  padding: 0 6px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 4px;
+  border: 1px solid $link-color;
+  color: $link-color;
+}
+
+.skill-results {
+  margin: $sp-2 0 $sp-6;
+  padding: $sp-3 $sp-4;
+  border: 1px solid $border-color;
+  border-radius: 10px;
+  background: $sidebar-color;
+  .skill-results-heading { margin: 0 0 $sp-2; font-weight: 600; color: $body-heading-color; }
+  ul { margin: 0; padding-left: 0; }
+  li {
+    list-style: none;
+    padding: $sp-2 0;
+    border-top: 1px solid $border-color;
+    &::before { content: none !important; }
+    &:first-child { border-top: 0; }
+  }
+  a { font-weight: 600; }
+  .skill-result-plugin { font-size: 12px; opacity: .75; }
+  .skill-result-desc { display: block; font-size: 13px; margin-top: 2px; }
+}
+
+// ---------------------------------------------------------------- personas & journeys
+.persona-card .persona-icon { font-size: 28px; line-height: 1; margin-bottom: $sp-2; }
+.journey-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: $sp-4;
+  margin: $sp-4 0 $sp-6;
+}
+.journey {
+  padding: $sp-4 $sp-5;
+  border: 1px solid $border-color;
+  border-radius: 10px;
+  border-top: 4px solid $link-color;
+  h3 { margin-top: 0; }
+  &.journey-brownfield { border-top-color: #b45309; }
+}
+.tier-list .card-meta .label { margin-right: $sp-1; }

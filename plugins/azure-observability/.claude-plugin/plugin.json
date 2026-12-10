@@ -1,0 +1,19 @@
+{
+  "name": "azure-observability",
+  "version": "1.0.7+9456da66",
+  "description": "Guide read-only Azure web/API and Foundry-agent troubleshooting, approved fixes, and evidence-based recovery validation.",
+  "author": {
+    "name": "Microsoft",
+    "url": "https://www.microsoft.com"
+  },
+  "homepage": "https://github.com/microsoft/azure-skills/tree/196378d7df21574f4ede6c5ad1d7d6dcebc37669/.github/plugins/azure-observability",
+  "repository": "https://github.com/microsoft/azure-skills",
+  "license": "MIT",
+  "keywords": [
+    "azure",
+    "observability",
+    "troubleshooting",
+    "monitor",
+    "foundry"
+  ]
+}

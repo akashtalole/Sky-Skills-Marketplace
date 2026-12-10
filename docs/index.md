@@ -2,7 +2,7 @@
 title: Home
 layout: default
 nav_order: 1
-description: "The enterprise catalog of Agent Skills for Claude Code and GitHub Copilot."
+description: "Enterprise Agent Skills for Claude Code and GitHub Copilot: persona kits for DevOps, security, developers, low-code and architects on greenfield and brownfield projects."
 permalink: /
 ---
 
@@ -11,64 +11,118 @@ permalink: /
 {%- assign market = catalog.marketplace.name | default: "sky-skills" -%}
 
 <div class="hero" markdown="1">
-<p class="hero-eyebrow">Enterprise Agent Skills · Claude Code · GitHub Copilot</p>
+<p class="hero-eyebrow">Enterprise Agent Skills · Claude Code · GitHub Copilot · MCP</p>
 
-# One catalog of trusted skills for every coding agent
+# Skills that let every team deliver on Azure faster
 {: .fs-9 }
 
-Sky Skills Marketplace is where our teams publish, review and install
-[Agent Skills](https://agentskills.io): packaged instructions, checklists and templates
-that teach Claude Code and GitHub Copilot to work the way we do.
+One governed marketplace of [Agent Skills](https://agentskills.io) and MCP servers for DevOps and platform engineers,
+security engineers, pro-code developers, low-code makers and architects, for new builds and for the estates you
+already run. Our own platform playbooks sit next to the official skills from Microsoft, HashiCorp and GitHub's
+community, each with its source and licence recorded.
 {: .fs-6 .fw-300 }
 
-[Browse the catalog]({{ '/catalog/' | relative_url }}){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
-[Install in 2 minutes]({{ '/install/' | relative_url }}){: .btn .fs-5 .mb-4 .mb-md-0 .mr-2 }
-[Publish a skill]({{ '/contributing/' | relative_url }}){: .btn .fs-5 .mb-4 .mb-md-0 }
+[Find your persona kit]({{ '/personas/' | relative_url }}){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
+[Browse the catalog]({{ '/catalog/' | relative_url }}){: .btn .fs-5 .mb-4 .mb-md-0 .mr-2 }
+[Install in 2 minutes]({{ '/install/' | relative_url }}){: .btn .fs-5 .mb-4 .mb-md-0 }
 </div>
 
 {% if catalog %}
 <div class="stats">
   <div class="stat"><div class="stat-value">{{ catalog.stats.plugins }}</div><div class="stat-label">Plugins</div></div>
   <div class="stat"><div class="stat-value">{{ catalog.stats.skills }}</div><div class="stat-label">Skills</div></div>
-  <div class="stat"><div class="stat-value">{{ catalog.stats.categories }}</div><div class="stat-label">Categories</div></div>
-  <div class="stat"><div class="stat-value">2</div><div class="stat-label">Agents supported</div></div>
+  <div class="stat"><div class="stat-value">{{ catalog.stats.first_party_plugins }}</div><div class="stat-label">First-party plugins</div></div>
+  <div class="stat"><div class="stat-value">{{ catalog.stats.sources }}</div><div class="stat-label">Upstream sources</div></div>
+  <div class="stat"><div class="stat-value">{{ catalog.stats.mcp_plugins }}</div><div class="stat-label">Plugins with MCP</div></div>
+  <div class="stat"><div class="stat-value">{{ catalog.stats.personas }}</div><div class="stat-label">Persona kits</div></div>
 </div>
+
+## Start with your persona
+
+Each kit bundles the plugins and MCP servers a role needs, with a step-by-step greenfield and brownfield journey.
+
+<ul class="card-grid">
+{% for persona in catalog.personas %}
+  <li class="card persona-card">
+    <div class="persona-icon" aria-hidden="true">{{ persona.icon }}</div>
+    <h3 class="card-title"><a href="{{ persona.url | relative_url }}">{{ persona.title }}</a></h3>
+    <p class="card-desc">{{ persona.summary }}</p>
+    <div class="card-meta">{{ persona.plugins.size }} plugins · {{ persona.mcp.size }} MCP · {{ persona.greenfield.size }} greenfield and {{ persona.brownfield.size }} brownfield steps</div>
+  </li>
+{% endfor %}
+</ul>
 {% endif %}
+
+## Greenfield or brownfield
+
+<div class="journey-grid">
+  <div class="journey" markdown="1">
+### Greenfield: idea to production in two weeks
+
+Frame goals, record decisions, vend the landing zone, create the Azure DevOps or GitHub project as code, wire
+Terraform and app pipelines with workload identity federation, threat-model, and ship a walking skeleton.
+
+[Greenfield playbook]({{ '/playbooks/' | relative_url }}#greenfield)
+  </div>
+  <div class="journey journey-brownfield" markdown="1">
+### Brownfield: take control of what exists
+
+Discover read-only, assess risk, stabilise, import infrastructure into Terraform with a zero-diff gate, move
+deployments onto governed pipelines, close identity gaps and plan the modernization.
+
+[Brownfield playbook]({{ '/playbooks/' | relative_url }}#brownfield)
+  </div>
+</div>
 
 ## Quick start
 
-Add the marketplace once, then install any plugin from it.
+Add the marketplace once, then install a plugin or a whole persona kit.
 
 **Claude Code**
 
 ```bash
-/plugin marketplace add {{ repo }}
-/plugin install engineering-standards@{{ market }}
+claude plugin marketplace add {{ repo }}
+claude plugin install terraform-platform@{{ market }}
 ```
 
 **GitHub Copilot CLI**
 
 ```bash
 copilot plugin marketplace add {{ repo }}
-copilot plugin install engineering-standards@{{ market }}
+copilot plugin install terraform-platform@{{ market }}
 ```
 
 Using VS Code, the Copilot coding agent or a managed rollout? See [Install]({{ '/install/' | relative_url }})
 and [Enterprise rollout]({{ '/enterprise/' | relative_url }}).
 
-## Plugins
-
 {% if catalog %}
+## Built here: first-party plugins
+
+Written and owned by our platform, security, developer, business-applications and architecture teams. They encode
+how we build: Terraform pipelines, Azure DevOps repos and boards, landing zones, supply-chain security and ALM.
+
 <ul class="card-grid">
-{% for plugin in catalog.plugins %}
+{% for plugin in catalog.plugins %}{% if plugin.tier == "first-party" %}
   <li class="card">
-    <div class="card-meta">{{ plugin.category }} · v{{ plugin.version }} · {{ plugin.skills.size }} skill{% if plugin.skills.size != 1 %}s{% endif %}</div>
+    <div class="card-meta">{{ plugin.category }} · {{ plugin.skill_count }} skill{% if plugin.skill_count != 1 %}s{% endif %}{% if plugin.mcp %} · <span class="mcp-badge">MCP</span>{% endif %}</div>
     <h3 class="card-title"><a href="{{ plugin.url | relative_url }}">{{ plugin.display_name }}</a></h3>
-    <p class="card-desc">{{ plugin.description }}</p>
-    <div class="card-tags">{% for skill in plugin.skills %}<span class="tag">{{ skill.name }}</span>{% endfor %}</div>
+    <p class="card-desc">{{ plugin.description | truncate: 180 }}</p>
   </li>
-{% endfor %}
+{% endif %}{% endfor %}
 </ul>
+
+## Trust tiers
+
+Every plugin carries a tier so you can decide what to enable organization-wide and what to review first.
+
+| Tier | Plugins | What it means |
+|:--|:--|:--|
+{% for tier in catalog.tiers -%}
+| <span class="label {{ tier.css }}">{{ tier.label }}</span> | {{ tier.plugins }} | {{ tier.description }} |
+{% endfor %}
+
+Vendored plugins are copied from their upstream repositories at a pinned commit, with hooks removed and a
+provenance file alongside. See [Sources and licences]({{ '/sources/' | relative_url }}).
 {% else %}
 {: .warning }
 The catalog data hasn't been generated. Run `python3 scripts/catalog.py build-site` before building the site.
@@ -79,6 +133,6 @@ The catalog data hasn't been generated. Run `python3 scripts/catalog.py build-si
 <ul class="card-grid features">
   <li class="card"><h3 class="card-title">Write once, run in both agents</h3><p class="card-desc">Every skill uses the open Agent Skills format, so the same <code>SKILL.md</code> works in Claude Code and GitHub Copilot.</p></li>
   <li class="card"><h3 class="card-title">Governed like code</h3><p class="card-desc">Skills arrive by pull request, are reviewed by their owning team through CODEOWNERS, and are checked by CI before they reach anyone's agent.</p></li>
-  <li class="card"><h3 class="card-title">Versioned and pinnable</h3><p class="card-desc">Plugins follow semantic versioning, and CI refuses changes without a version bump. Regulated teams can pin a release tag.</p></li>
-  <li class="card"><h3 class="card-title">Centrally rolled out</h3><p class="card-desc">Managed settings pre-register the marketplace, turn on required plugins and keep everyone up to date.</p></li>
+  <li class="card"><h3 class="card-title">Upstream, pinned and traceable</h3><p class="card-desc">Official Microsoft and HashiCorp skills are vendored at a pinned commit with their licence, and a scheduled job proposes updates by pull request.</p></li>
+  <li class="card"><h3 class="card-title">Centrally rolled out</h3><p class="card-desc">Managed settings pre-register the marketplace, turn on persona kits and block tiers you have not approved.</p></li>
 </ul>

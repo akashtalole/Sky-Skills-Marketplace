@@ -1,0 +1,17 @@
+{
+  "source": "azure-dev-tools",
+  "repository": "microsoft/azure-dev-tools",
+  "ref": "affff479d8f7e8ef75528279756262acc631a106",
+  "path": "canvases/azure-app-platform",
+  "url": "https://github.com/microsoft/azure-dev-tools/tree/affff479d8f7e8ef75528279756262acc631a106/canvases/azure-app-platform",
+  "publisher": "Microsoft",
+  "tier": "vendor-official",
+  "license": "MIT",
+  "upstream_name": "azure-app-platform",
+  "upstream_version": "0.5.9",
+  "removed": [],
+  "skipped_files": [
+    "com.github.copilot/extensions/azure-app-platform/assets/app-platform-intro.mp4"
+  ],
+  "note": "Canvas plugins add interactive surfaces in GitHub Copilot; in Claude Code only their skills load."
+}

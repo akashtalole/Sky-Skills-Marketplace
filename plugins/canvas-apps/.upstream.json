@@ -1,0 +1,16 @@
+{
+  "source": "power-platform-skills",
+  "repository": "microsoft/power-platform-skills",
+  "ref": "92d6b2c003b2cacc47b1eb386e6ccf1e815d9ac2",
+  "path": "plugins/canvas-apps",
+  "url": "https://github.com/microsoft/power-platform-skills/tree/92d6b2c003b2cacc47b1eb386e6ccf1e815d9ac2/plugins/canvas-apps",
+  "publisher": "Microsoft",
+  "tier": "vendor-official",
+  "license": "MIT",
+  "upstream_name": "canvas-apps",
+  "upstream_version": "3.1.1",
+  "removed": [
+    "hooks"
+  ],
+  "skipped_files": []
+}

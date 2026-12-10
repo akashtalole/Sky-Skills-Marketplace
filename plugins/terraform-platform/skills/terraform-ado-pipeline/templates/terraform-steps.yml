@@ -1,0 +1,151 @@
+# Step template: Terraform validate | plan | apply with workload identity federation.
+# Keep this file in the central pipeline-templates repository and reference it with
+# "template: terraform/terraform-steps.yml@templates" so every stack runs the same steps.
+
+parameters:
+  - name: action
+    type: string
+    values: [validate, plan, apply]
+  - name: workingDirectory
+    type: string
+  - name: terraformVersion
+    type: string
+  - name: stack
+    type: string
+    default: ''
+  - name: environment
+    type: object
+    default: {}
+  - name: allowDestroy
+    type: boolean
+    default: false
+  - name: planDirectory
+    type: string
+    default: ''
+
+steps:
+  - bash: |
+      set -euo pipefail
+      version='${{ parameters.terraformVersion }}'
+      cd "$(Agent.TempDirectory)"
+      base="https://releases.hashicorp.com/terraform/${version}"
+      curl -fsSLO "${base}/terraform_${version}_linux_amd64.zip"
+      curl -fsSLO "${base}/terraform_${version}_SHA256SUMS"
+      grep "terraform_${version}_linux_amd64.zip" "terraform_${version}_SHA256SUMS" | sha256sum -c -
+      unzip -o -q "terraform_${version}_linux_amd64.zip" -d "$(Agent.TempDirectory)/terraform-bin"
+      echo "##vso[task.prependpath]$(Agent.TempDirectory)/terraform-bin"
+    displayName: Install Terraform ${{ parameters.terraformVersion }}
+
+  - ${{ if eq(parameters.action, 'validate') }}:
+      - bash: |
+          set -euo pipefail
+          terraform fmt -check -recursive -diff
+          terraform init -backend=false -input=false
+          terraform validate
+        workingDirectory: ${{ parameters.workingDirectory }}
+        displayName: terraform fmt and validate
+
+      - bash: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/terraform-linters/tflint/master/install_linux.sh | bash
+          tflint --init
+          tflint --recursive --format compact
+        workingDirectory: ${{ parameters.workingDirectory }}
+        displayName: tflint
+
+      - bash: |
+          set -euo pipefail
+          python3 -m pip install --quiet --upgrade checkov
+          checkov -d . --framework terraform --quiet --compact \
+            --output cli --output sarif --output-file-path console,$(Build.ArtifactStagingDirectory)
+        workingDirectory: ${{ parameters.workingDirectory }}
+        displayName: checkov security scan
+
+      - publish: $(Build.ArtifactStagingDirectory)/results_sarif.sarif
+        artifact: CodeAnalysisLogs
+        condition: succeededOrFailed()
+        displayName: Publish SARIF (shows in the Scans tab)
+
+  - ${{ if ne(parameters.action, 'validate') }}:
+      - task: AzureCLI@2
+        name: tf
+        displayName: terraform ${{ parameters.action }} (${{ parameters.environment.name }})
+        inputs:
+          azureSubscription: ${{ parameters.environment.serviceConnection }}
+          addSpnToEnvironment: true
+          scriptType: bash
+          scriptLocation: inlineScript
+          workingDirectory: ${{ parameters.workingDirectory }}
+          inlineScript: |
+            set -euo pipefail
+
+            # Hand the federated identity to Terraform. OIDC lets the provider and the backend
+            # request fresh tokens, so long applies don't outlive a single access token.
+            export ARM_USE_OIDC=true
+            export ARM_CLIENT_ID="$servicePrincipalId"
+            export ARM_TENANT_ID="$tenantId"
+            export ARM_SUBSCRIPTION_ID='${{ parameters.environment.subscriptionId }}'
+            export ARM_ADO_PIPELINE_SERVICE_CONNECTION_ID='${{ parameters.environment.serviceConnectionId }}'
+            export ARM_OIDC_AZURE_SERVICE_CONNECTION_ID='${{ parameters.environment.serviceConnectionId }}'
+            export TF_IN_AUTOMATION=true
+            export TF_INPUT=false
+
+            terraform init \
+              -backend-config="resource_group_name=${{ parameters.environment.backendResourceGroup }}" \
+              -backend-config="storage_account_name=${{ parameters.environment.backendStorageAccount }}" \
+              -backend-config="container_name=${{ parameters.environment.backendContainer }}" \
+              -backend-config="key=${{ parameters.stack }}/${{ parameters.environment.name }}.tfstate"
+
+            if [ '${{ parameters.action }}' = 'plan' ]; then
+              set +e
+              terraform plan -lock-timeout=10m \
+                -var-file="env/${{ parameters.environment.name }}.tfvars" \
+                -var="subscription_id=${ARM_SUBSCRIPTION_ID}" \
+                -out=tfplan -detailed-exitcode
+              rc=$?
+              set -e
+              [ "$rc" -eq 1 ] && exit 1
+
+              terraform show -no-color tfplan > plan.txt
+              terraform show -json tfplan > plan.json
+              summary=$(jq -r '[.resource_changes[]?.change.actions] as $a |
+                "add=\([$a[] | select(index("create"))] | length) " +
+                "change=\([$a[] | select(. == ["update"])] | length) " +
+                "destroy=\([$a[] | select(index("delete"))] | length)"' plan.json)
+              echo "Plan for ${{ parameters.environment.name }}: ${summary}"
+              destroys=$(jq '[.resource_changes[]?.change.actions | select(index("delete"))] | length' plan.json)
+              if [ "$destroys" -gt 0 ] && [ '${{ parameters.allowDestroy }}' != 'True' ]; then
+                echo "##vso[task.logissue type=error]Plan destroys or replaces ${destroys} resource(s). Re-queue with allowDestroy=true after review."
+                exit 1
+              fi
+
+              hasChanges=false
+              [ "$rc" -eq 2 ] && hasChanges=true
+              echo "##vso[task.setvariable variable=hasChanges;isOutput=true]${hasChanges}"
+
+              mkdir -p "$(Build.ArtifactStagingDirectory)/tfplan"
+              cp tfplan plan.txt .terraform.lock.hcl "$(Build.ArtifactStagingDirectory)/tfplan/"
+              {
+                echo "## Terraform plan: ${{ parameters.stack }} / ${{ parameters.environment.name }}"
+                echo
+                echo "\`${summary}\`"
+                echo
+                echo '```'
+                grep -E '^\s*[#~+-]|Plan:|No changes' plan.txt | head -200
+                echo '```'
+              } > "$(Build.ArtifactStagingDirectory)/tfplan/summary.md"
+              echo "##vso[task.uploadsummary]$(Build.ArtifactStagingDirectory)/tfplan/summary.md"
+            fi
+
+            if [ '${{ parameters.action }}' = 'apply' ]; then
+              cp '${{ parameters.planDirectory }}/tfplan' tfplan
+              terraform apply -lock-timeout=10m tfplan
+            fi
+        env:
+          SYSTEM_ACCESSTOKEN: $(System.AccessToken)
+          SYSTEM_OIDCREQUESTURI: $(System.OidcRequestUri)
+
+      - ${{ if eq(parameters.action, 'plan') }}:
+          - publish: $(Build.ArtifactStagingDirectory)/tfplan
+            artifact: tfplan-${{ parameters.environment.name }}
+            displayName: Publish saved plan
