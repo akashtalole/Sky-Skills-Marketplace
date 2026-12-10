@@ -80,12 +80,12 @@ solution). Filter by approach on the scenarios page, or install every skill of o
 
 | Stage | Scenarios |
 |---|---|
-| Foundation | 💻 Azure landing zone and platform pipeline · 💻 Bring a click-ops estate under Terraform · 💻 Azure DevOps to GitHub Enterprise · 🧩 Govern citizen development across the tenant |
+| Foundation | 💻 Azure landing zone and platform pipeline · 💻 Bring a click-ops estate under Terraform · 💻 Azure DevOps to GitHub Enterprise · 🧩 Govern citizen development across the tenant · 🧩 Get SharePoint ready for Microsoft 365 Copilot |
 | Secure delivery | 💻 Secure SDLC for a regulated team · 💻 New customer API from idea to production |
-| Modernise | 💻 Legacy .NET onto Azure · 💻 Java Struts to Spring Boot on Azure · 💻 Oracle to Azure Database for PostgreSQL · 🧩 Retire InfoPath, Access and Nintex forms · 💻 Business Central quality gate |
-| Build with low-code | 🤝 Fusion-team inspection app · 🧩 Citizen permit portal on Power Pages · 🧩 Supplier onboarding model-driven app · 🧩 Invoice bottleneck with process mining · 🧩 Copilot Studio help-desk agent · 🧩 Customer service agent for orders and returns · 🤝 Time and expense code app · 🤝 Offline mobile app for field crews |
-| Build with pro-code, data and AI | 💻 Microsoft Fabric analytics · 💻 Agent 365 AI teammate · 💻 Grounded assistant on Foundry and AI Search · 💻 Event-driven orders with Functions and Service Bus · 💻 Declarative agent with an API plugin for Microsoft 365 Copilot |
-| Run and optimise | 💻 Incident to blameless postmortem · 💻 Cut Azure spend without cutting reliability |
+| Modernise | 💻 Legacy .NET onto Azure · 💻 Java Struts to Spring Boot on Azure · 💻 Oracle to Azure Database for PostgreSQL · 🧩 Retire InfoPath, Access and Nintex forms · 💻 Business Central quality gate · 🧩 Airtable to Dataverse and Power Apps · 🤝 BizTalk to Logic Apps · 💻 AWS Lambda to Azure Functions |
+| Build with low-code | 🤝 Fusion-team inspection app · 🧩 Citizen permit portal on Power Pages · 🧩 Supplier onboarding model-driven app · 🧩 Invoice bottleneck with process mining · 🧩 Copilot Studio help-desk agent · 🧩 Customer service agent for orders and returns · 🤝 Time and expense code app · 🤝 Offline mobile app for field crews · 🧩 Bid response workspace on SharePoint · 🤝 SAP data in Copilot Studio through MCP · 🤝 Native scanning control for Power Apps · 🤝 React member portal on Power Pages |
+| Build with pro-code, data and AI | 💻 Microsoft Fabric analytics · 💻 Agent 365 AI teammate · 💻 Grounded assistant on Foundry and AI Search · 💻 Event-driven orders with Functions and Service Bus · 💻 Declarative agent with an API plugin for Microsoft 365 Copilot · 💻 Real-time cold chain on Fabric · 💻 Dynamics 365 Finance and Operations extension |
+| Run and optimise | 💻 Incident to blameless postmortem · 💻 Cut Azure spend without cutting reliability · 🧩 Healthy self-service Power BI · 🧩 Desktop automation under control |
 | Industry outcomes | 🧩 Regulatory change, policy gaps and KYC in a bank · 🧩 Prior authorisation and denial appeals · 🧩 Plant maintenance, quality and supply |
 
 ## App lifecycle
