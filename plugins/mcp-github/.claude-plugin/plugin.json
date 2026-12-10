@@ -1,0 +1,9 @@
+{
+  "name": "mcp-github",
+  "displayName": "GitHub MCP Server",
+  "version": "1.0.0",
+  "description": "Pre-configured remote GitHub MCP Server (repos, issues, pull requests, Actions, code scanning, Dependabot, secret scanning) plus a skill for confirm-before-write workflows on github.com.",
+  "author": { "name": "Developer Platform" },
+  "license": "Apache-2.0",
+  "keywords": ["mcp", "github", "actions", "pull-requests", "code-security", "dependabot"]
+}

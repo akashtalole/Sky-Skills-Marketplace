@@ -1,0 +1,16 @@
+{
+  "source": "azure-skills",
+  "repository": "microsoft/azure-skills",
+  "ref": "196378d7df21574f4ede6c5ad1d7d6dcebc37669",
+  "path": ".github/plugins/azure-advisor",
+  "url": "https://github.com/microsoft/azure-skills/tree/196378d7df21574f4ede6c5ad1d7d6dcebc37669/.github/plugins/azure-advisor",
+  "publisher": "Microsoft",
+  "tier": "vendor-official",
+  "license": "MIT",
+  "upstream_name": "azure-advisor",
+  "upstream_version": "1.0.22",
+  "removed": [
+    "hooks"
+  ],
+  "skipped_files": []
+}

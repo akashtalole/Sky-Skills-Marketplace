@@ -1,0 +1,9 @@
+{
+  "name": "mcp-azure",
+  "displayName": "Azure MCP Server",
+  "version": "1.0.0",
+  "description": "Pre-configured Azure MCP Server (stable 3.0.3, read-only by default) plus a skill for querying subscriptions, resources, policy, monitor and cost from the agent safely.",
+  "author": { "name": "Platform Engineering" },
+  "license": "Apache-2.0",
+  "keywords": ["mcp", "azure", "azure-mcp", "read-only", "operations"]
+}

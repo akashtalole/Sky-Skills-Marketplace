@@ -1,0 +1,17 @@
+{
+  "source": "copilot-studio-plugin",
+  "repository": "microsoft/copilot-studio-plugin",
+  "ref": "4014ae689d1228d86cb3aaab938b1e66f8e2e10d",
+  "path": ".",
+  "url": "https://github.com/microsoft/copilot-studio-plugin/tree/4014ae689d1228d86cb3aaab938b1e66f8e2e10d",
+  "publisher": "Microsoft",
+  "tier": "vendor-official",
+  "license": "MIT",
+  "upstream_name": "mcs-assistant",
+  "upstream_version": "1.0.2",
+  "removed": [
+    "hooks"
+  ],
+  "skipped_files": [],
+  "note": "The upstream SessionStart hook installs native token-cache modules; without it chat-with-agent falls back to a plain token cache."
+}

@@ -1,0 +1,20 @@
+{
+  "name": "engagement-staffing-bench-match",
+  "displayName": "Staffing & Bench Match",
+  "version": "1.1.14+eda50c4a",
+  "description": "A ranked, partner-ready staffing slate for a signed engagement: extract the roles from the SOW, score bench fit against availability and rates, refuse conflicted or unavailable candidates with the rule cited and draft the recommendation.",
+  "author": {
+    "name": "Microsoft"
+  },
+  "homepage": "https://github.com/microsoft/cat-agent-skills/tree/8ae0d398403a7dc41b15773a2c93f48586297df6/submissions/engagement-staffing-bench-match",
+  "repository": "https://github.com/microsoft/cat-agent-skills",
+  "license": "MIT",
+  "keywords": [
+    "professional-services",
+    "staffing",
+    "resource-management",
+    "bench",
+    "independence",
+    "conflicts"
+  ]
+}

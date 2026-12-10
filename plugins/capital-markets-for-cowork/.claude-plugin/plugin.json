@@ -1,0 +1,18 @@
+{
+  "name": "capital-markets-for-cowork",
+  "displayName": "Capital Markets",
+  "version": "1.0.7+514a0051",
+  "description": "Analyst work for banking, research and private equity.",
+  "author": {
+    "name": "Microsoft"
+  },
+  "homepage": "https://github.com/microsoft/cat-agent-skills/tree/8ae0d398403a7dc41b15773a2c93f48586297df6/submissions/capital-markets-for-cowork",
+  "repository": "https://github.com/microsoft/cat-agent-skills",
+  "license": "MIT",
+  "keywords": [
+    "financial-services",
+    "capital-markets",
+    "investment-research",
+    "due-diligence"
+  ]
+}

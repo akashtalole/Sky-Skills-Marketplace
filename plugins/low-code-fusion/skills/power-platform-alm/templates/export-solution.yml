@@ -1,0 +1,64 @@
+# Export a solution from dev, unpack it, and open a pull request with the change.
+# Run manually (or on a schedule) per solution. Needs the Power Platform Build Tools extension,
+# a Power Platform service connection (workload identity federation) for dev, and the project's
+# build service allowed to create branches and pull requests in this repository.
+trigger: none
+
+parameters:
+- name: solutionName
+  type: string
+- name: devConnection
+  type: string
+  default: pp-dev            # Power Platform service connection name
+
+variables:
+  branch: export/${{ parameters.solutionName }}/$(Build.BuildId)
+
+pool:
+  vmImage: windows-latest
+
+steps:
+- checkout: self
+  persistCredentials: true
+
+- task: PowerPlatformToolInstaller@2
+  inputs:
+    DefaultVersion: true
+
+- task: PowerPlatformPublishCustomizations@2
+  inputs:
+    authenticationType: PowerPlatformSPN
+    PowerPlatformSPN: ${{ parameters.devConnection }}
+
+- task: PowerPlatformExportSolution@2
+  displayName: Export unmanaged
+  inputs:
+    authenticationType: PowerPlatformSPN
+    PowerPlatformSPN: ${{ parameters.devConnection }}
+    SolutionName: ${{ parameters.solutionName }}
+    SolutionOutputFile: $(Build.ArtifactStagingDirectory)/${{ parameters.solutionName }}.zip
+    Managed: false
+    AsyncOperation: true
+    MaxAsyncWaitTime: 60
+
+- task: PowerPlatformUnpackSolution@2
+  inputs:
+    SolutionInputFile: $(Build.ArtifactStagingDirectory)/${{ parameters.solutionName }}.zip
+    SolutionTargetFolder: $(Build.SourcesDirectory)/solutions/${{ parameters.solutionName }}/src
+    SolutionType: Unmanaged
+
+- pwsh: |
+    git config user.email "pipeline@noreply"
+    git config user.name "Solution export pipeline"
+    git checkout -b "$(branch)"
+    git add "solutions/${{ parameters.solutionName }}"
+    if (-not (git status --porcelain)) { Write-Host "No changes"; exit 0 }
+    git commit -m "Export ${{ parameters.solutionName }} from dev (build $(Build.BuildId))"
+    git push origin "$(branch)"
+    az repos pr create --source-branch "$(branch)" --target-branch main `
+      --title "Solution ${{ parameters.solutionName }}: export $(Build.BuildId)" `
+      --description "Exported by pipeline. Review the unpacked changes before merging." `
+      --org "$(System.CollectionUri)" --project "$(System.TeamProject)" --repository "$(Build.Repository.Name)"
+  displayName: Commit to a branch and open a PR
+  env:
+    AZURE_DEVOPS_EXT_PAT: $(System.AccessToken)

@@ -1,0 +1,24 @@
+{
+  "name": "microsoft-docs",
+  "version": "0.3.1+241c4ea9",
+  "description": "Access official Microsoft documentation, API references, and code samples for Azure, .NET, Windows, and more.",
+  "author": {
+    "name": "Microsoft"
+  },
+  "homepage": "https://github.com/microsoftdocs/mcp/tree/f0a9478a954c9b3a7c6525a5183466902ca60731",
+  "repository": "https://github.com/microsoftdocs/mcp",
+  "license": "CC-BY-4.0 AND MIT",
+  "keywords": [
+    "microsoft",
+    "docs",
+    "azure",
+    ".net",
+    "windows",
+    "api",
+    "documentation",
+    "rag",
+    "dynamics",
+    "powerbi",
+    "office"
+  ]
+}

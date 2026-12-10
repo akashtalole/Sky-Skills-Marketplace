@@ -1,0 +1,15 @@
+{
+  "source": "awesome-copilot",
+  "repository": "github/awesome-copilot",
+  "ref": "a79765242d31b158ce279f11a88f7eb155a52aea",
+  "path": "skills",
+  "url": "https://github.com/github/awesome-copilot/tree/a79765242d31b158ce279f11a88f7eb155a52aea/skills",
+  "publisher": "GitHub awesome-copilot community",
+  "tier": "community",
+  "license": "MIT",
+  "upstream_name": "skills/*",
+  "upstream_version": "",
+  "removed": [],
+  "skipped_files": [],
+  "collection_bucket": "productivity"
+}

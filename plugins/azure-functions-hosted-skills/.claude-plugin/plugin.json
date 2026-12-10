@@ -1,0 +1,16 @@
+{
+  "name": "azure-functions-hosted-skills",
+  "version": "0.5.7+017d37c4",
+  "description": "Azure Functions Hosted Skills canvas builds Hosted Skills with Timer, HTTP, Queue, and Microsoft 365 Inbox triggers locally or works with an existing Azure Function App.",
+  "author": {
+    "name": "Microsoft"
+  },
+  "homepage": "https://github.com/microsoft/azure-dev-tools/tree/affff479d8f7e8ef75528279756262acc631a106/canvases/azure-functions-hosted-skills",
+  "repository": "https://github.com/microsoft/azure-dev-tools",
+  "license": "MIT",
+  "extensions": {
+    "com.github.copilot": {
+      "logo": "assets/preview.png"
+    }
+  }
+}

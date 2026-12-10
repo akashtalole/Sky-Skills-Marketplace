@@ -1,0 +1,11 @@
+{
+  "name": "architecture-docs",
+  "displayName": "Architecture Docs",
+  "version": "1.0.0",
+  "description": "Architecture Decision Records and REST API design reviews against enterprise guidelines.",
+  "author": {
+    "name": "Architecture Guild"
+  },
+  "license": "Apache-2.0",
+  "keywords": ["adr", "architecture", "api", "documentation"]
+}

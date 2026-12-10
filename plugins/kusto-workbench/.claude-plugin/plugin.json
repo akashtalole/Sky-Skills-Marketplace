@@ -1,0 +1,16 @@
+{
+  "name": "kusto-workbench",
+  "version": "0.1.0+7aedb61a",
+  "description": "Investigate usage, trends, errors, counts, and other telemetry with bounded read-only Azure Data Explorer (Kusto) or Log Analytics queries.",
+  "author": {
+    "name": "Microsoft"
+  },
+  "homepage": "https://github.com/microsoft/azure-dev-tools/tree/affff479d8f7e8ef75528279756262acc631a106/canvases/kusto-workbench",
+  "repository": "https://github.com/microsoft/azure-dev-tools",
+  "license": "MIT",
+  "extensions": {
+    "com.github.copilot": {
+      "logo": "assets/preview.png"
+    }
+  }
+}

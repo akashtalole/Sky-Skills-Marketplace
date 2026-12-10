@@ -1,0 +1,21 @@
+{
+  "name": "azure-sdk-python",
+  "version": "1.0.0+0af67b58",
+  "description": "Azure SDK patterns and best practices for Python developers covering AI, storage, identity, monitoring, messaging, and management libraries.",
+  "author": {
+    "name": "Microsoft",
+    "url": "https://www.microsoft.com"
+  },
+  "homepage": "https://github.com/microsoft/skills/tree/97ff865966d669c47be27703977f30df64d3533b/.github/plugins/azure-sdk-python",
+  "repository": "https://github.com/microsoft/skills",
+  "license": "MIT",
+  "keywords": [
+    "azure",
+    "python",
+    "sdk",
+    "ai",
+    "storage",
+    "identity",
+    "monitoring"
+  ]
+}

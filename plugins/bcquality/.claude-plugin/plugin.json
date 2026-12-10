@@ -1,0 +1,21 @@
+{
+  "name": "bcquality",
+  "displayName": "BCQuality for Business Central",
+  "version": "1.11.0+f127193d",
+  "description": "Quality skills and knowledge for Business Central development. Exposes AL code review, cited knowledge consultation and preview plan guidance skills backed by BCQuality's Entry router.",
+  "author": {
+    "name": "microsoft/BCQuality",
+    "url": "https://github.com/microsoft/BCQuality"
+  },
+  "homepage": "https://github.com/microsoft/BCQuality/tree/39daa488c3eb2bb5ecf90df519a3768d8abe69ec",
+  "repository": "https://github.com/microsoft/BCQuality",
+  "license": "MIT",
+  "keywords": [
+    "bc",
+    "al",
+    "business-central",
+    "code-review",
+    "knowledge",
+    "quality"
+  ]
+}

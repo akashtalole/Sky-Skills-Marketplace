@@ -1,0 +1,17 @@
+{
+  "source": "skills-for-copilot-studio",
+  "repository": "microsoft/skills-for-copilot-studio",
+  "ref": "9c42d3a612c6e06389b6e5b4eed579aaed1a8b63",
+  "path": ".",
+  "url": "https://github.com/microsoft/skills-for-copilot-studio/tree/9c42d3a612c6e06389b6e5b4eed579aaed1a8b63",
+  "publisher": "Microsoft",
+  "tier": "vendor-official",
+  "license": "MIT",
+  "upstream_name": "copilot-studio",
+  "upstream_version": "1.0.11",
+  "removed": [
+    "hooks"
+  ],
+  "skipped_files": [],
+  "note": "The upstream SessionStart hook injects a routing system prompt; it is removed here. Invoke the agents or skills by name instead."
+}

@@ -1,0 +1,11 @@
+{
+  "name": "dotnet-nuget",
+  "version": "0.1.1+84f131a5",
+  "description": "NuGet and .NET package management skills: dependency management and modernization.",
+  "author": {
+    "name": ".NET Foundation"
+  },
+  "homepage": "https://github.com/dotnet/skills/tree/be664fd4c036057473bf46a31023b243a45e00d4/plugins/dotnet-nuget",
+  "repository": "https://github.com/dotnet/skills",
+  "license": "MIT"
+}

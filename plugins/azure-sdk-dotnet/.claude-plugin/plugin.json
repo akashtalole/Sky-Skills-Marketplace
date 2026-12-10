@@ -1,0 +1,20 @@
+{
+  "name": "azure-sdk-dotnet",
+  "version": "1.0.0+c59fd8c5",
+  "description": "Azure SDK patterns and best practices for .NET developers covering AI, resource management, identity, messaging, and Key Vault libraries.",
+  "author": {
+    "name": "Microsoft",
+    "url": "https://www.microsoft.com"
+  },
+  "homepage": "https://github.com/microsoft/skills/tree/97ff865966d669c47be27703977f30df64d3533b/.github/plugins/azure-sdk-dotnet",
+  "repository": "https://github.com/microsoft/skills",
+  "license": "MIT",
+  "keywords": [
+    "azure",
+    "dotnet",
+    "csharp",
+    "sdk",
+    "resource-manager",
+    "identity"
+  ]
+}

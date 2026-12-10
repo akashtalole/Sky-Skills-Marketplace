@@ -1,0 +1,17 @@
+{
+  "name": "education-for-cowork",
+  "displayName": "Education",
+  "version": "1.0.0+7dc5c67d",
+  "description": "Helps education teams with teaching, governance, and institution workflows.",
+  "author": {
+    "name": "Microsoft"
+  },
+  "homepage": "https://github.com/microsoft/cat-agent-skills/tree/8ae0d398403a7dc41b15773a2c93f48586297df6/submissions/education-for-cowork",
+  "repository": "https://github.com/microsoft/cat-agent-skills",
+  "license": "MIT",
+  "keywords": [
+    "education",
+    "teaching",
+    "governance"
+  ]
+}

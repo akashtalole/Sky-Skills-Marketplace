@@ -1,0 +1,24 @@
+{
+  "name": "mcp-apps",
+  "version": "1.2.0+59626f2d",
+  "description": "Generate JavaScript server runtimes and CDN-free or CDN-enabled MCP App widgets.",
+  "author": {
+    "name": "Microsoft",
+    "url": "https://www.microsoft.com"
+  },
+  "homepage": "https://github.com/microsoft/power-platform-skills/tree/92d6b2c003b2cacc47b1eb386e6ccf1e815d9ac2/plugins/mcp-apps",
+  "repository": "https://github.com/microsoft/power-platform-skills",
+  "license": "MIT",
+  "keywords": [
+    "mcp-apps",
+    "mcp",
+    "codeful-tool",
+    "dataverse",
+    "javascript",
+    "widget",
+    "ext-apps",
+    "fluent-ui",
+    "html",
+    "tool-visualization"
+  ]
+}

@@ -1,0 +1,31 @@
+// Brownfield inventory for an import scope.
+// Run: az graph query -q "$(cat inventory.kql)" --subscriptions <sub-id> [<sub-id> ...] --first 1000
+// Narrow the scope with the resourceGroup filter before planning stacks.
+// Locks are not listed here: check them with `az lock list --resource-group <rg> -o table`.
+resources
+| where resourceGroup in~ ('rg-app-prod-weu-001', 'rg-net-prod-weu-001')   // <- the scope
+| extend managedBy = tostring(managedBy)
+| extend hasTags = isnotempty(tags) and array_length(bag_keys(tags)) > 0
+| join kind=leftouter (
+    resourcecontainers
+    | where type =~ 'microsoft.resources/subscriptions'
+    | project subscriptionId, subscriptionName = name
+  ) on subscriptionId
+| project
+    subscriptionName,
+    resourceGroup,
+    type,
+    name,
+    location,
+    kind,
+    sku = tostring(sku.name),
+    managedBy,                    // non-empty: created by another resource (often skip on import)
+    hasTags,
+    id
+| order by resourceGroup asc, type asc, name asc
+
+// Type summary for scoping stacks: run separately.
+// resources
+// | where resourceGroup in~ ('rg-app-prod-weu-001', 'rg-net-prod-weu-001')
+// | summarize count() by type
+// | order by count_ desc

@@ -1,0 +1,11 @@
+{
+  "name": "devops-toolkit",
+  "displayName": "DevOps Toolkit",
+  "version": "1.0.0",
+  "description": "Blameless incident postmortems and release notes generated from git history.",
+  "author": {
+    "name": "Site Reliability Engineering"
+  },
+  "license": "Apache-2.0",
+  "keywords": ["incident", "sre", "release", "changelog"]
+}

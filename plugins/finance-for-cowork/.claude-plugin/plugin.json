@@ -1,0 +1,17 @@
+{
+  "name": "finance-for-cowork",
+  "displayName": "Finance",
+  "version": "1.0.7+3e918155",
+  "description": "Finance close, review prep, audits, and three-statement, DCF and LBO models.",
+  "author": {
+    "name": "Microsoft"
+  },
+  "homepage": "https://github.com/microsoft/cat-agent-skills/tree/8ae0d398403a7dc41b15773a2c93f48586297df6/submissions/finance-for-cowork",
+  "repository": "https://github.com/microsoft/cat-agent-skills",
+  "license": "MIT",
+  "keywords": [
+    "finance",
+    "financial-modeling",
+    "reporting"
+  ]
+}

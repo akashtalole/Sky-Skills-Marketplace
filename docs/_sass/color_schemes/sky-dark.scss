@@ -1,0 +1,5 @@
+// Sky dark: the theme's dark scheme with the same blue accents.
+@import "./color_schemes/dark";
+
+$link-color: lighten($blue-000, 12%);
+$btn-primary-color: $blue-200;

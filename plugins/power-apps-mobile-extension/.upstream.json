@@ -1,0 +1,16 @@
+{
+  "source": "power-platform-skills",
+  "repository": "microsoft/power-platform-skills",
+  "ref": "92d6b2c003b2cacc47b1eb386e6ccf1e815d9ac2",
+  "path": "plugins/power-apps-mobile-extension",
+  "url": "https://github.com/microsoft/power-platform-skills/tree/92d6b2c003b2cacc47b1eb386e6ccf1e815d9ac2/plugins/power-apps-mobile-extension",
+  "publisher": "Microsoft",
+  "tier": "vendor-official",
+  "license": "MIT",
+  "upstream_name": "power-apps-mobile-extension",
+  "upstream_version": "0.2.0",
+  "removed": [
+    "hooks"
+  ],
+  "skipped_files": []
+}

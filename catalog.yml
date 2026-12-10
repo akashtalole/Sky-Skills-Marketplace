@@ -1,0 +1,283 @@
+# Catalog taxonomy: categories and personas.
+#
+# scripts/catalog.py validates every reference in this file against the
+# marketplace and generates the persona pages and category pages of the site.
+# Skills are referenced as <plugin>:<skill>.
+
+categories:
+  - name: DevOps
+    description: Azure DevOps Boards, Repos and Pipelines, GitHub, incident response and release automation.
+  - name: Infrastructure as Code
+    description: Terraform and Packer on Azure, landing zones, pipelines and brownfield import.
+  - name: Security
+    description: Threat modelling, IaC and pipeline security, identity reviews and findings triage.
+  - name: Developer
+    description: Pro-code delivery, .NET, TypeScript, Java, Azure SDKs and application modernisation.
+  - name: Low-code
+    description: Power Apps, Power Automate, Power Pages, Dataverse and Copilot Studio with enterprise ALM.
+  - name: Azure
+    description: Deploy, operate, diagnose and optimise Azure workloads.
+  - name: AI & Agents
+    description: Microsoft Foundry, agent frameworks, MCP servers, prompts and evaluations.
+  - name: Data & Analytics
+    description: Microsoft Fabric, Power BI, Kusto and PostgreSQL.
+  - name: Microsoft 365
+    description: SharePoint, Microsoft Graph and Microsoft 365 Agents Toolkit.
+  - name: Architecture
+    description: Decision records, API design, Well-Architected reviews and delivery playbooks.
+  - name: Engineering
+    description: Code review, commit and secure coding standards for every team.
+  - name: MCP Servers
+    description: Pre-configured MCP servers for Azure, Azure DevOps, Terraform, GitHub and Microsoft Learn.
+  - name: Productivity
+    description: General-purpose writing, planning and meeting helpers.
+  - name: Industry & Business
+    description: Microsoft-built Cowork skills for legal, finance, accounting, sales, service, healthcare, manufacturing, retail, financial services and professional services.
+
+personas:
+  - id: devops
+    title: DevOps & Platform Engineer
+    icon: "⚙️"
+    summary: Build Terraform-based platforms, Azure DevOps projects, pipelines and boards as code, and run them safely.
+    plugins:
+      - terraform-platform
+      - azure-devops-platform
+      - devops-toolkit
+      - azure-devops
+      - terraform
+      - packer
+      - azure
+      - aks-skills
+      - azure-observability
+    mcp:
+      - mcp-azure-devops
+      - mcp-terraform
+      - mcp-github
+    greenfield:
+      - title: Stand up the Azure DevOps project as code
+        skill: azure-devops-platform:ado-project-as-code
+      - title: Land the Azure landing zone and subscriptions
+        skill: terraform-platform:azure-landing-zone
+      - title: Apply the Terraform standards to every module
+        skill: terraform-platform:terraform-azure-standards
+      - title: Ship the plan/approve/apply pipeline
+        skill: terraform-platform:terraform-ado-pipeline
+      - title: Enforce shared pipeline templates
+        skill: azure-devops-platform:ado-pipeline-templates
+      - title: Plan the first iterations on Boards
+        skill: azure-devops-platform:ado-boards-planning
+    brownfield:
+      - title: Import existing Azure resources into Terraform
+        skill: terraform-platform:terraform-brownfield-import
+      - title: Put existing repositories under branch policies
+        skill: azure-devops-platform:ado-repo-governance
+      - title: Replace classic and inline pipelines with templates
+        skill: azure-devops-platform:ado-pipeline-templates
+      - title: Check pipeline health
+        skill: azure-devops:pipelines-build-summary
+      - title: Move repositories and pipelines to GitHub (optional)
+        skill: azure-devops-platform:ado-to-github-migration
+      - title: Write the postmortem for the next incident
+        skill: devops-toolkit:incident-postmortem
+
+  - id: security
+    title: Security Engineer
+    icon: "🛡️"
+    summary: Threat-model new systems, review IaC and pipelines, govern identity and triage findings across Azure DevOps and GitHub.
+    plugins:
+      - security-engineering
+      - engineering-standards
+      - azure
+      - azure-advisor
+      - azure-devops
+      - awesome-copilot-security
+    mcp:
+      - mcp-azure-devops
+      - mcp-github
+    greenfield:
+      - title: Threat-model the design before it is built
+        skill: security-engineering:threat-model-stride
+      - title: Gate Terraform changes on security policy
+        skill: security-engineering:iac-security-review
+      - title: Harden the pipelines and the software supply chain
+        skill: security-engineering:pipeline-supply-chain
+      - title: Design least-privilege identities
+        skill: security-engineering:azure-identity-review
+      - title: Review code against the secure coding standard
+        skill: engineering-standards:secure-coding
+    brownfield:
+      - title: Triage existing Advanced Security and Defender findings
+        skill: security-engineering:security-findings-triage
+      - title: Review open alerts in Azure DevOps
+        skill: azure-devops:security-alert-review
+      - title: Audit identities, role assignments and secrets
+        skill: security-engineering:azure-identity-review
+      - title: Check deployed resources for compliance
+        skill: azure:azure-compliance
+      - title: Retro-fit a threat model for the existing system
+        skill: security-engineering:threat-model-stride
+
+  - id: developer
+    title: Pro-code Developer
+    icon: "💻"
+    summary: Start new services on golden paths, understand and modernise existing codebases, and ship them to Azure.
+    plugins:
+      - pro-code-delivery
+      - engineering-standards
+      - architecture-docs
+      - github-copilot-modernization
+      - dotnet
+      - dotnet-upgrade
+      - typescript
+      - azure-sdk-python
+      - azure-sdk-dotnet
+      - azure
+      - deep-wiki
+      - microsoft-docs
+      - agent365
+    mcp:
+      - mcp-github
+      - microsoft-docs
+    greenfield:
+      - title: Scaffold the service on the golden path
+        skill: pro-code-delivery:greenfield-service-blueprint
+      - title: Record the key decisions
+        skill: architecture-docs:adr
+      - title: Review the API contract
+        skill: architecture-docs:api-design-review
+      - title: Prepare and deploy to Azure
+        skill: azure:azure-prepare
+      - title: Keep reviews and commits consistent
+        skill: engineering-standards:code-review
+    brownfield:
+      - title: Assess the existing codebase
+        skill: pro-code-delivery:brownfield-codebase-assessment
+      - title: Generate a wiki for the codebase
+        skill: deep-wiki:wiki-architect
+      - title: Plan the modernisation in safe increments
+        skill: pro-code-delivery:modernization-roadmap
+      - title: Run the Copilot modernisation assessment
+        skill: github-copilot-modernization:assessment
+      - title: Upgrade .NET versions
+        skill: dotnet-upgrade:migrate-dotnet9-to-dotnet10
+
+  - id: lowcode
+    title: Low-code Maker & Fusion Team
+    icon: "🧩"
+    summary: Build Power Platform and Copilot Studio solutions with professional ALM, governance and fusion-team delivery.
+    plugins:
+      - low-code-fusion
+      - power-pages
+      - power-automate
+      - canvas-apps
+      - code-apps-preview
+      - model-apps
+      - dataverse
+      - copilot-studio
+      - mcs-assistant
+      - sharepoint-skills
+      - powercat-architecture-advisor
+      - powercat-migration-factory
+      - powercat-overflow
+      - powercat-overpage
+      - powercat-governance
+    mcp:
+      - mcp-azure-devops
+      - microsoft-docs
+    greenfield:
+      - title: Shape the solution architecture
+        skill: powercat-architecture-advisor:powercat-pp-architecture-advisor
+      - title: Set up environments, solutions and pipelines
+        skill: low-code-fusion:power-platform-alm
+      - title: Apply the governance baseline
+        skill: low-code-fusion:power-platform-governance
+      - title: Model the data in Dataverse
+        skill: dataverse:dv-metadata
+      - title: Build the first agent in Copilot Studio
+        skill: low-code-fusion:copilot-studio-enterprise
+      - title: Split work between makers and pro developers
+        skill: low-code-fusion:fusion-team-delivery
+    brownfield:
+      - title: Inventory and govern what makers already built
+        skill: low-code-fusion:power-platform-governance
+      - title: Move unmanaged solutions into source control and pipelines
+        skill: low-code-fusion:power-platform-alm
+      - title: Review every cloud flow in a solution
+        skill: powercat-overflow:powercat-overflow
+      - title: Diagnose failing flows
+        skill: power-automate:diagnose-flow
+      - title: Migrate InfoPath forms to Power Apps
+        skill: powercat-migration-factory:infopath-to-canvas
+      - title: Audit Power Pages permissions
+        skill: power-pages:audit-permissions
+      - title: Review SharePoint information architecture
+        skill: sharepoint-skills:information-architecture-review
+
+  - id: architect
+    title: Solution & Cloud Architect
+    icon: "🏛️"
+    summary: Shape landing zones and solution designs, review them against Well-Architected, and record the decisions.
+    plugins:
+      - delivery-playbooks
+      - architecture-docs
+      - terraform-platform
+      - azure
+      - azure-cost
+      - azure-advisor
+      - microsoft-docs
+      - awesome-copilot-docs-planning
+    mcp:
+      - microsoft-docs
+      - mcp-terraform
+    greenfield:
+      - title: Run the greenfield kickoff
+        skill: delivery-playbooks:greenfield-kickoff
+      - title: Plan the enterprise infrastructure
+        skill: azure:azure-enterprise-infra-planner
+      - title: Design the landing zone
+        skill: terraform-platform:azure-landing-zone
+      - title: Estimate cost
+        skill: azure-cost:cost-estimation
+      - title: Record the decisions
+        skill: architecture-docs:adr
+    brownfield:
+      - title: Onboard the existing estate
+        skill: delivery-playbooks:brownfield-onboarding
+      - title: Review it against Well-Architected
+        skill: delivery-playbooks:well-architected-review
+      - title: Act on Advisor recommendations
+        skill: azure-advisor:azure-advisor
+      - title: Plan the migration to Azure
+        skill: azure:azure-cloud-migrate
+
+  - id: data
+    title: Data & Analytics Engineer
+    icon: "📊"
+    summary: Build Fabric lakehouses, semantic models and Kusto analytics with deployment pipelines.
+    plugins:
+      - fabric-skills
+      - powerbi-authoring
+      - azure-kusto-graph-skills
+      - postgres-skills
+      - kusto-workbench
+      - awesome-copilot-data
+    mcp:
+      - fabric-skills
+      - postgres-skills
+      - microsoft-docs
+    greenfield:
+      - title: Design the medallion architecture
+        skill: fabric-skills:e2e-medallion-architecture
+      - title: Estimate Fabric capacity cost
+        skill: fabric-skills:e2e-fabric-cost-estimation
+      - title: Author the semantic model
+        skill: powerbi-authoring:semantic-model-authoring
+      - title: Wire up Git integration and deployment pipelines
+        skill: fabric-skills:deployment-pipelines-authoring-cli
+    brownfield:
+      - title: Migrate Synapse workloads to Fabric
+        skill: fabric-skills:synapse-migration
+      - title: Migrate Databricks workloads
+        skill: fabric-skills:databricks-migration
+      - title: Move Oracle applications to PostgreSQL
+        skill: postgres-skills:migrate-oracle-app

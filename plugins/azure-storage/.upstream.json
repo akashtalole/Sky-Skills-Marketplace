@@ -1,0 +1,15 @@
+{
+  "source": "azure-dev-tools",
+  "repository": "microsoft/azure-dev-tools",
+  "ref": "affff479d8f7e8ef75528279756262acc631a106",
+  "path": "canvases/azure-storage",
+  "url": "https://github.com/microsoft/azure-dev-tools/tree/affff479d8f7e8ef75528279756262acc631a106/canvases/azure-storage",
+  "publisher": "Microsoft",
+  "tier": "vendor-official",
+  "license": "MIT",
+  "upstream_name": "azure-storage",
+  "upstream_version": "0.3.4",
+  "removed": [],
+  "skipped_files": [],
+  "note": "Canvas plugins add interactive surfaces in GitHub Copilot; in Claude Code only their skills load."
+}

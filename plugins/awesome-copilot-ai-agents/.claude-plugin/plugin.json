@@ -1,0 +1,18 @@
+{
+  "name": "awesome-copilot-ai-agents",
+  "displayName": "Awesome Copilot: Ai Agents",
+  "version": "1.0.0+fe4305e9",
+  "description": "Community skills for building agents and MCP servers: prompt engineering, evals, tracing, RAG, vector stores and MCP server generators for many languages.",
+  "author": {
+    "name": "GitHub awesome-copilot community",
+    "url": "https://github.com/github/awesome-copilot"
+  },
+  "homepage": "https://github.com/github/awesome-copilot/tree/a79765242d31b158ce279f11a88f7eb155a52aea/skills",
+  "repository": "https://github.com/github/awesome-copilot",
+  "license": "MIT",
+  "keywords": [
+    "community",
+    "awesome-copilot",
+    "ai-agents"
+  ]
+}

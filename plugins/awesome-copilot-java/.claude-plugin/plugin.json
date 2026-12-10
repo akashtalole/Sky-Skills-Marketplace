@@ -1,0 +1,18 @@
+{
+  "name": "awesome-copilot-java",
+  "displayName": "Awesome Copilot: Java",
+  "version": "1.0.0+f65090f8",
+  "description": "Community Java and Kotlin skills: Spring Boot, Quarkus, Helidon, JPA, JUnit, Testcontainers, GraalVM native images and Jakarta migration.",
+  "author": {
+    "name": "GitHub awesome-copilot community",
+    "url": "https://github.com/github/awesome-copilot"
+  },
+  "homepage": "https://github.com/github/awesome-copilot/tree/a79765242d31b158ce279f11a88f7eb155a52aea/skills",
+  "repository": "https://github.com/github/awesome-copilot",
+  "license": "MIT",
+  "keywords": [
+    "community",
+    "awesome-copilot",
+    "java"
+  ]
+}

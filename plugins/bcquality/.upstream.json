@@ -1,0 +1,15 @@
+{
+  "source": "bcquality",
+  "repository": "microsoft/BCQuality",
+  "ref": "39daa488c3eb2bb5ecf90df519a3768d8abe69ec",
+  "path": ".",
+  "url": "https://github.com/microsoft/BCQuality/tree/39daa488c3eb2bb5ecf90df519a3768d8abe69ec",
+  "publisher": "Microsoft",
+  "tier": "vendor-official",
+  "license": "MIT",
+  "upstream_name": "bcquality",
+  "upstream_version": "1.11.0",
+  "removed": [],
+  "skipped_files": [],
+  "note": "BCQuality's skills route through its knowledge base and run PowerShell (pwsh) tools to build a local index; install PowerShell 7 where it is used."
+}

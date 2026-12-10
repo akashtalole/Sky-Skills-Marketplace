@@ -1,0 +1,537 @@
+{
+  "schemaVersion": 2,
+  "format": "plugin",
+  "name": "azure-app-platform",
+  "version": "0.5.9",
+  "mutableDocumentation": true,
+  "legalNotices": [
+    "notices/primer-octicons-LICENSE.txt",
+    "notices/prism-LICENSE.txt"
+  ],
+  "plugin": {
+    "manifest": "plugin.json",
+    "extension": {
+      "name": "azure-app-platform",
+      "canvasId": "azure-app-platform",
+      "directory": "com.github.copilot/extensions/azure-app-platform",
+      "entry": "com.github.copilot/extensions/azure-app-platform/extension.mjs"
+    },
+    "preview": {
+      "file": "assets/preview.png"
+    },
+    "skills": [
+      {
+        "name": "azure-app-platform-canvas",
+        "directory": "skills/azure-app-platform-canvas",
+        "files": [
+          "SKILL.md"
+        ]
+      },
+      {
+        "name": "azure-app-platform-hosted-skill",
+        "directory": "skills/azure-app-platform-hosted-skill",
+        "files": [
+          "SKILL.md"
+        ]
+      },
+      {
+        "name": "azure-app-platform-agent-instructions",
+        "directory": "skills/azure-app-platform-agent-instructions",
+        "files": [
+          "SKILL.md"
+        ]
+      },
+      {
+        "name": "azure-app-platform-block-authoring",
+        "directory": "skills/azure-app-platform-block-authoring",
+        "files": [
+          "SKILL.md"
+        ]
+      },
+      {
+        "name": "azure-app-platform-fluent-theme",
+        "directory": "skills/azure-app-platform-fluent-theme",
+        "files": [
+          "SKILL.md"
+        ]
+      },
+      {
+        "name": "azure-app-platform-spot-illustration",
+        "directory": "skills/azure-app-platform-spot-illustration",
+        "files": [
+          "SKILL.md"
+        ]
+      }
+    ]
+  },
+  "runtimeIdentity": "com.github.copilot/extensions/azure-app-platform/studio-package.json",
+  "files": [
+    "THIRD_PARTY_NOTICES.txt",
+    "assets/preview.png",
+    "com.github.copilot/extensions/azure-app-platform/app-recency.mjs",
+    "com.github.copilot/extensions/azure-app-platform/assets/.gitattributes",
+    "com.github.copilot/extensions/azure-app-platform/assets/app-platform-intro.mp4",
+    "com.github.copilot/extensions/azure-app-platform/assets/app-platform-symbol.png",
+    "com.github.copilot/extensions/azure-app-platform/assets/homepage-assemble-dark.svg",
+    "com.github.copilot/extensions/azure-app-platform/assets/homepage-assemble.svg",
+    "com.github.copilot/extensions/azure-app-platform/assets/homepage-create-dark.svg",
+    "com.github.copilot/extensions/azure-app-platform/assets/homepage-create.svg",
+    "com.github.copilot/extensions/azure-app-platform/assets/homepage-open-dark.svg",
+    "com.github.copilot/extensions/azure-app-platform/assets/homepage-open.svg",
+    "com.github.copilot/extensions/azure-app-platform/assets/open-app-empty-dark.svg",
+    "com.github.copilot/extensions/azure-app-platform/assets/open-app-empty-light.svg",
+    "com.github.copilot/extensions/azure-app-platform/assets/run-ready-spot.svg",
+    "com.github.copilot/extensions/azure-app-platform/assets/run-working-spot.svg",
+    "com.github.copilot/extensions/azure-app-platform/assets/toolkit/icons/Subscription.svg",
+    "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui.mjs",
+    "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/azure-subscription-picker.mjs",
+    "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/base.css",
+    "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/browser/THIRD_PARTY_NOTICES.txt",
+    "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/browser/base.mjs",
+    "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/browser/fluent.mjs",
+    "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/browser/react-runtime.mjs",
+    "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/commands-log.css",
+    "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/commands-log.mjs",
+    "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/component-helpers.mjs",
+    "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/components.css",
+    "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/components.mjs",
+    "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/content.mjs",
+    "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/fluent.css",
+    "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/forms.mjs",
+    "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/hosts/github-app/design.md",
+    "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/hosts/github-app/theming.md",
+    "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/hosts/index.md",
+    "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/icons.mjs",
+    "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/locations.mjs",
+    "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/navigation.mjs",
+    "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/profiles/coreai-azure.css",
+    "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/profiles/github-app.css",
+    "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/resource-picker.mjs",
+    "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/styles.css",
+    "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/subscription-picker.css",
+    "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/subscription-picker.mjs",
+    "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/telemetry.mjs",
+    "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/theme.mjs",
+    "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/visual-profiles.mjs",
+    "com.github.copilot/extensions/azure-app-platform/extension.mjs",
+    "com.github.copilot/extensions/azure-app-platform/interactive-app-map.mjs",
+    "com.github.copilot/extensions/azure-app-platform/local-ports.mjs",
+    "com.github.copilot/extensions/azure-app-platform/source-catalog.mjs",
+    "com.github.copilot/extensions/azure-app-platform/studio-package.json",
+    "com.github.copilot/extensions/azure-app-platform/studio-ui.mjs",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/agent-instructions/agent.yaml.template",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/agent-instructions/prompts/system.md.template",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/agent-instructions/runtime.json.template",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/connector/README.md",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/connector/connector.json.template",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/event-trigger/function_app.py.template",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/functions-base/.gitignore",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/functions-base/README.md",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/functions-base/host.json",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/functions-base/local.settings.json.example",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/functions-base/pyproject.toml.template",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/functions-base/requirements.txt",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/http-trigger/function_app.py.template",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/mcp-skill/.gitignore",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/mcp-skill/README.md",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/mcp-skill/agents.config.yaml",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/mcp-skill/agents/skill.agent.md.template",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/mcp-skill/azure.yaml.template",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/mcp-skill/function_app.py",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/mcp-skill/host.json",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/mcp-skill/infra/main.bicep",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/mcp-skill/infra/main.parameters.json",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/mcp-skill/infra/resources.bicep",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/mcp-skill/local.settings.json.example",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/mcp-skill/pyproject.toml.template",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/mcp-skill/requirements.txt",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/mcp-skill/tests/test_mcp_skill.py",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/mcp-skill/tools/__init__.py",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/mcp-skill/tools/analyze_text.py",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/operations/README.md",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/operations/sre-agent.yaml.template",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/orchestration/.gitignore",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/orchestration/README.md",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/orchestration/function_app.py.template",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/orchestration/host.json",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/orchestration/pyproject.toml.template",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/orchestration/requirements.txt",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/queue-trigger/function_app.py.template",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/sandbox/.dockerignore",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/sandbox/.gitignore",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/sandbox/Dockerfile",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/sandbox/README.md",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/sandbox/contract.json.template",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/sandbox/egress-policy.md.template",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/sandbox/egress-policy.yaml.template",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/sandbox/main.py.template",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/sandbox/pyproject.toml.template",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/timer-trigger/function_app.py.template",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/web/.gitignore",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/web/builder.yaml",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/web/index.html.template",
+    "com.github.copilot/extensions/azure-app-platform/templates/build-blocks/web/package.json.template",
+    "com.github.copilot/extensions/azure-app-platform/templates/catalog.json",
+    "com.github.copilot/extensions/azure-app-platform/templates/empty-starter-app/.gitignore.template",
+    "com.github.copilot/extensions/azure-app-platform/templates/empty-starter-app/README.md.template",
+    "com.github.copilot/extensions/azure-app-platform/templates/empty-starter-app/azure-app.yaml.template",
+    "com.github.copilot/extensions/azure-app-platform/templates/empty-starter-app/config/domain.json.template",
+    "com.github.copilot/extensions/azure-app-platform/templates/empty-starter-app/infra-ai-gateway/README.md",
+    "com.github.copilot/extensions/azure-app-platform/templates/empty-starter-app/scripts/dev-start.ps1.template",
+    "com.github.copilot/extensions/azure-app-platform/templates/empty-starter-app/scripts/dev-start.sh",
+    "com.github.copilot/extensions/azure-app-platform/templates/empty-starter-app/scripts/dev-stop.ps1.template",
+    "com.github.copilot/extensions/azure-app-platform/templates/empty-starter-app/scripts/dev-stop.sh",
+    "com.github.copilot/extensions/azure-app-platform/templates/empty-starter-app/src/agent/agent.yaml.template",
+    "com.github.copilot/extensions/azure-app-platform/templates/empty-starter-app/src/agent/main.py.template",
+    "com.github.copilot/extensions/azure-app-platform/templates/empty-starter-app/src/agent/prompts/system.md.template",
+    "com.github.copilot/extensions/azure-app-platform/templates/empty-starter-app/src/agent/pyproject.toml.template",
+    "com.github.copilot/extensions/azure-app-platform/templates/empty-starter-app/src/agent/tests/test_agent_mcp.py",
+    "com.github.copilot/extensions/azure-app-platform/templates/empty-starter-app/src/skills/__SKILL__/.gitignore",
+    "com.github.copilot/extensions/azure-app-platform/templates/empty-starter-app/src/skills/__SKILL__/README.md",
+    "com.github.copilot/extensions/azure-app-platform/templates/empty-starter-app/src/skills/__SKILL__/agents.config.yaml",
+    "com.github.copilot/extensions/azure-app-platform/templates/empty-starter-app/src/skills/__SKILL__/agents/skill.agent.md.template",
+    "com.github.copilot/extensions/azure-app-platform/templates/empty-starter-app/src/skills/__SKILL__/azure.yaml.template",
+    "com.github.copilot/extensions/azure-app-platform/templates/empty-starter-app/src/skills/__SKILL__/function_app.py",
+    "com.github.copilot/extensions/azure-app-platform/templates/empty-starter-app/src/skills/__SKILL__/host.json",
+    "com.github.copilot/extensions/azure-app-platform/templates/empty-starter-app/src/skills/__SKILL__/infra/main.bicep",
+    "com.github.copilot/extensions/azure-app-platform/templates/empty-starter-app/src/skills/__SKILL__/infra/main.parameters.json",
+    "com.github.copilot/extensions/azure-app-platform/templates/empty-starter-app/src/skills/__SKILL__/infra/resources.bicep",
+    "com.github.copilot/extensions/azure-app-platform/templates/empty-starter-app/src/skills/__SKILL__/local.settings.json.example",
+    "com.github.copilot/extensions/azure-app-platform/templates/empty-starter-app/src/skills/__SKILL__/pyproject.toml.template",
+    "com.github.copilot/extensions/azure-app-platform/templates/empty-starter-app/src/skills/__SKILL__/requirements.txt",
+    "com.github.copilot/extensions/azure-app-platform/templates/empty-starter-app/src/skills/__SKILL__/tests/test_mcp_skill.py",
+    "com.github.copilot/extensions/azure-app-platform/templates/empty-starter-app/src/skills/__SKILL__/tools/__init__.py",
+    "com.github.copilot/extensions/azure-app-platform/templates/empty-starter-app/src/skills/__SKILL__/tools/analyze_text.py",
+    "com.github.copilot/extensions/azure-app-platform/templates/empty-starter-app/src/web/package.json",
+    "com.github.copilot/extensions/azure-app-platform/templates/empty-starter-app/src/web/server.mjs.template",
+    "com.github.copilot/extensions/azure-app-platform/templates/existing-app-fixes/app-service-builder/dev-start.ps1.template",
+    "com.github.copilot/extensions/azure-app-platform/templates/existing-app-fixes/app-service-builder/dev-start.sh.template",
+    "com.github.copilot/extensions/azure-app-platform/templates/existing-app-fixes/app-service-builder/dev-stop.ps1.template",
+    "com.github.copilot/extensions/azure-app-platform/templates/existing-app-fixes/app-service-builder/dev-stop.sh",
+    "com.github.copilot/extensions/azure-app-platform/templates/existing-app-fixes/sandbox-gateway/agent-main.py.template",
+    "com.github.copilot/extensions/azure-app-platform/templates/existing-app-fixes/sandbox-gateway/configure-ai-gateway.ps1",
+    "com.github.copilot/extensions/azure-app-platform/templates/existing-app-fixes/sandbox-gateway/configure-ai-gateway.sh",
+    "com.github.copilot/extensions/azure-app-platform/templates/existing-app-fixes/sandbox-gateway/document-validation-contract.json",
+    "com.github.copilot/extensions/azure-app-platform/templates/existing-app-fixes/sandbox-gateway/document-validation-main.py.template",
+    "com.github.copilot/extensions/azure-app-platform/templates/shared/dealer/scripts/dev-start.ps1",
+    "com.github.copilot/extensions/azure-app-platform/templates/shared/dealer/scripts/dev-start.sh",
+    "com.github.copilot/extensions/azure-app-platform/templates/shared/dealer/scripts/dev-stop.ps1",
+    "com.github.copilot/extensions/azure-app-platform/templates/shared/dealer/scripts/dev-stop.sh",
+    "com.github.copilot/extensions/azure-app-platform/templates/shared/dealer/src/agent/local_ports.py",
+    "com.github.copilot/extensions/azure-app-platform/templates/shared/lifecycle/mcp-skill-start.ps1",
+    "com.github.copilot/extensions/azure-app-platform/templates/shared/lifecycle/mcp-skill-start.sh",
+    "com.github.copilot/extensions/azure-app-platform/templates/shared/lifecycle/mcp-skill-stop.ps1",
+    "com.github.copilot/extensions/azure-app-platform/templates/shared/lifecycle/mcp-skill-stop.sh",
+    "com.github.copilot/extensions/azure-app-platform/templates/shared/lifecycle/mcp-skills-start.ps1",
+    "com.github.copilot/extensions/azure-app-platform/templates/shared/load-ports.ps1",
+    "com.github.copilot/extensions/azure-app-platform/templates/shared/load-ports.sh",
+    "com.github.copilot/extensions/azure-app-platform/usage.mjs",
+    "notices/primer-octicons-LICENSE.txt",
+    "notices/prism-LICENSE.txt",
+    "package.json",
+    "plugin.json",
+    "skills/azure-app-platform-agent-instructions/SKILL.md",
+    "skills/azure-app-platform-block-authoring/SKILL.md",
+    "skills/azure-app-platform-canvas/SKILL.md",
+    "skills/azure-app-platform-fluent-theme/SKILL.md",
+    "skills/azure-app-platform-hosted-skill/SKILL.md",
+    "skills/azure-app-platform-spot-illustration/SKILL.md"
+  ],
+  "status": "publication-controlled-by-external-approval",
+  "runtime": {
+    "node": ">=22",
+    "sdk": "@github/copilot-sdk/extension",
+    "azureCli": ">=2.61"
+  },
+  "build": {
+    "esbuild": "0.25.12",
+    "lockSha256": "045d48f5c337ff7de941cda4af727b8388e6eea4d1068cebbe73deccd0d451fa",
+    "inputSha256": "a2db4da3a1898b2ae5da319b44a5dcaa158a02a169e793583e3d9225524f3514"
+  },
+  "dependencies": [
+    {
+      "name": "@cloud-foundation/azure-app-platform-core",
+      "version": "0.1.0",
+      "license": null
+    },
+    {
+      "name": "@microsoft/canvas-toolkit",
+      "version": "0.1.0",
+      "license": "MIT"
+    },
+    {
+      "name": "graceful-fs",
+      "version": "4.2.11",
+      "license": "ISC"
+    },
+    {
+      "name": "proper-lockfile",
+      "version": "4.1.2",
+      "license": "MIT"
+    },
+    {
+      "name": "retry",
+      "version": "0.12.0",
+      "license": "MIT"
+    },
+    {
+      "name": "signal-exit",
+      "version": "3.0.7",
+      "license": "ISC"
+    }
+  ],
+  "modules": [
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/app-recency.mjs",
+      "platform": "node"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui.mjs",
+      "platform": "node"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/azure-subscription-picker.mjs",
+      "platform": "browser"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/browser/base.mjs",
+      "platform": "browser"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/browser/fluent.mjs",
+      "platform": "browser"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/browser/react-runtime.mjs",
+      "platform": "browser"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/commands-log.mjs",
+      "platform": "browser"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/component-helpers.mjs",
+      "platform": "browser"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/components.mjs",
+      "platform": "browser"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/content.mjs",
+      "platform": "browser"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/forms.mjs",
+      "platform": "browser"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/icons.mjs",
+      "platform": "browser"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/locations.mjs",
+      "platform": "browser"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/navigation.mjs",
+      "platform": "browser"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/resource-picker.mjs",
+      "platform": "browser"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/subscription-picker.mjs",
+      "platform": "browser"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/telemetry.mjs",
+      "platform": "browser"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/theme.mjs",
+      "platform": "browser"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/visual-profiles.mjs",
+      "platform": "browser"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/extension.mjs",
+      "platform": "node"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/interactive-app-map.mjs",
+      "platform": "node"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/local-ports.mjs",
+      "platform": "node"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/source-catalog.mjs",
+      "platform": "node"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/studio-ui.mjs",
+      "platform": "node"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/usage.mjs",
+      "platform": "node"
+    }
+  ],
+  "assets": [
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/assets/toolkit/icons/Subscription.svg",
+      "route": "icons/Subscription.svg",
+      "mime": "image/svg+xml"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/azure-subscription-picker.mjs",
+      "route": "canvas-ui/azure-subscription-picker.mjs",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/base.css",
+      "route": "canvas-ui/base.css",
+      "mime": "text/css; charset=utf-8"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/browser/base.mjs",
+      "route": "canvas-ui/base.mjs",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/browser/fluent.mjs",
+      "route": "canvas-ui/fluent.mjs",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/browser/react-runtime.mjs",
+      "route": "canvas-ui/react-runtime.mjs",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/browser/THIRD_PARTY_NOTICES.txt",
+      "route": "canvas-ui/THIRD_PARTY_NOTICES.txt",
+      "mime": "text/plain; charset=utf-8"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/commands-log.css",
+      "route": "canvas-ui/commands-log.css",
+      "mime": "text/css; charset=utf-8"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/commands-log.mjs",
+      "route": "canvas-ui/commands-log.mjs",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/component-helpers.mjs",
+      "route": "canvas-ui/component-helpers.mjs",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/components.css",
+      "route": "canvas-ui/components.css",
+      "mime": "text/css; charset=utf-8"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/components.mjs",
+      "route": "canvas-ui/components.mjs",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/content.mjs",
+      "route": "canvas-ui/content.mjs",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/fluent.css",
+      "route": "canvas-ui/fluent.css",
+      "mime": "text/css; charset=utf-8"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/forms.mjs",
+      "route": "canvas-ui/forms.mjs",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/hosts/github-app/design.md",
+      "route": "canvas-ui/hosts/github-app/design.md",
+      "mime": "text/markdown; charset=utf-8"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/hosts/github-app/theming.md",
+      "route": "canvas-ui/hosts/github-app/theming.md",
+      "mime": "text/markdown; charset=utf-8"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/hosts/index.md",
+      "route": "canvas-ui/hosts/index.md",
+      "mime": "text/markdown; charset=utf-8"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/icons.mjs",
+      "route": "canvas-ui/icons.mjs",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/locations.mjs",
+      "route": "canvas-ui/locations.mjs",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/navigation.mjs",
+      "route": "canvas-ui/navigation.mjs",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/profiles/coreai-azure.css",
+      "route": "canvas-ui/profiles/coreai-azure.css",
+      "mime": "text/css; charset=utf-8"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/profiles/github-app.css",
+      "route": "canvas-ui/profiles/github-app.css",
+      "mime": "text/css; charset=utf-8"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/resource-picker.mjs",
+      "route": "canvas-ui/resource-picker.mjs",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/styles.css",
+      "route": "canvas-ui/styles.css",
+      "mime": "text/css; charset=utf-8"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/subscription-picker.css",
+      "route": "canvas-ui/subscription-picker.css",
+      "mime": "text/css; charset=utf-8"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/subscription-picker.mjs",
+      "route": "canvas-ui/subscription-picker.mjs",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/telemetry.mjs",
+      "route": "canvas-ui/telemetry.mjs",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/theme.mjs",
+      "route": "canvas-ui/theme.mjs",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-app-platform/assets/toolkit/ui/visual-profiles.mjs",
+      "route": "canvas-ui/visual-profiles.mjs",
+      "mime": "text/javascript; charset=utf-8"
+    }
+  ]
+}

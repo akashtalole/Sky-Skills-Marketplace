@@ -1,0 +1,20 @@
+{
+  "name": "store-associate-assist",
+  "displayName": "Store Associate Assist",
+  "version": "1.0.9+c5278be6",
+  "description": "The associate's cited answer on the shop floor: takes a question with store, role and department context, retrieves the applicable policy, product attributes and current promotion, resolves the policy and compares products deterministically, and returns a cited answer or a drafted escalation.",
+  "author": {
+    "name": "Microsoft"
+  },
+  "homepage": "https://github.com/microsoft/cat-agent-skills/tree/8ae0d398403a7dc41b15773a2c93f48586297df6/submissions/store-associate-assist",
+  "repository": "https://github.com/microsoft/cat-agent-skills",
+  "license": "MIT",
+  "keywords": [
+    "retailer",
+    "store-operations",
+    "associate",
+    "policy",
+    "promotion",
+    "product-compare"
+  ]
+}

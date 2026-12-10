@@ -1,0 +1,14 @@
+{
+  "source": "microsoft-learn-mcp",
+  "repository": "microsoftdocs/mcp",
+  "ref": "f0a9478a954c9b3a7c6525a5183466902ca60731",
+  "path": ".",
+  "url": "https://github.com/microsoftdocs/mcp/tree/f0a9478a954c9b3a7c6525a5183466902ca60731",
+  "publisher": "Microsoft",
+  "tier": "vendor-official",
+  "license": "CC-BY-4.0 AND MIT",
+  "upstream_name": "microsoft-docs",
+  "upstream_version": "0.3.1",
+  "removed": [],
+  "skipped_files": []
+}

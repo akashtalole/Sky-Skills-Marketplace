@@ -1,0 +1,9 @@
+{
+  "name": "security-engineering",
+  "displayName": "Security Engineering",
+  "version": "1.0.0",
+  "description": "Security by design for Azure and Microsoft platforms: STRIDE threat models, Terraform and Bicep security review, CI/CD supply-chain hardening, Entra ID and Azure RBAC identity reviews, and risk-based triage of findings into owned, time-bound work.",
+  "author": { "name": "Security Engineering" },
+  "license": "Apache-2.0",
+  "keywords": ["security", "threat-model", "stride", "iac", "supply-chain", "rbac", "entra-id", "triage"]
+}

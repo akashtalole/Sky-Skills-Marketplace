@@ -1,0 +1,14 @@
+{
+  "source": "azure-devops-skills",
+  "repository": "microsoft/azure-devops-skills",
+  "ref": "b418a6c8fa9fd622274882a1378e664df746f356",
+  "path": ".",
+  "url": "https://github.com/microsoft/azure-devops-skills/tree/b418a6c8fa9fd622274882a1378e664df746f356",
+  "publisher": "Microsoft",
+  "tier": "vendor-official",
+  "license": "MIT",
+  "upstream_name": "azure-devops",
+  "upstream_version": "",
+  "removed": [],
+  "skipped_files": []
+}

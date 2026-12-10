@@ -1,0 +1,16 @@
+{
+  "source": "agent365-skills",
+  "repository": "microsoft/agent365-skills",
+  "ref": "f489823e0c3f2ca1eebb7ae90b8e7bb16bee2f70",
+  "path": "plugins/agent365",
+  "url": "https://github.com/microsoft/agent365-skills/tree/f489823e0c3f2ca1eebb7ae90b8e7bb16bee2f70/plugins/agent365",
+  "publisher": "Microsoft",
+  "tier": "vendor-official",
+  "license": "MIT",
+  "upstream_name": "agent365",
+  "upstream_version": "1.1.0",
+  "removed": [
+    "hooks"
+  ],
+  "skipped_files": []
+}

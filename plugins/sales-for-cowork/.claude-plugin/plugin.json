@@ -1,0 +1,18 @@
+{
+  "name": "sales-for-cowork",
+  "displayName": "Sales",
+  "version": "1.0.3+d41a71f1",
+  "description": "Delegate sales work and turn customer context into action with Copilot Cowork.",
+  "author": {
+    "name": "Microsoft"
+  },
+  "homepage": "https://github.com/microsoft/cat-agent-skills/tree/8ae0d398403a7dc41b15773a2c93f48586297df6/submissions/sales-for-cowork",
+  "repository": "https://github.com/microsoft/cat-agent-skills",
+  "license": "MIT",
+  "keywords": [
+    "sales",
+    "pipeline",
+    "customer-engagement",
+    "presentations"
+  ]
+}

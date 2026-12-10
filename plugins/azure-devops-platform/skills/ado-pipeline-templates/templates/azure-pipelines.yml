@@ -1,0 +1,52 @@
+# Application pipeline: everything goes through the central template.
+trigger:
+  branches:
+    include: [main]
+
+pr:
+  branches:
+    include: [main]
+
+resources:
+  repositories:
+  - repository: templates
+    type: git
+    name: Platform/pipeline-templates
+    ref: refs/heads/main        # must match the ref in the required-template check
+
+extends:
+  template: pipelines/extends/secure-pipeline.yml@templates
+  parameters:
+    codeqlLanguages: csharp
+    buildSteps:
+    - task: UseDotNet@2
+      inputs:
+        packageType: sdk
+        useGlobalJson: true
+    - script: dotnet build --configuration Release
+      displayName: Build
+    - script: dotnet test --configuration Release --no-build --logger trx
+      displayName: Test
+    - task: PublishTestResults@2
+      condition: succeededOrFailed()
+      inputs:
+        testResultsFormat: VSTest
+        testResultsFiles: '**/*.trx'
+    - script: dotnet publish src/Api --configuration Release --no-build --output $(Build.ArtifactStagingDirectory)/api
+      displayName: Publish
+
+    deployments:
+    - environment: app-payments-dev
+      steps:
+      - task: AzureWebApp@1
+        inputs:
+          azureSubscription: sc-dev
+          appName: app-payments-dev-weu
+          package: $(Pipeline.Workspace)/drop/api
+    - environment: app-payments-prod
+      steps:
+      - task: AzureWebApp@1
+        inputs:
+          azureSubscription: sc-prod
+          appName: app-payments-prod-weu
+          package: $(Pipeline.Workspace)/drop/api

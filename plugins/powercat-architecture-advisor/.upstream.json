@@ -1,0 +1,14 @@
+{
+  "source": "power-cat-skills",
+  "repository": "microsoft/power-cat-skills",
+  "ref": "aefc419f1cb953bf26faf9bd315f5e321e989880",
+  "path": "plugins/powercat-architecture-advisor",
+  "url": "https://github.com/microsoft/power-cat-skills/tree/aefc419f1cb953bf26faf9bd315f5e321e989880/plugins/powercat-architecture-advisor",
+  "publisher": "Microsoft",
+  "tier": "vendor-official",
+  "license": "MIT",
+  "upstream_name": "powercat-architecture-advisor",
+  "upstream_version": "0.1.0",
+  "removed": [],
+  "skipped_files": []
+}

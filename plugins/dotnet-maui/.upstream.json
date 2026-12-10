@@ -1,0 +1,14 @@
+{
+  "source": "dotnet-skills",
+  "repository": "dotnet/skills",
+  "ref": "be664fd4c036057473bf46a31023b243a45e00d4",
+  "path": "plugins/dotnet-maui",
+  "url": "https://github.com/dotnet/skills/tree/be664fd4c036057473bf46a31023b243a45e00d4/plugins/dotnet-maui",
+  "publisher": ".NET Foundation",
+  "tier": "vendor-official",
+  "license": "MIT",
+  "upstream_name": "dotnet-maui",
+  "upstream_version": "0.1.16",
+  "removed": [],
+  "skipped_files": []
+}

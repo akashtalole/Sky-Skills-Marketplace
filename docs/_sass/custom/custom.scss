@@ -1,0 +1,263 @@
+// Marketplace components layered on Just the Docs. Colours come from the active
+// scheme's variables, so everything works in both light and dark mode.
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  margin-right: $sp-3;
+  padding: $sp-1 $sp-2;
+  color: $body-text-color;
+  .theme-icon-light { display: none; }
+}
+@if $color-scheme == dark {
+  .theme-toggle .theme-icon-dark { display: none; }
+  .theme-toggle .theme-icon-light { display: inline; }
+}
+
+// ---------------------------------------------------------------- home hero
+.hero {
+  margin: 0 0 $sp-6;
+  padding: $sp-6 $sp-5;
+  border-radius: 12px;
+  border: 1px solid $border-color;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(56, 189, 248, .22), transparent 45%),
+    radial-gradient(circle at 10% 90%, rgba(40, 105, 230, .16), transparent 50%),
+    $sidebar-color;
+
+  h1 { margin-top: 0; }
+  .hero-eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: $link-color;
+    margin-bottom: $sp-2;
+  }
+}
+
+// ---------------------------------------------------------------- stat tiles
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: $sp-3;
+  margin: $sp-4 0 $sp-6;
+}
+.stat {
+  padding: $sp-3 $sp-4;
+  border: 1px solid $border-color;
+  border-radius: 10px;
+  background: $body-background-color;
+  .stat-value { font-size: 28px; font-weight: 700; line-height: 1.1; color: $body-heading-color; }
+  .stat-label { font-size: 13px; color: $body-text-color; opacity: .8; }
+}
+
+// ---------------------------------------------------------------- card grid
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: $sp-4;
+  margin: $sp-4 0 $sp-6;
+  padding: 0;
+  list-style: none;
+}
+.card-grid > li::before { content: none !important; }
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  margin: 0 !important;
+  padding: $sp-4;
+  border: 1px solid $border-color;
+  border-radius: 10px;
+  background: $body-background-color;
+  transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+
+  &:hover {
+    border-color: $link-color;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .08);
+    transform: translateY(-1px);
+  }
+  .card-title {
+    margin: 0 0 $sp-1;
+    font-size: 16px !important;
+    font-weight: 600;
+    a { text-decoration: none; }
+    a::after { content: ""; position: absolute; inset: 0; }   // whole card clickable
+  }
+  position: relative;
+  .card-meta { font-size: 12px; margin-bottom: $sp-2; color: $body-text-color; opacity: .8; }
+  .card-desc { font-size: 14px; margin: 0 0 $sp-3; flex: 1; }
+  .card-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+  .label { margin: 0; }
+}
+
+// ---------------------------------------------------------------- catalog filter
+.catalog-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $sp-2;
+  align-items: center;
+  margin: $sp-4 0 $sp-2;
+}
+.catalog-search {
+  flex: 1 1 280px;
+  padding: $sp-2 $sp-3;
+  font-size: 15px;
+  color: $body-text-color;
+  background: $search-background-color;
+  border: 1px solid $border-color;
+  border-radius: 8px;
+  &:focus { outline: 2px solid $link-color; outline-offset: 1px; }
+}
+.chip {
+  padding: 4px 12px;
+  font-size: 13px;
+  border-radius: 999px;
+  border: 1px solid $border-color;
+  background: $body-background-color;
+  color: $body-text-color;
+  cursor: pointer;
+  &[aria-pressed="true"] {
+    background: $btn-primary-color;
+    border-color: $btn-primary-color;
+    color: #fff;
+  }
+}
+.catalog-count { font-size: 13px; opacity: .8; margin-bottom: $sp-2; }
+.catalog-empty { display: none; padding: $sp-4; border: 1px dashed $border-color; border-radius: 8px; }
+
+// ---------------------------------------------------------------- skill page
+.skill-body {
+  padding: $sp-2 $sp-5 $sp-4;
+  border: 1px solid $border-color;
+  border-left: 4px solid $link-color;
+  border-radius: 8px;
+  background: $sidebar-color;
+}
+
+// ---------------------------------------------------------------- install steps
+.steps {
+  counter-reset: step;
+  padding-left: 0;
+  > li {
+    list-style: none;
+    position: relative;
+    padding-left: 2.5rem;
+    margin-bottom: $sp-4;
+    &::before {
+      counter-increment: step;
+      content: counter(step) !important;
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1.75rem;
+      height: 1.75rem;
+      line-height: 1.75rem;
+      text-align: center;
+      border-radius: 50%;
+      background: $btn-primary-color;
+      color: #fff !important;
+      font-size: 13px;
+      font-weight: 600;
+    }
+  }
+}
+
+// ---------------------------------------------------------------- fixes & extras
+.main-content ul.card-grid { padding-left: 0; }
+.card-grid.features .card:hover { transform: none; box-shadow: none; border-color: $border-color; }
+
+.tag {
+  display: inline-block;
+  padding: 1px 8px;
+  font-size: 12px;
+  line-height: 1.6;
+  border-radius: 999px;
+  border: 1px solid $border-color;
+  color: $body-text-color;
+  background: $sidebar-color;
+}
+
+.main-content dl.meta-grid {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: $sp-2 $sp-5;
+  margin: $sp-4 0 $sp-6;
+  padding: $sp-4 $sp-5;
+  border: 1px solid $border-color;
+  border-radius: 10px;
+  dt { margin: 0; font-weight: 600; color: $body-heading-color; text-align: left; }
+  dd { margin: 0; }
+  dt::after { content: none; }
+}
+.main-content td > a > strong { white-space: nowrap; }
+
+// ---------------------------------------------------------------- catalog filters v2
+.catalog-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-2;
+  font-size: 13px;
+  color: $body-text-color;
+}
+.catalog-select {
+  padding: 4px 8px;
+  font-size: 13px;
+  color: $body-text-color;
+  background: $body-background-color;
+  border: 1px solid $border-color;
+  border-radius: 6px;
+}
+.catalog-check input { margin: 0; }
+.chip-count { opacity: .7; font-size: 11px; margin-left: 2px; }
+.chip[aria-pressed="true"] .chip-count { opacity: .9; }
+.tag-more { opacity: .75; }
+.mcp-badge {
+  display: inline-block;
+  padding: 0 6px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 4px;
+  border: 1px solid $link-color;
+  color: $link-color;
+}
+
+.skill-results {
+  margin: $sp-2 0 $sp-6;
+  padding: $sp-3 $sp-4;
+  border: 1px solid $border-color;
+  border-radius: 10px;
+  background: $sidebar-color;
+  .skill-results-heading { margin: 0 0 $sp-2; font-weight: 600; color: $body-heading-color; }
+  ul { margin: 0; padding-left: 0; }
+  li {
+    list-style: none;
+    padding: $sp-2 0;
+    border-top: 1px solid $border-color;
+    &::before { content: none !important; }
+    &:first-child { border-top: 0; }
+  }
+  a { font-weight: 600; }
+  .skill-result-plugin { font-size: 12px; opacity: .75; }
+  .skill-result-desc { display: block; font-size: 13px; margin-top: 2px; }
+}
+
+// ---------------------------------------------------------------- personas & journeys
+.persona-card .persona-icon { font-size: 28px; line-height: 1; margin-bottom: $sp-2; }
+.journey-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: $sp-4;
+  margin: $sp-4 0 $sp-6;
+}
+.journey {
+  padding: $sp-4 $sp-5;
+  border: 1px solid $border-color;
+  border-radius: 10px;
+  border-top: 4px solid $link-color;
+  h3 { margin-top: 0; }
+  &.journey-brownfield { border-top-color: #b45309; }
+}
+.tier-list .card-meta .label { margin-right: $sp-1; }

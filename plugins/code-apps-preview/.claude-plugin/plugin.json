@@ -1,0 +1,22 @@
+{
+  "name": "code-apps-preview",
+  "version": "1.4.0+93a977ef",
+  "description": "Build and deploy Power Apps code apps using React, Vite, and Power Platform connectors.",
+  "author": {
+    "name": "Microsoft",
+    "url": "https://www.microsoft.com"
+  },
+  "homepage": "https://github.com/microsoft/power-platform-skills/tree/92d6b2c003b2cacc47b1eb386e6ccf1e815d9ac2/plugins/code-apps",
+  "repository": "https://github.com/microsoft/power-platform-skills",
+  "license": "MIT",
+  "keywords": [
+    "power-apps",
+    "code-apps",
+    "react",
+    "vite",
+    "dataverse",
+    "connectors",
+    "power-apps-cli",
+    "power-platform"
+  ]
+}

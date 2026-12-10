@@ -1,0 +1,119 @@
+# Terraform pipeline for one stack: validate -> plan -> [approval] -> apply, per environment.
+# Copy to the stack's folder, then replace every <placeholder>.
+#
+# Prerequisites per environment (create them with the ado-project-as-code skill):
+#   - an Azure Resource Manager service connection using workload identity federation
+#   - an Azure DevOps environment "tf-<stack>-<env>" with approvals, branch control (main),
+#     exclusive lock and the required-template check
+
+trigger:
+  branches:
+    include: [main]
+  paths:
+    include: [infra/stacks/<stack>/*]
+
+pr:
+  branches:
+    include: [main]
+  paths:
+    include: [infra/stacks/<stack>/*]
+
+parameters:
+  - name: allowDestroy
+    displayName: Allow the plan to destroy resources
+    type: boolean
+    default: false
+  - name: environments
+    type: object
+    default:
+      - name: dev
+        after: validate              # stage that must finish first
+        serviceConnection: sc-<stack>-dev
+        serviceConnectionId: <service-connection-guid>
+        subscriptionId: <subscription-guid>
+        backendResourceGroup: rg-tfstate-nonprod-weu-001
+        backendStorageAccount: sttfstatenonprodweu001
+        backendContainer: nonprod
+      - name: test
+        after: apply_dev
+        serviceConnection: sc-<stack>-test
+        serviceConnectionId: <service-connection-guid>
+        subscriptionId: <subscription-guid>
+        backendResourceGroup: rg-tfstate-nonprod-weu-001
+        backendStorageAccount: sttfstatenonprodweu001
+        backendContainer: nonprod
+      - name: prod
+        after: apply_test
+        serviceConnection: sc-<stack>-prod
+        serviceConnectionId: <service-connection-guid>
+        subscriptionId: <subscription-guid>
+        backendResourceGroup: rg-tfstate-prod-weu-001
+        backendStorageAccount: sttfstateprodweu001
+        backendContainer: prod
+
+variables:
+  stack: <stack>
+  workingDirectory: infra/stacks/<stack>
+  terraformVersion: 1.17.3
+
+pool:
+  vmImage: ubuntu-latest
+
+stages:
+  - stage: validate
+    displayName: Validate and scan
+    jobs:
+      - job: validate
+        steps:
+          - template: terraform-steps.yml
+            parameters:
+              action: validate
+              workingDirectory: $(workingDirectory)
+              terraformVersion: $(terraformVersion)
+
+  - ${{ each env in parameters.environments }}:
+      - stage: plan_${{ env.name }}
+        displayName: Plan ${{ env.name }}
+        dependsOn: ${{ env.after }}
+        # On PRs the previous apply is skipped, so plan whenever nothing upstream failed.
+        condition: and(not(failed()), not(canceled()))
+        jobs:
+          - job: plan
+            steps:
+              - template: terraform-steps.yml
+                parameters:
+                  action: plan
+                  environment: ${{ env }}
+                  stack: $(stack)
+                  workingDirectory: $(workingDirectory)
+                  terraformVersion: $(terraformVersion)
+                  allowDestroy: ${{ parameters.allowDestroy }}
+
+      - stage: apply_${{ env.name }}
+        displayName: Apply ${{ env.name }}
+        dependsOn: plan_${{ env.name }}
+        lockBehavior: sequential
+        condition: >-
+          and(
+            succeeded(),
+            eq(variables['Build.SourceBranch'], 'refs/heads/main'),
+            eq(dependencies.plan_${{ env.name }}.outputs['plan.tf.hasChanges'], 'true')
+          )
+        jobs:
+          - deployment: apply
+            environment: tf-${{ variables.stack }}-${{ env.name }}   # compile-time: environments cannot use $(macros)
+            strategy:
+              runOnce:
+                deploy:
+                  steps:
+                    - checkout: self
+                    - download: current
+                      artifact: tfplan-${{ env.name }}
+                    - template: terraform-steps.yml
+                      parameters:
+                        action: apply
+                        environment: ${{ env }}
+                        stack: $(stack)
+                        workingDirectory: $(workingDirectory)
+                        terraformVersion: $(terraformVersion)
+                        planDirectory: $(Pipeline.Workspace)/tfplan-${{ env.name }}

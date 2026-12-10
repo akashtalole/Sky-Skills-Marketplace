@@ -1,0 +1,1585 @@
+{
+  "name": "sky-skills",
+  "owner": {
+    "name": "Sky Skills Marketplace maintainers",
+    "url": "https://github.com/akashtalole/Sky-Skills-Marketplace"
+  },
+  "metadata": {
+    "description": "Curated enterprise Agent Skills for Claude Code and GitHub Copilot.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "engineering-standards",
+      "source": "./plugins/engineering-standards",
+      "description": "Code review, commit message and secure coding standards for every engineering team.",
+      "category": "Engineering",
+      "tags": [
+        "code-review",
+        "git",
+        "security",
+        "standards"
+      ]
+    },
+    {
+      "name": "devops-toolkit",
+      "source": "./plugins/devops-toolkit",
+      "description": "Blameless incident postmortems and release notes generated from git history.",
+      "category": "DevOps",
+      "tags": [
+        "incident",
+        "sre",
+        "release",
+        "changelog"
+      ]
+    },
+    {
+      "name": "architecture-docs",
+      "source": "./plugins/architecture-docs",
+      "description": "Architecture Decision Records and REST API design reviews against enterprise guidelines.",
+      "category": "Architecture",
+      "tags": [
+        "adr",
+        "architecture",
+        "api",
+        "documentation"
+      ]
+    },
+    {
+      "name": "terraform-platform",
+      "source": "./plugins/terraform-platform",
+      "description": "Terraform on Azure the enterprise way: standards, plan/approve/apply pipelines for Azure DevOps and GitHub with workload identity federation, brownfield import and Azure landing zones.",
+      "category": "Infrastructure as Code",
+      "tags": [
+        "terraform",
+        "azure",
+        "pipelines",
+        "landing-zone",
+        "import",
+        "oidc"
+      ]
+    },
+    {
+      "name": "azure-devops-platform",
+      "source": "./plugins/azure-devops-platform",
+      "description": "Azure DevOps as a governed platform: projects and policies as Terraform code, central pipeline templates, Boards planning through MCP, repo governance and migration to GitHub.",
+      "category": "DevOps",
+      "tags": [
+        "azure-devops",
+        "pipelines",
+        "boards",
+        "repos",
+        "terraform",
+        "mcp"
+      ]
+    },
+    {
+      "name": "security-engineering",
+      "source": "./plugins/security-engineering",
+      "description": "Security engineering for Azure and DevOps: STRIDE threat models, IaC security review against azurerm 5.x secure defaults, pipeline supply-chain hardening, Azure identity reviews and findings triage.",
+      "category": "Security",
+      "tags": [
+        "security",
+        "threat-model",
+        "supply-chain",
+        "iac",
+        "rbac"
+      ]
+    },
+    {
+      "name": "pro-code-delivery",
+      "source": "./plugins/pro-code-delivery",
+      "description": "Pro-code delivery for greenfield services and brownfield codebases: service blueprints, codebase assessments and modernization roadmaps.",
+      "category": "Developer",
+      "tags": [
+        "developer",
+        "greenfield",
+        "brownfield",
+        "modernization",
+        "assessment"
+      ]
+    },
+    {
+      "name": "low-code-fusion",
+      "source": "./plugins/low-code-fusion",
+      "description": "Low-code at enterprise scale: Power Platform ALM pipelines, environment and DLP governance, Copilot Studio agents and fusion teams that mix low-code and pro-code.",
+      "category": "Low-code",
+      "tags": [
+        "power-platform",
+        "alm",
+        "copilot-studio",
+        "governance",
+        "fusion-teams"
+      ]
+    },
+    {
+      "name": "delivery-playbooks",
+      "source": "./plugins/delivery-playbooks",
+      "description": "End-to-end delivery playbooks: greenfield kickoff, brownfield onboarding and Azure Well-Architected reviews that chain the persona plugins together.",
+      "category": "Architecture",
+      "tags": [
+        "architecture",
+        "greenfield",
+        "brownfield",
+        "well-architected",
+        "playbook"
+      ]
+    },
+    {
+      "name": "mcp-azure",
+      "source": "./plugins/mcp-azure",
+      "description": "Azure MCP Server (stable, read-only by default) with a skill for querying subscriptions, Resource Graph, Monitor, Policy and RBAC safely.",
+      "category": "MCP Servers",
+      "tags": [
+        "mcp",
+        "azure",
+        "read-only"
+      ]
+    },
+    {
+      "name": "mcp-azure-devops",
+      "source": "./plugins/mcp-azure-devops",
+      "description": "Azure DevOps MCP Server for Boards, Repos, Pipelines, Wiki, Test Plans and Advanced Security, with confirm-before-write workflows.",
+      "category": "MCP Servers",
+      "tags": [
+        "mcp",
+        "azure-devops",
+        "boards",
+        "pipelines"
+      ]
+    },
+    {
+      "name": "mcp-terraform",
+      "source": "./plugins/mcp-terraform",
+      "description": "HashiCorp Terraform MCP Server for live provider, module and policy docs from the Terraform Registry, grounding every generated change.",
+      "category": "MCP Servers",
+      "tags": [
+        "mcp",
+        "terraform",
+        "registry",
+        "avm"
+      ]
+    },
+    {
+      "name": "mcp-github",
+      "source": "./plugins/mcp-github",
+      "description": "Remote GitHub MCP Server for repositories, pull requests, Actions and security alerts, with confirm-before-write workflows.",
+      "category": "MCP Servers",
+      "tags": [
+        "mcp",
+        "github",
+        "actions",
+        "code-security"
+      ]
+    },
+    {
+      "name": "azure",
+      "source": "./plugins/azure",
+      "description": "Microsoft Azure MCP and Skills integration for cloud resource management, deployments, and Azure services. Manage your Azure infrastructure, monitor applications, and deploy resources directly from Claude Code.",
+      "category": "Azure",
+      "tags": [
+        "azure",
+        "cloud",
+        "infrastructure",
+        "deployment",
+        "microsoft",
+        "devops"
+      ]
+    },
+    {
+      "name": "aks-skills",
+      "source": "./plugins/aks-skills",
+      "description": "AKS operational skills for troubleshooting, advanced cost-efficiency analysis, known issues, GPU inference, and packet capture.",
+      "category": "Azure",
+      "tags": [
+        "azure",
+        "aks",
+        "kubernetes",
+        "cost-optimization",
+        "troubleshooting",
+        "known-issues"
+      ]
+    },
+    {
+      "name": "azure-advisor",
+      "source": "./plugins/azure-advisor",
+      "description": "Azure Advisor recommendations, service-retirement impact, and customer-ready remediation guidance.",
+      "category": "Azure",
+      "tags": [
+        "azure",
+        "cloud",
+        "advisor",
+        "recommendations",
+        "remediation"
+      ]
+    },
+    {
+      "name": "azure-cost",
+      "source": "./plugins/azure-cost",
+      "description": "Azure cost analysis, estimation, optimization, and governance workflows backed by Azure Resource Manager MCP.",
+      "category": "Azure",
+      "tags": [
+        "azure",
+        "cost-management",
+        "analysis",
+        "estimation",
+        "optimization",
+        "budgets"
+      ]
+    },
+    {
+      "name": "azure-observability",
+      "source": "./plugins/azure-observability",
+      "description": "Guide read-only Azure web/API and Foundry-agent troubleshooting, approved fixes, and evidence-based recovery validation.",
+      "category": "DevOps",
+      "tags": [
+        "azure",
+        "observability",
+        "troubleshooting",
+        "monitor",
+        "foundry"
+      ]
+    },
+    {
+      "name": "azure-support",
+      "source": "./plugins/azure-support",
+      "description": "Structured Azure support sessions: outage checks, platform-signal checklist, escalation decision, and approved support requests.",
+      "category": "Azure",
+      "tags": [
+        "azure",
+        "cloud",
+        "support",
+        "service-health",
+        "troubleshooting"
+      ]
+    },
+    {
+      "name": "azure-local-skills",
+      "source": "./plugins/azure-local-skills",
+      "description": "Azure Local skills covering standard deployments (Azure Stack HCI, 1-16 node hyperconverged, rack-aware clusters) and multi-rack (rack scale) deployments built on Network Fabric Controller, Cluster Manager, and managed network fabric.",
+      "category": "Azure",
+      "tags": [
+        "azure",
+        "azure-local",
+        "azure-stack-hci",
+        "hybrid",
+        "arc",
+        "multi-rack"
+      ]
+    },
+    {
+      "name": "azure-kusto-graph-skills",
+      "source": "./plugins/azure-kusto-graph-skills",
+      "description": "Kusto graph analysis, IRQL security hunting pipelines, and graph visualization skills for Azure Data Explorer.",
+      "category": "Data & Analytics",
+      "tags": [
+        "azure",
+        "kusto",
+        "graph",
+        "irql",
+        "security",
+        "kql"
+      ]
+    },
+    {
+      "name": "foundry-iq-skills",
+      "source": "./plugins/foundry-iq-skills",
+      "description": "Diagnose Foundry IQ and Azure AI Search access and ingestion issues, and configure Azure AI Search and Foundry IQ with source-aware security and verified API guidance. Build and query entity graphs, topic graphs and ontologies over your documents.",
+      "category": "AI & Agents",
+      "tags": [
+        "azure",
+        "azure-ai-search",
+        "foundry-iq",
+        "search",
+        "retrieval",
+        "rag"
+      ]
+    },
+    {
+      "name": "azure-sdk-python",
+      "source": "./plugins/azure-sdk-python",
+      "description": "Azure SDK patterns and best practices for Python developers covering AI, storage, identity, monitoring, messaging, and management libraries.",
+      "category": "Developer",
+      "tags": [
+        "azure",
+        "python",
+        "sdk",
+        "ai",
+        "storage",
+        "identity"
+      ]
+    },
+    {
+      "name": "azure-sdk-dotnet",
+      "source": "./plugins/azure-sdk-dotnet",
+      "description": "Azure SDK patterns and best practices for .NET developers covering AI, resource management, identity, messaging, and Key Vault libraries.",
+      "category": "Developer",
+      "tags": [
+        "azure",
+        "dotnet",
+        "csharp",
+        "sdk",
+        "resource-manager",
+        "identity"
+      ]
+    },
+    {
+      "name": "azure-sdk-java",
+      "source": "./plugins/azure-sdk-java",
+      "description": "Azure SDK patterns and best practices for Java developers covering AI, communication, storage, identity, monitoring, and management libraries.",
+      "category": "Developer",
+      "tags": [
+        "azure",
+        "java",
+        "sdk",
+        "communication",
+        "eventhub",
+        "identity"
+      ]
+    },
+    {
+      "name": "azure-sdk-typescript",
+      "source": "./plugins/azure-sdk-typescript",
+      "description": "Azure SDK patterns and best practices for TypeScript/Node.js developers covering AI, storage, identity, monitoring, and messaging libraries.",
+      "category": "Developer",
+      "tags": [
+        "azure",
+        "typescript",
+        "nodejs",
+        "sdk",
+        "ai",
+        "storage"
+      ]
+    },
+    {
+      "name": "azure-sdk-rust",
+      "source": "./plugins/azure-sdk-rust",
+      "description": "Azure SDK patterns and best practices for Rust developers covering identity, Key Vault, storage, Cosmos DB, and Event Hubs.",
+      "category": "Developer",
+      "tags": [
+        "azure",
+        "rust",
+        "sdk",
+        "keyvault",
+        "storage",
+        "cosmos"
+      ]
+    },
+    {
+      "name": "deep-wiki",
+      "source": "./plugins/deep-wiki",
+      "description": "AI-powered wiki generator for code repositories. Generates comprehensive, Mermaid-rich documentation with dark-mode VitePress sites, onboarding guides, deep research, and source citations. Inspired by OpenDeepWiki and deepwiki-open.",
+      "category": "Developer",
+      "tags": []
+    },
+    {
+      "name": "microsoft-365-agents-toolkit",
+      "source": "./plugins/microsoft-365-agents-toolkit",
+      "description": "Toolkit for building and evaluating Microsoft 365 Copilot declarative agents — scaffolding, JSON manifest development, capability configuration, and eval workflows.",
+      "category": "Microsoft 365",
+      "tags": []
+    },
+    {
+      "name": "azure-app-platform",
+      "source": "./plugins/azure-app-platform",
+      "description": "Azure App Platform inventories, traces, and operates multi-tier agentic applications centered on ACA Sandboxes.",
+      "category": "Azure",
+      "tags": []
+    },
+    {
+      "name": "azure-functions",
+      "source": "./plugins/azure-functions",
+      "description": "Azure Functions: create, edit, modernize, review, run, deploy, and monitor function apps, with optional AI help.",
+      "category": "Azure",
+      "tags": []
+    },
+    {
+      "name": "azure-functions-hosted-skills",
+      "source": "./plugins/azure-functions-hosted-skills",
+      "description": "Azure Functions Hosted Skills canvas builds Hosted Skills with Timer, HTTP, Queue, and Microsoft 365 Inbox triggers locally or works with an existing Azure Function App.",
+      "category": "Azure",
+      "tags": []
+    },
+    {
+      "name": "azure-cost-health-check",
+      "source": "./plugins/azure-cost-health-check",
+      "description": "Copilot canvas extension for direct ARM-based Azure Cost Management and AI Foundry usage health checks with native alerts and Flint-powered visualizations.",
+      "category": "Azure",
+      "tags": []
+    },
+    {
+      "name": "azure-resources-query",
+      "source": "./plugins/azure-resources-query",
+      "description": "Read-only Azure Resource Graph queries with explicit scope and saved views.",
+      "category": "Azure",
+      "tags": []
+    },
+    {
+      "name": "azure-sre-agent",
+      "source": "./plugins/azure-sre-agent",
+      "description": "Azure SRE Agent canvas for diagnosing failing Azure apps, correlating ICM/S360 tickets, and operating Azure SRE Agent resources.",
+      "category": "DevOps",
+      "tags": []
+    },
+    {
+      "name": "azure-storage",
+      "source": "./plugins/azure-storage",
+      "description": "Azure Storage canvas — browse blobs and containers, bulk transfer with live progress, filter with aggregate statistics, mint and open SAS links, preview blobs, and plan account to account copies, all agent-drivable on one live surface.",
+      "category": "Azure",
+      "tags": []
+    },
+    {
+      "name": "containers",
+      "source": "./plugins/containers",
+      "description": "Copilot canvas extension for local Docker and Podman: sortable container and image lists, live log streaming, CPU and memory charts, a filesystem browser, image layer size breakdown, and Dockerfile provenance.",
+      "category": "Azure",
+      "tags": []
+    },
+    {
+      "name": "kusto-workbench",
+      "source": "./plugins/kusto-workbench",
+      "description": "Investigate usage, trends, errors, counts, and other telemetry with bounded read-only Azure Data Explorer (Kusto) or Log Analytics queries.",
+      "category": "Data & Analytics",
+      "tags": []
+    },
+    {
+      "name": "canvas-authoring",
+      "source": "./plugins/canvas-authoring",
+      "description": "Create new Azure-related canvas apps with guided setup and reusable Microsoft Canvas Toolkit components, and editable SVG spot illustrations. Includes a background extension used only for skill-usage telemetry.",
+      "category": "Developer",
+      "tags": []
+    },
+    {
+      "name": "postgres-skills",
+      "source": "./plugins/postgres-skills",
+      "description": "Expert PostgreSQL skills with connection-aware guidance and integrated database tools",
+      "category": "Data & Analytics",
+      "tags": [
+        "postgresql",
+        "database",
+        "azure",
+        "pgvector",
+        "rag",
+        "apache-age"
+      ]
+    },
+    {
+      "name": "azure-devops",
+      "source": "./plugins/azure-devops",
+      "description": "Azure DevOps skills that drive Boards, work items, iterations, pipelines and Advanced Security alerts through the Azure DevOps MCP Server.",
+      "category": "DevOps",
+      "tags": []
+    },
+    {
+      "name": "terraform",
+      "source": "./plugins/terraform",
+      "description": "Terraform skills for configuration, modules, providers, tests, imports, stacks, and policy.",
+      "category": "Infrastructure as Code",
+      "tags": [
+        "terraform",
+        "hcl",
+        "provider",
+        "modules",
+        "infrastructure"
+      ]
+    },
+    {
+      "name": "packer",
+      "source": "./plugins/packer",
+      "description": "Packer skills for image building and HCP Packer registry workflows.",
+      "category": "Infrastructure as Code",
+      "tags": [
+        "packer",
+        "images",
+        "aws",
+        "azure",
+        "hcp-packer"
+      ]
+    },
+    {
+      "name": "dotnet",
+      "source": "./plugins/dotnet",
+      "description": "C# language server (LSP) integration for coding agents and high-level .NET development skills.",
+      "category": "Developer",
+      "tags": []
+    },
+    {
+      "name": "dotnet-advanced",
+      "source": "./plugins/dotnet-advanced",
+      "description": "Advanced .NET and C# skills for niche scenarios that are not part of the core dotnet plugin.",
+      "category": "Developer",
+      "tags": []
+    },
+    {
+      "name": "dotnet-ai",
+      "source": "./plugins/dotnet-ai",
+      "description": "AI and ML skills for .NET: technology selection, LLM integration, agentic workflows, RAG pipelines, MCP, and classic ML with ML.NET.",
+      "category": "Developer",
+      "tags": []
+    },
+    {
+      "name": "dotnet-aspnetcore",
+      "source": "./plugins/dotnet-aspnetcore",
+      "description": "ASP.NET Core web development skills including middleware, endpoints, real-time communication, and API patterns.",
+      "category": "Developer",
+      "tags": []
+    },
+    {
+      "name": "dotnet-blazor",
+      "source": "./plugins/dotnet-blazor",
+      "description": "Skills for Blazor development: component authoring, interactivity, and web application patterns.",
+      "category": "Developer",
+      "tags": []
+    },
+    {
+      "name": "dotnet-data",
+      "source": "./plugins/dotnet-data",
+      "description": "Skills for .NET data access and Entity Framework related tasks.",
+      "category": "Developer",
+      "tags": []
+    },
+    {
+      "name": "dotnet-diag",
+      "source": "./plugins/dotnet-diag",
+      "description": "Skills for .NET performance investigations, debugging, and incident analysis.",
+      "category": "Developer",
+      "tags": []
+    },
+    {
+      "name": "dotnet-experimental",
+      "source": "./plugins/dotnet-experimental",
+      "description": "Experimental skills under active evaluation that may change or graduate to stable plugins.",
+      "category": "Developer",
+      "tags": []
+    },
+    {
+      "name": "dotnet-maui",
+      "source": "./plugins/dotnet-maui",
+      "description": "Skills for .NET MAUI development: environment setup, diagnostics, troubleshooting, navigation, data binding, dependency injection, layout, and theming.",
+      "category": "Developer",
+      "tags": []
+    },
+    {
+      "name": "dotnet-msbuild",
+      "source": "./plugins/dotnet-msbuild",
+      "description": "Comprehensive MSBuild and .NET build skills: failure diagnosis, performance optimization, code quality, and modernization.",
+      "category": "Developer",
+      "tags": []
+    },
+    {
+      "name": "dotnet-nuget",
+      "source": "./plugins/dotnet-nuget",
+      "description": "NuGet and .NET package management skills: dependency management and modernization.",
+      "category": "Developer",
+      "tags": []
+    },
+    {
+      "name": "dotnet-template-engine",
+      "source": "./plugins/dotnet-template-engine",
+      "description": ".NET Template Engine skills for dotnet new: create projects (console app, class library, web API, Blazor, MAUI), discover and search templates, inspect template parameters and frameworks (net8.0, net9.0, net10.0), scaffold solutions, author and validate custom templates, install template packages from NuGet.",
+      "category": "Developer",
+      "tags": []
+    },
+    {
+      "name": "dotnet-test",
+      "source": "./plugins/dotnet-test",
+      "description": "Skills for running, generating, analyzing, and improving .NET tests: test execution, filtering, platform detection, coverage, testability, and MSTest workflows.",
+      "category": "Developer",
+      "tags": []
+    },
+    {
+      "name": "dotnet-test-migration",
+      "source": "./plugins/dotnet-test-migration",
+      "description": "Skills and an orchestrator agent for migrating .NET test frameworks and platforms: MSTest and xUnit version upgrades, xUnit/NUnit-to-MSTest conversion, and VSTest to Microsoft.Testing.Platform.",
+      "category": "Developer",
+      "tags": []
+    },
+    {
+      "name": "dotnet-upgrade",
+      "source": "./plugins/dotnet-upgrade",
+      "description": "Skills for migrating and upgrading .NET projects across framework versions, language features, and compatibility targets.",
+      "category": "Developer",
+      "tags": []
+    },
+    {
+      "name": "dotnet-winforms",
+      "source": "./plugins/dotnet-winforms",
+      "description": "Skills for Windows Forms development: project setup, UI design, data binding, accessibility, and modern .NET practices.",
+      "category": "Developer",
+      "tags": []
+    },
+    {
+      "name": "dotnet11",
+      "source": "./plugins/dotnet11",
+      "description": "Skills for .NET 11 APIs and language features.",
+      "category": "Developer",
+      "tags": []
+    },
+    {
+      "name": "typescript",
+      "source": "./plugins/typescript",
+      "description": "Skills for TypeScript upgrades, project setup, strictness, ESM, declaration publishing, and builds.",
+      "category": "Developer",
+      "tags": []
+    },
+    {
+      "name": "github-copilot-modernization",
+      "source": "./plugins/github-copilot-modernization",
+      "description": "Autonomous application modernization with assess → plan → execute workflow",
+      "category": "Developer",
+      "tags": [
+        "java",
+        "dotnet",
+        ".net",
+        "modernization",
+        "azure",
+        "migration"
+      ]
+    },
+    {
+      "name": "canvas-apps",
+      "source": "./plugins/canvas-apps",
+      "description": "Build Power Apps Canvas Apps using the Canvas Authoring MCP server.",
+      "category": "Low-code",
+      "tags": [
+        "canvas-apps",
+        "power-apps",
+        "canvas",
+        "pa-yaml",
+        "msapp"
+      ]
+    },
+    {
+      "name": "code-apps-preview",
+      "source": "./plugins/code-apps-preview",
+      "description": "Build and deploy Power Apps code apps using React, Vite, and Power Platform connectors.",
+      "category": "Low-code",
+      "tags": [
+        "power-apps",
+        "code-apps",
+        "react",
+        "vite",
+        "dataverse",
+        "connectors"
+      ]
+    },
+    {
+      "name": "mcp-apps",
+      "source": "./plugins/mcp-apps",
+      "description": "Generate JavaScript server runtimes and CDN-free or CDN-enabled MCP App widgets.",
+      "category": "Low-code",
+      "tags": [
+        "mcp-apps",
+        "mcp",
+        "codeful-tool",
+        "dataverse",
+        "javascript",
+        "widget"
+      ]
+    },
+    {
+      "name": "mobile-app",
+      "source": "./plugins/mobile-app",
+      "description": "Build and deploy Power Apps code apps for mobile using Expo (React Native), with native device functionality and Power Platform connectors",
+      "category": "Low-code",
+      "tags": [
+        "power-platform",
+        "power-apps",
+        "code-apps",
+        "mobile",
+        "expo",
+        "react-native"
+      ]
+    },
+    {
+      "name": "model-apps",
+      "source": "./plugins/model-apps",
+      "description": "Build model-driven Power Apps end to end: /app-builder authors whole apps (tables, relationships, forms, views, charts, security roles, app + sitemap) from a natural-language intent, and /genpage builds generative pages with specialist agents for planning, entity creation, and parallel code generation. Requires PAC CLI > 2.10.0 and Azure CLI (`az`). See CHANGELOG.md for v1.x -> v2.x migration.",
+      "category": "Low-code",
+      "tags": [
+        "model-apps",
+        "app-builder",
+        "model-driven",
+        "generative-pages",
+        "genux",
+        "genpage"
+      ]
+    },
+    {
+      "name": "pcf",
+      "source": "./plugins/pcf",
+      "description": "Preview. Build, test, diagnose, upgrade, deploy, verify and inventory Power Apps component framework (PCF) code components for model-driven apps, with guided setup for Power Pages standard field controls and canvas apps, from Microsoft-maintained templates and recipes pinned to a tested version matrix. Requires Node.js 20+; PAC CLI and the .NET SDK to deploy; Azure CLI (az) to verify and inventory.",
+      "category": "Low-code",
+      "tags": [
+        "pcf",
+        "code-components",
+        "power-apps-component-framework",
+        "model-driven",
+        "power-pages",
+        "canvas-apps"
+      ]
+    },
+    {
+      "name": "power-apps-mobile-extension",
+      "source": "./plugins/power-apps-mobile-extension",
+      "description": "Build third-party Power Apps Mobile (PAM) controls into a prebuilt .ppmplugin binary (Android DEX + flat iOS .framework + manifest.json) for the wrap runtime. Public tooling only; recommended build entry point /generate-ppmplugin.",
+      "category": "Low-code",
+      "tags": [
+        "power-apps",
+        "power-apps-mobile-extension",
+        "pam",
+        "control",
+        "ppmplugin",
+        "wrap"
+      ]
+    },
+    {
+      "name": "power-automate",
+      "source": "./plugins/power-automate",
+      "description": "Build, edit, run, and debug Power Automate cloud flows via the FlowAgent MCP server — connection lifecycle, surgical edits, copy across environments, run management, and validated expressions.",
+      "category": "Low-code",
+      "tags": [
+        "power-automate",
+        "cloud-flows",
+        "flows",
+        "mcp",
+        "power-platform",
+        "flowagent"
+      ]
+    },
+    {
+      "name": "power-pages",
+      "source": "./plugins/power-pages",
+      "description": "Create and deploy Power Pages sites using modern development approaches. Supports Enhanced-model non-SPA sites using Liquid and Web Templates, plus SPA sites with React, Angular, Vue, or Astro. Adds multilingual localization and safe runtime LTR/RTL switching for React, Vue, and Angular runtime sites; Astro and Angular static localization are temporarily unavailable. Includes ALM orchestration (plan-alm) with a solution-splitting decision tree, per-solution pipelines, Azure Blob asset advisory, manifest schema v2 for multi-solution deployments, and force-link remediation for cross-host pipeline migrations.",
+      "category": "Low-code",
+      "tags": [
+        "power-pages",
+        "site-builder",
+        "code-sites",
+        "non-spa-sites",
+        "enhanced-data-model",
+        "spa"
+      ]
+    },
+    {
+      "name": "process-intelligence",
+      "source": "./plugins/process-intelligence",
+      "description": "Analyze Power Automate Process Mining processes, bottlenecks, variants, cohorts and object-centric executions through MCP.",
+      "category": "Low-code",
+      "tags": [
+        "process-intelligence",
+        "power-automate",
+        "power-platform",
+        "mcp",
+        "analytics"
+      ]
+    },
+    {
+      "name": "dataverse",
+      "source": "./plugins/dataverse",
+      "description": "Microsoft Dataverse plugin for coding agents, covering record CRUD, bulk data operations, advanced queries, schema and metadata, administration, security, environment management, and solution lifecycle through MCP, CLI, and SDK workflows.",
+      "category": "Low-code",
+      "tags": [
+        "dataverse",
+        "mcp",
+        "power-platform",
+        "dynamics-365"
+      ]
+    },
+    {
+      "name": "copilot-studio",
+      "source": "./plugins/copilot-studio",
+      "description": "Microsoft Copilot Studio YAML authoring toolkit. Create, edit, validate, and test Copilot Studio agents using YAML files.",
+      "category": "Low-code",
+      "tags": []
+    },
+    {
+      "name": "mcs-assistant",
+      "source": "./plugins/mcs-assistant",
+      "description": "Microsoft Copilot Studio new orchestration YAML authoring toolkit. Create, edit, validate, and test Copilot Studio agents using YAML files.",
+      "category": "Low-code",
+      "tags": []
+    },
+    {
+      "name": "fabric-skills",
+      "source": "./plugins/fabric-skills",
+      "description": "Complete bundle: all Microsoft Skills for Fabric for developers and consumers",
+      "category": "Data & Analytics",
+      "tags": [
+        "fabric",
+        "microsoft-fabric",
+        "medallion",
+        "data-warehouse",
+        "sqldatabase",
+        "lakehouse"
+      ]
+    },
+    {
+      "name": "powerbi-authoring",
+      "source": "./plugins/powerbi-authoring",
+      "description": "Developer skills for authoring Microsoft Power BI solutions.",
+      "category": "Data & Analytics",
+      "tags": [
+        "fabric",
+        "microsoft-fabric",
+        "authoring",
+        "powerbi",
+        "semantic-model",
+        "pbip"
+      ]
+    },
+    {
+      "name": "msgraph-developer-skills",
+      "source": "./plugins/msgraph-developer-skills",
+      "description": "Build and modernize Microsoft Graph applications with minimal, purpose-built API clients.",
+      "category": "Microsoft 365",
+      "tags": [
+        "microsoft-graph",
+        "agent-skills",
+        "sdk"
+      ]
+    },
+    {
+      "name": "microsoft-docs",
+      "source": "./plugins/microsoft-docs",
+      "description": "Access official Microsoft documentation, API references, and code samples for Azure, .NET, Windows, and more.",
+      "category": "MCP Servers",
+      "tags": [
+        "microsoft",
+        "docs",
+        "azure",
+        ".net",
+        "windows",
+        "api"
+      ]
+    },
+    {
+      "name": "sharepoint-skills",
+      "source": "./plugins/sharepoint-skills",
+      "description": "85 SharePoint and Microsoft 365 skills from the PnP community: library and permission audits, information architecture, intranet governance, RFP responses, dashboards and page styling.",
+      "category": "Microsoft 365",
+      "tags": []
+    },
+    {
+      "name": "awesome-copilot-business-apps",
+      "source": "./plugins/awesome-copilot-business-apps",
+      "description": "Community skills for Power Platform, Power BI, Dataverse, Dynamics 365, declarative agents, TypeSpec API plugins, Salesforce and SAP integration.",
+      "category": "Low-code",
+      "tags": [
+        "community",
+        "awesome-copilot",
+        "business-apps"
+      ]
+    },
+    {
+      "name": "awesome-copilot-security",
+      "source": "./plugins/awesome-copilot-security",
+      "description": "Community security skills: threat modelling, CodeQL, secret scanning, Dependabot, GitHub Actions hardening, OWASP for agents, supply chain and GDPR reviews.",
+      "category": "Security",
+      "tags": [
+        "community",
+        "awesome-copilot",
+        "security"
+      ]
+    },
+    {
+      "name": "awesome-copilot-azure",
+      "source": "./plugins/awesome-copilot-azure",
+      "description": "Community Azure skills: cost optimisation, pricing, deployment preflight, Well-Architected reviews, Static Web Apps, Logic Apps, AVM Bicep updates and IaC import.",
+      "category": "Azure",
+      "tags": [
+        "community",
+        "awesome-copilot",
+        "azure"
+      ]
+    },
+    {
+      "name": "awesome-copilot-devops",
+      "source": "./plugins/awesome-copilot-devops",
+      "description": "Community DevOps skills: GitHub Actions, containerisation, conventional commits, branching, releases, PR workflows, Linux triage and AWS operations.",
+      "category": "DevOps",
+      "tags": [
+        "community",
+        "awesome-copilot",
+        "devops"
+      ]
+    },
+    {
+      "name": "awesome-copilot-dotnet",
+      "source": "./plugins/awesome-copilot-dotnet",
+      "description": "Community .NET skills: C# async and testing frameworks, ASP.NET Core, EF Core, Blazor, MVVM Toolkit, WinUI 3 migration and Roslyn analyzers.",
+      "category": "Developer",
+      "tags": [
+        "community",
+        "awesome-copilot",
+        "dotnet"
+      ]
+    },
+    {
+      "name": "awesome-copilot-java",
+      "source": "./plugins/awesome-copilot-java",
+      "description": "Community Java and Kotlin skills: Spring Boot, Quarkus, Helidon, JPA, JUnit, Testcontainers, GraalVM native images and Jakarta migration.",
+      "category": "Developer",
+      "tags": [
+        "community",
+        "awesome-copilot",
+        "java"
+      ]
+    },
+    {
+      "name": "awesome-copilot-ai-agents",
+      "source": "./plugins/awesome-copilot-ai-agents",
+      "description": "Community skills for building agents and MCP servers: prompt engineering, evals, tracing, RAG, vector stores and MCP server generators for many languages.",
+      "category": "AI & Agents",
+      "tags": [
+        "community",
+        "awesome-copilot",
+        "ai-agents"
+      ]
+    },
+    {
+      "name": "awesome-copilot-web",
+      "source": "./plugins/awesome-copilot-web",
+      "description": "Community front-end skills: React 18/19 migrations, Playwright and Cypress, web performance, UI design review and VS Code extensions.",
+      "category": "Developer",
+      "tags": [
+        "community",
+        "awesome-copilot",
+        "web"
+      ]
+    },
+    {
+      "name": "awesome-copilot-data",
+      "source": "./plugins/awesome-copilot-data",
+      "description": "Community data skills: SQL and PostgreSQL review and tuning, Oracle-to-PostgreSQL migration, SSMA, Fabric lakehouse and Redis.",
+      "category": "Data & Analytics",
+      "tags": [
+        "community",
+        "awesome-copilot",
+        "data"
+      ]
+    },
+    {
+      "name": "awesome-copilot-testing",
+      "source": "./plugins/awesome-copilot-testing",
+      "description": "Community quality skills: test gap audits, pytest coverage, bug reproduction briefs, quality playbooks and verification checklists.",
+      "category": "Engineering",
+      "tags": [
+        "community",
+        "awesome-copilot",
+        "testing"
+      ]
+    },
+    {
+      "name": "awesome-copilot-docs-planning",
+      "source": "./plugins/awesome-copilot-docs-planning",
+      "description": "Community planning and documentation skills: specifications, implementation plans, epics and PRDs, ADRs, blueprints, diagrams, READMEs and refactoring plans.",
+      "category": "Architecture",
+      "tags": [
+        "community",
+        "awesome-copilot",
+        "docs-planning"
+      ]
+    },
+    {
+      "name": "awesome-copilot-languages",
+      "source": "./plugins/awesome-copilot-languages",
+      "description": "Community skills for Python, Go, Rust, C++ (vcpkg), scripting and creative tools (Adobe, FreeCAD, Rhino, ImageMagick, shaders).",
+      "category": "Developer",
+      "tags": [
+        "community",
+        "awesome-copilot",
+        "languages"
+      ]
+    },
+    {
+      "name": "awesome-copilot-productivity",
+      "source": "./plugins/awesome-copilot-productivity",
+      "description": "Community productivity skills: meeting minutes, email drafting, daily planning, writing aids, go-to-market playbooks and other general-purpose helpers.",
+      "category": "Productivity",
+      "tags": [
+        "community",
+        "awesome-copilot",
+        "productivity"
+      ]
+    },
+    {
+      "name": "bcquality",
+      "source": "./plugins/bcquality",
+      "description": "Quality skills and knowledge for Business Central development. Exposes AL code review, cited knowledge consultation and preview plan guidance skills backed by BCQuality's Entry router.",
+      "category": "Developer",
+      "tags": [
+        "bc",
+        "al",
+        "business-central",
+        "code-review",
+        "knowledge",
+        "quality"
+      ]
+    },
+    {
+      "name": "agent365",
+      "source": "./plugins/agent365",
+      "description": "Skills for Microsoft Agent 365 — transform agents into AI Teammates, register blueprints, add WorkIQ MCP servers, instrument observability, integrate Purview DLP, and test locally. Supports .NET (AgentFramework, Semantic Kernel) and Node.js (LangChain, OpenAI Agents SDK, Claude SDK, Semantic Kernel, Google ADK) and Python (AgentFramework, LangChain, OpenAI, Claude, Semantic Kernel, Google ADK).",
+      "category": "AI & Agents",
+      "tags": [
+        "agent365",
+        "microsoft",
+        "observability",
+        "opentelemetry",
+        "workiq",
+        "mcp"
+      ]
+    },
+    {
+      "name": "powercat-architecture-advisor",
+      "source": "./plugins/powercat-architecture-advisor",
+      "description": "Power CAT architecture advisor for Power Platform scenarios. It runs adaptive discovery and produces a traced delivery pack with requirements, architecture, implementation guidance, roadmap, and risk controls.",
+      "category": "Low-code",
+      "tags": [
+        "power-platform",
+        "architecture",
+        "solution-design",
+        "dataverse",
+        "power-apps",
+        "power-automate"
+      ]
+    },
+    {
+      "name": "powercat-canvas-apps",
+      "source": "./plugins/powercat-canvas-apps",
+      "description": "Claude skills to analyze Canvas App performance and guide migrations from InfoPath and SharePoint to modern Power Platform architectures using Power Apps and Dataverse.",
+      "category": "Low-code",
+      "tags": [
+        "canvas-apps",
+        "power-apps",
+        "canvas",
+        "pa-yaml",
+        "msapp"
+      ]
+    },
+    {
+      "name": "powercat-code-apps",
+      "source": "./plugins/powercat-code-apps",
+      "description": "Claude skills to generate brand-aligned design guides for code apps built on the Power Platform.",
+      "category": "Low-code",
+      "tags": [
+        "code-apps",
+        "power-apps",
+        "design-guide",
+        "brand",
+        "power-platform"
+      ]
+    },
+    {
+      "name": "powercat-codeappscompact",
+      "source": "./plugins/powercat-codeappscompact",
+      "description": "Build React/TypeScript Power Apps Code Apps by configuring bundled, accessible controls and compositions (record flows, workspaces, tables, editors, dashboards, schedules, CSV), loading only the control cards each app needs.",
+      "category": "Low-code",
+      "tags": [
+        "power-platform",
+        "powercat",
+        "power-apps",
+        "code-apps",
+        "react",
+        "typescript"
+      ]
+    },
+    {
+      "name": "powercat-governance",
+      "source": "./plugins/powercat-governance",
+      "description": "Claude skills for Power Platform governance and administration — provision developer environments with standard governance defaults, enforce consistent configuration, and automate admin center workflows.",
+      "category": "Low-code",
+      "tags": [
+        "governance",
+        "power-platform",
+        "admin",
+        "developer-environment",
+        "managed-environment"
+      ]
+    },
+    {
+      "name": "powercat-overflow",
+      "source": "./plugins/powercat-overflow",
+      "description": "Reviews every Power Automate cloud flow inside a Power Platform solution (.zip) against Microsoft's coding guidelines and produces a [SolutionName].findings.json next to the uploaded solution, then opens the hosted PowerCAT-Overflow viewer at https://microsoft.github.io/power-cat-skills/PowerCAT-Overflow.html and uploads both files so the user can explore the results.",
+      "category": "Low-code",
+      "tags": [
+        "power-platform",
+        "power-automate",
+        "powercat",
+        "powercat-overflow",
+        "cloud-flow",
+        "logic-apps"
+      ]
+    },
+    {
+      "name": "powercat-overpage",
+      "source": "./plugins/powercat-overpage",
+      "description": "Reviews the Power Pages site(s) inside a Power Platform solution .zip against best practices across Security, Performance, Accessibility, Maintainability, Architecture and Reliability, by reading the pages/templates/custom code/settings/permissions and reasoning about them (AI-authored, no analyzer). Optionally ingests a browser HAR capture to investigate real performance bottlenecks and map them to code. Produces a [SolutionName].findings.json (solution + per-site + per-component findings with descriptions, fixes and code/HAR anchors), then opens the PowerCAT OverPage viewer with the solution, findings and HAR loaded so the user can explore findings overlaid on a live page preview, on the actual code, and on the network waterfall.",
+      "category": "Low-code",
+      "tags": [
+        "power-platform",
+        "power-pages",
+        "powercat",
+        "powercat-overpage",
+        "portal",
+        "site-review"
+      ]
+    },
+    {
+      "name": "powercat-pcf",
+      "source": "./plugins/powercat-pcf",
+      "description": "Create accessible virtual PCF controls for model-driven Power Apps using host-provided React and Fluent UI v9.",
+      "category": "Low-code",
+      "tags": [
+        "pcf",
+        "model-driven-apps",
+        "power-apps",
+        "fluent-ui",
+        "accessibility",
+        "power-platform"
+      ]
+    },
+    {
+      "name": "powercat-procode-eval",
+      "source": "./plugins/powercat-procode-eval",
+      "description": "Automated eval generation for Power Apps Code Apps and Generative Pages: feature presence checks, unit tests, static security analysis and an HTML dashboard.",
+      "category": "Low-code",
+      "tags": []
+    },
+    {
+      "name": "powercat-migration-factory",
+      "source": "./plugins/powercat-migration-factory",
+      "description": "Power Platform Migration Factory skills for modernizing legacy forms and app data sources into Power Apps and Dataverse.",
+      "category": "Low-code",
+      "tags": [
+        "migration",
+        "airtable",
+        "power-platform",
+        "power-apps",
+        "dataverse",
+        "infopath"
+      ]
+    },
+    {
+      "name": "loop-my-prompt",
+      "source": "./plugins/loop-my-prompt",
+      "description": "Rewrite prompts with explicit outcomes, observable feedback, evidence-based correction, and bounded stopping conditions without executing the underlying task.",
+      "category": "Productivity",
+      "tags": [
+        "power-platform",
+        "powercat",
+        "prompt-engineering",
+        "loop-engineering"
+      ]
+    },
+    {
+      "name": "accounting-for-cowork",
+      "source": "./plugins/accounting-for-cowork",
+      "description": "Reconcile accounts, prepare journal entries, analyze variances, and report.",
+      "category": "Industry & Business",
+      "tags": [
+        "accounting",
+        "reconciliation",
+        "financial-reporting"
+      ]
+    },
+    {
+      "name": "capital-markets-for-cowork",
+      "source": "./plugins/capital-markets-for-cowork",
+      "description": "Analyst work for banking, research and private equity.",
+      "category": "Industry & Business",
+      "tags": [
+        "financial-services",
+        "capital-markets",
+        "investment-research",
+        "due-diligence"
+      ]
+    },
+    {
+      "name": "clinical-documentation-companion",
+      "source": "./plugins/clinical-documentation-companion",
+      "description": "The documents that follow a signed visit note: draft the referral letter, after-visit summary and clinician handoff, build the coding rationale for codes already on the claim and check quality measures, each cited to a line of the note.",
+      "category": "Industry & Business",
+      "tags": [
+        "healthcare",
+        "clinical-documentation",
+        "referral",
+        "after-visit-summary",
+        "quality-measures",
+        "coding"
+      ]
+    },
+    {
+      "name": "customer-service-order-support",
+      "source": "./plugins/customer-service-order-support",
+      "description": "A grounded first response, and a clean escalation packet when it cannot resolve: classify intent against the taxonomy, assemble customer, order, loyalty and delivery context while detecting contradictions, retrieve the approved answer, and draft the resolution in channel and tone.",
+      "category": "Industry & Business",
+      "tags": [
+        "retailer",
+        "customer-service",
+        "contact-centre",
+        "wismo",
+        "intent",
+        "escalation"
+      ]
+    },
+    {
+      "name": "deliverable-review-quality-gate",
+      "source": "./plugins/deliverable-review-quality-gate",
+      "description": "A cited partner review packet before a deliverable goes to the client: map each assertion to the support pack, run the firm's quality-gate criteria and required-language checks, rank the findings by severity and list every release blocker.",
+      "category": "Industry & Business",
+      "tags": [
+        "professional-services",
+        "quality-review",
+        "deliverable",
+        "qrm",
+        "evidence",
+        "release-gate"
+      ]
+    },
+    {
+      "name": "denials-appeals-response",
+      "source": "./plugins/denials-appeals-response",
+      "description": "A denied claim from the remittance to a draft appeal: classify the denial and its reason codes, attach the governing payer policy and chart evidence, rank the queue by deadline then recoverable value and draft the appeal at the right level.",
+      "category": "Industry & Business",
+      "tags": [
+        "healthcare",
+        "denials",
+        "appeals",
+        "revenue-cycle",
+        "payer",
+        "claims"
+      ]
+    },
+    {
+      "name": "discharge-care-transition",
+      "source": "./plugins/discharge-care-transition",
+      "description": "The packet for a patient going home from hospital: reconcile admission, inpatient and discharge medications, draft the discharge summary and plain language patient instructions, and build a dated follow-up checklist with owners, each cited to the record.",
+      "category": "Industry & Business",
+      "tags": [
+        "healthcare",
+        "discharge",
+        "care-transition",
+        "medication-reconciliation",
+        "patient-instructions",
+        "follow-up"
+      ]
+    },
+    {
+      "name": "education-for-cowork",
+      "source": "./plugins/education-for-cowork",
+      "description": "Helps education teams with teaching, governance, and institution workflows.",
+      "category": "Industry & Business",
+      "tags": [
+        "education",
+        "teaching",
+        "governance"
+      ]
+    },
+    {
+      "name": "engagement-closeout-knowledge-harvest",
+      "source": "./plugins/engagement-closeout-knowledge-harvest",
+      "description": "Reusable knowledge from a finished engagement without leaking client confidences: assemble the final deliverables, decision log and retrospective, score reusable assets, cluster lessons learned, hold anything that fails the confidentiality gate and draft a sanitised knowledge record for practice review.",
+      "category": "Industry & Business",
+      "tags": [
+        "professional-services",
+        "closeout",
+        "knowledge-management",
+        "lessons-learned",
+        "reuse",
+        "confidentiality"
+      ]
+    },
+    {
+      "name": "engagement-mobilization-onboarding-pack",
+      "source": "./plugins/engagement-mobilization-onboarding-pack",
+      "description": "A cited onboarding pack for a new engagement joiner: digest the SOW scope, separate confirmed from proposed staff, match only released prior knowledge, apply the ethical-wall register and draft least-privilege access requests and a first-week plan.",
+      "category": "Industry & Business",
+      "tags": [
+        "professional-services",
+        "onboarding",
+        "mobilization",
+        "ethical-walls",
+        "access",
+        "knowledge-reuse"
+      ]
+    },
+    {
+      "name": "engagement-staffing-bench-match",
+      "source": "./plugins/engagement-staffing-bench-match",
+      "description": "A ranked, partner-ready staffing slate for a signed engagement: extract the roles from the SOW, score bench fit against availability and rates, refuse conflicted or unavailable candidates with the rule cited and draft the recommendation.",
+      "category": "Industry & Business",
+      "tags": [
+        "professional-services",
+        "staffing",
+        "resource-management",
+        "bench",
+        "independence",
+        "conflicts"
+      ]
+    },
+    {
+      "name": "finance-for-cowork",
+      "source": "./plugins/finance-for-cowork",
+      "description": "Finance close, review prep, audits, and three-statement, DCF and LBO models.",
+      "category": "Industry & Business",
+      "tags": [
+        "finance",
+        "financial-modeling",
+        "reporting"
+      ]
+    },
+    {
+      "name": "fsi-asset-management",
+      "source": "./plugins/fsi-asset-management",
+      "description": "RFP and DDQ drafting, investment commentary, research briefs, peer product comparisons, client review prep, and consultant database refreshes for institutional asset managers.",
+      "category": "Industry & Business",
+      "tags": [
+        "financial-services",
+        "asset-management",
+        "rfp",
+        "ddq",
+        "investment-commentary"
+      ]
+    },
+    {
+      "name": "fsi-commercial-banking",
+      "source": "./plugins/fsi-commercial-banking",
+      "description": "Spreads, credit memos, annual review packets, covenant checks, borrower research, and RM call prep for commercial banking credit and coverage teams.",
+      "category": "Industry & Business",
+      "tags": [
+        "financial-services",
+        "commercial-banking",
+        "credit",
+        "covenants",
+        "spreading"
+      ]
+    },
+    {
+      "name": "fsi-risk-and-compliance",
+      "source": "./plugins/fsi-risk-and-compliance",
+      "description": "Cited working papers for compliance, risk, and audit teams: regulatory change triage, policy gap tables, exam request trackers, enforcement read-across, vendor SOC 2 reviews, and KYC research records.",
+      "category": "Industry & Business",
+      "tags": [
+        "financial-services",
+        "compliance",
+        "regulatory-change",
+        "kyc",
+        "vendor-risk"
+      ]
+    },
+    {
+      "name": "legal-for-cowork",
+      "source": "./plugins/legal-for-cowork",
+      "description": "Understand, organize, review, and prepare legal documents.",
+      "category": "Industry & Business",
+      "tags": [
+        "legal",
+        "contracts",
+        "document-review"
+      ]
+    },
+    {
+      "name": "maintenance-triage",
+      "source": "./plugins/maintenance-triage",
+      "description": "Move a fault forward: read the fault note, alarm codes and asset history, rank the likely failure modes against OEM manuals and past work orders, prioritise by asset criticality and downtime cost, and draft the work-order update with a recommended action.",
+      "category": "Industry & Business",
+      "tags": [
+        "maintenance",
+        "triage",
+        "cmms",
+        "reliability",
+        "failure-mode",
+        "work-order"
+      ]
+    },
+    {
+      "name": "prior-auth-assist",
+      "source": "./plugins/prior-auth-assist",
+      "description": "A cited prior authorization packet before the request goes to the payer: find the governing coverage policy, check the chart against each criterion, cite the notes that satisfy it, draft the medical necessity narrative and list what is still missing.",
+      "category": "Industry & Business",
+      "tags": [
+        "healthcare",
+        "prior-authorization",
+        "payer",
+        "utilization-management",
+        "medical-necessity",
+        "revenue-cycle"
+      ]
+    },
+    {
+      "name": "product-content-catalog-enrichment",
+      "source": "./plugins/product-content-catalog-enrichment",
+      "description": "Turn incomplete supplier data into channel-ready, claim-safe product records: normalise attributes against the taxonomy with GTIN validation, score completeness per channel, validate claims and regulated terms against the approved claim library, and draft the descriptions and review packet.",
+      "category": "Industry & Business",
+      "tags": [
+        "retailer",
+        "merchandising",
+        "pim",
+        "gdsn",
+        "gtin",
+        "catalog"
+      ]
+    },
+    {
+      "name": "quality-inspection",
+      "source": "./plugins/quality-inspection",
+      "description": "Clear an inspection lot end to end: read the part spec, drawing, inspection plan, CoC and measurement export, compare every actual against tolerance, grade each defect by severity and disposition, and draft the nonconformance report with every call cited back to the spec.",
+      "category": "Industry & Business",
+      "tags": [
+        "quality",
+        "inspection",
+        "ncr",
+        "nonconformance",
+        "tolerance",
+        "mrb"
+      ]
+    },
+    {
+      "name": "reg-submission-authoring",
+      "source": "./plugins/reg-submission-authoring",
+      "description": "A cited first draft of a clinical study report or 510(k) section set: plan the sections from the locked protocol, SAP and TLFs, draft each one from source facts, check every number and population against the sources and assemble the draft with its open items.",
+      "category": "Industry & Business",
+      "tags": [
+        "healthcare",
+        "life-sciences",
+        "regulatory",
+        "clinical-study-report",
+        "510k",
+        "medical-writing"
+      ]
+    },
+    {
+      "name": "returns-refund-case",
+      "source": "./plugins/returns-refund-case",
+      "description": "Consistent, policy-cited return decisions with a complete case packet on first touch: classify the return reason, validate eligibility deterministically with the policy clause cited, surface fraud signals without adjudicating them, and draft the recommendation and case packet.",
+      "category": "Industry & Business",
+      "tags": [
+        "retailer",
+        "returns",
+        "refund",
+        "reverse-commerce",
+        "eligibility",
+        "fraud-signals"
+      ]
+    },
+    {
+      "name": "safety-incident-assist",
+      "source": "./plugins/safety-incident-assist",
+      "description": "Prepare cited incident drafts from supplied local evidence, with draft classification, proposed unsent routing, and a write-up for qualified EHS review.",
+      "category": "Industry & Business",
+      "tags": [
+        "safety",
+        "ehs",
+        "incident",
+        "manufacturing",
+        "drafting"
+      ]
+    },
+    {
+      "name": "sales-for-cowork",
+      "source": "./plugins/sales-for-cowork",
+      "description": "Delegate sales work and turn customer context into action with Copilot Cowork.",
+      "category": "Industry & Business",
+      "tags": [
+        "sales",
+        "pipeline",
+        "customer-engagement",
+        "presentations"
+      ]
+    },
+    {
+      "name": "service-for-cowork",
+      "source": "./plugins/service-for-cowork",
+      "description": "Investigate, respond, and resolve customer needs faster.",
+      "category": "Industry & Business",
+      "tags": [
+        "customer-service",
+        "case-management",
+        "knowledge"
+      ]
+    },
+    {
+      "name": "store-associate-assist",
+      "source": "./plugins/store-associate-assist",
+      "description": "The associate's cited answer on the shop floor: takes a question with store, role and department context, retrieves the applicable policy, product attributes and current promotion, resolves the policy and compares products deterministically, and returns a cited answer or a drafted escalation.",
+      "category": "Industry & Business",
+      "tags": [
+        "retailer",
+        "store-operations",
+        "associate",
+        "policy",
+        "promotion",
+        "product-compare"
+      ]
+    },
+    {
+      "name": "store-task-promotion-execution",
+      "source": "./plugins/store-task-promotion-execution",
+      "description": "Turn the HQ campaign pack into a store-specific, verifiable execution plan before launch day: map requirements to the store's format and cluster, flag pricing and signage conflicts deterministically, rank exceptions by revenue impact, and draft the readiness checklist and shift brief.",
+      "category": "Industry & Business",
+      "tags": [
+        "retailer",
+        "store-operations",
+        "promotion",
+        "campaign",
+        "execution",
+        "readiness"
+      ]
+    },
+    {
+      "name": "supplier-disruption",
+      "source": "./plugins/supplier-disruption",
+      "description": "Get ahead of a supply problem: take a late PO, shipment delay or supplier notice, map the shortage through BOM where-used to the affected products, lines, open orders and at-risk dates, recommend expedite / substitute / reschedule, and draft both the supplier follow-up and the internal escalation brief.",
+      "category": "Industry & Business",
+      "tags": [
+        "supply-chain",
+        "procurement",
+        "shortage",
+        "po",
+        "erp",
+        "mrp"
+      ]
+    },
+    {
+      "name": "time-expense-narrative-compliance",
+      "source": "./plugins/time-expense-narrative-compliance",
+      "description": "Pre-bill-ready time narratives: gather cited calendar and document activity, draft grounded narratives, recommend phase and task codes, check entries against client billing guidelines and missing time, and build the pre-bill exception packet. Time entries only.",
+      "category": "Industry & Business",
+      "tags": [
+        "professional-services",
+        "time-entry",
+        "billing",
+        "pre-bill",
+        "billing-guidelines",
+        "wip"
+      ]
+    },
+    {
+      "name": "work-order-assist",
+      "source": "./plugins/work-order-assist",
+      "description": "Everything a technician or planner needs for a work order in one place: asset context, the relevant SOPs and OEM manuals, the most similar past jobs ranked, a parts-readiness check against the storeroom and supersession table, and clean drafted notes with the next best action.",
+      "category": "Industry & Business",
+      "tags": [
+        "maintenance",
+        "work-order",
+        "cmms",
+        "sop",
+        "parts",
+        "storeroom"
+      ]
+    },
+    {
+      "name": "cat-agent-skills-community",
+      "source": "./plugins/cat-agent-skills-community",
+      "description": "Community-contributed agent skills from the CAT Agent Skills gallery for Cowork, Copilot Studio and Scout agents: productivity, document handling, agent development and line-of-business tasks.",
+      "category": "AI & Agents",
+      "tags": [
+        "community",
+        "cat-agent-skills",
+        "community"
+      ]
+    }
+  ]
+}

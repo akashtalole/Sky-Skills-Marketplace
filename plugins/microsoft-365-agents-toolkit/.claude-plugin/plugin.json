@@ -1,0 +1,11 @@
+{
+  "name": "microsoft-365-agents-toolkit",
+  "version": "1.3.1+b60335b0",
+  "description": "Toolkit for building and evaluating Microsoft 365 Copilot declarative agents — scaffolding, JSON manifest development, capability configuration, and eval workflows.",
+  "author": {
+    "name": "Microsoft"
+  },
+  "homepage": "https://github.com/microsoft/skills/tree/97ff865966d669c47be27703977f30df64d3533b/.github/plugins/microsoft-365-agents-toolkit",
+  "repository": "https://github.com/microsoft/skills",
+  "license": "MIT"
+}

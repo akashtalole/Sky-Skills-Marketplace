@@ -1,0 +1,9 @@
+{
+  "name": "azure-devops-platform",
+  "displayName": "Azure DevOps Platform",
+  "version": "1.0.0",
+  "description": "Run Azure DevOps as a governed platform: projects, repos, policies, environments and service connections as Terraform code; central pipeline templates enforced by checks; Boards planning through the Azure DevOps MCP server; repository governance; and migration to GitHub.",
+  "author": { "name": "Platform Engineering" },
+  "license": "Apache-2.0",
+  "keywords": ["azure-devops", "pipelines", "boards", "repos", "terraform", "mcp", "governance", "migration"]
+}

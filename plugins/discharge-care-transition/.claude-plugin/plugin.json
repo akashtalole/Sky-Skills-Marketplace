@@ -1,0 +1,20 @@
+{
+  "name": "discharge-care-transition",
+  "displayName": "Discharge Transition Packet",
+  "version": "1.0.3+f1b60ed1",
+  "description": "The packet for a patient going home from hospital: reconcile admission, inpatient and discharge medications, draft the discharge summary and plain language patient instructions, and build a dated follow-up checklist with owners, each cited to the record.",
+  "author": {
+    "name": "Microsoft"
+  },
+  "homepage": "https://github.com/microsoft/cat-agent-skills/tree/8ae0d398403a7dc41b15773a2c93f48586297df6/submissions/discharge-care-transition",
+  "repository": "https://github.com/microsoft/cat-agent-skills",
+  "license": "MIT",
+  "keywords": [
+    "healthcare",
+    "discharge",
+    "care-transition",
+    "medication-reconciliation",
+    "patient-instructions",
+    "follow-up"
+  ]
+}

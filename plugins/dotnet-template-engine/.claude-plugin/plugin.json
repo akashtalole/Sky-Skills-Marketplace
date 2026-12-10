@@ -1,0 +1,11 @@
+{
+  "name": "dotnet-template-engine",
+  "version": "0.1.5+853fe22f",
+  "description": ".NET Template Engine skills for dotnet new: create projects (console app, class library, web API, Blazor, MAUI), discover and search templates, inspect template parameters and frameworks (net8.0, net9.0, net10.0), scaffold solutions, author and validate custom templates, install template packages from NuGet.",
+  "author": {
+    "name": ".NET Foundation"
+  },
+  "homepage": "https://github.com/dotnet/skills/tree/be664fd4c036057473bf46a31023b243a45e00d4/plugins/dotnet-template-engine",
+  "repository": "https://github.com/dotnet/skills",
+  "license": "MIT"
+}

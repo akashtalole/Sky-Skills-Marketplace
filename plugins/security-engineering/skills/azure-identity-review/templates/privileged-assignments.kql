@@ -1,0 +1,27 @@
+// Privileged Azure RBAC assignments by scope (Azure Resource Graph).
+// Run: az graph query -q "$(cat privileged-assignments.kql)" --management-groups <root-mg-id> --first 1000
+// Resolve principal names afterwards with Microsoft Graph (az ad sp show / az ad group show / az ad user show).
+authorizationresources
+| where type =~ 'microsoft.authorization/roleassignments'
+| extend principalId = tostring(properties.principalId),
+         principalType = tostring(properties.principalType),
+         scope = tostring(properties.scope),
+         roleDefinitionGuid = tolower(extract(@"(?i)roleDefinitions/([0-9a-f-]+)$", 1, tostring(properties.roleDefinitionId))),
+         hasCondition = isnotempty(tostring(properties.condition))
+| join kind=leftouter (
+    authorizationresources
+    | where type =~ 'microsoft.authorization/roledefinitions'
+    | extend roleName = tostring(properties.roleName), roleType = tostring(properties.type)
+    | project roleDefinitionGuid = tolower(name), roleName, roleType
+    | distinct roleDefinitionGuid, roleName, roleType
+  ) on roleDefinitionGuid
+| where roleName in ('Owner', 'Contributor', 'User Access Administrator', 'Role Based Access Control Administrator')
+     or roleType =~ 'CustomRole'
+| extend scopeLevel = case(
+    scope == '/', '0-root',
+    scope startswith '/providers/Microsoft.Management/managementGroups/', '1-managementGroup',
+    scope matches regex @'^/subscriptions/[^/]+$', '2-subscription',
+    scope matches regex @'^/subscriptions/[^/]+/resourceGroups/[^/]+$', '3-resourceGroup',
+    '4-resource')
+| project scopeLevel, scope, roleName, roleType, principalType, principalId, hasCondition
+| order by scopeLevel asc, roleName asc

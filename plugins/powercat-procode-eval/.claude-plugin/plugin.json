@@ -1,0 +1,11 @@
+{
+  "name": "powercat-procode-eval",
+  "version": "0.0.0+beebce12",
+  "description": "Automated eval generation for Power Apps Code Apps and Generative Pages: feature presence checks, unit tests, static security analysis and an HTML dashboard.",
+  "author": {
+    "name": "Microsoft"
+  },
+  "homepage": "https://github.com/microsoft/power-cat-skills/tree/aefc419f1cb953bf26faf9bd315f5e321e989880/plugins/powercat-procode-eval",
+  "repository": "https://github.com/microsoft/power-cat-skills",
+  "license": "MIT"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "azure-support",
+  "version": "1.0.0+ff32e0ef",
+  "description": "Structured Azure support sessions: outage checks, platform-signal checklist, escalation decision, and approved support requests.",
+  "author": {
+    "name": "Microsoft",
+    "url": "https://www.microsoft.com"
+  },
+  "homepage": "https://github.com/microsoft/azure-skills/tree/196378d7df21574f4ede6c5ad1d7d6dcebc37669/.github/plugins/azure-support",
+  "repository": "https://github.com/microsoft/azure-skills",
+  "license": "MIT",
+  "keywords": [
+    "azure",
+    "cloud",
+    "support",
+    "service-health",
+    "troubleshooting"
+  ]
+}

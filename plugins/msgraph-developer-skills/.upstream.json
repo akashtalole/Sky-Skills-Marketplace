@@ -1,0 +1,14 @@
+{
+  "source": "microsoftgraph-dev-skills",
+  "repository": "microsoftgraph/dev-skills",
+  "ref": "294ef95f43e5a455914f3e453ccb1dc85d521c88",
+  "path": ".",
+  "url": "https://github.com/microsoftgraph/dev-skills/tree/294ef95f43e5a455914f3e453ccb1dc85d521c88",
+  "publisher": "Microsoft",
+  "tier": "vendor-official",
+  "license": "MIT",
+  "upstream_name": "msgraph-developer-skills",
+  "upstream_version": "1.0.0",
+  "removed": [],
+  "skipped_files": []
+}

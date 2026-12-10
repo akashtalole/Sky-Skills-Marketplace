@@ -1,0 +1,19 @@
+{
+  "name": "fsi-risk-and-compliance",
+  "displayName": "Risk and Compliance",
+  "version": "1.0.29+92505925",
+  "description": "Cited working papers for compliance, risk, and audit teams: regulatory change triage, policy gap tables, exam request trackers, enforcement read-across, vendor SOC 2 reviews, and KYC research records.",
+  "author": {
+    "name": "Microsoft"
+  },
+  "homepage": "https://github.com/microsoft/cat-agent-skills/tree/8ae0d398403a7dc41b15773a2c93f48586297df6/submissions/fsi-risk-and-compliance",
+  "repository": "https://github.com/microsoft/cat-agent-skills",
+  "license": "MIT",
+  "keywords": [
+    "financial-services",
+    "compliance",
+    "regulatory-change",
+    "kyc",
+    "vendor-risk"
+  ]
+}

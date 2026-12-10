@@ -1,0 +1,14 @@
+{
+  "source": "dataverse-skills",
+  "repository": "microsoft/dataverse-skills",
+  "ref": "d4c596ab8607fe4d2093365ff5e260562fa70a62",
+  "path": ".github/plugins/dataverse",
+  "url": "https://github.com/microsoft/dataverse-skills/tree/d4c596ab8607fe4d2093365ff5e260562fa70a62/.github/plugins/dataverse",
+  "publisher": "Microsoft",
+  "tier": "vendor-official",
+  "license": "MIT",
+  "upstream_name": "dataverse",
+  "upstream_version": "1.20.0",
+  "removed": [],
+  "skipped_files": []
+}

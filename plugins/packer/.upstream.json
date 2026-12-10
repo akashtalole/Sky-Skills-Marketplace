@@ -1,0 +1,14 @@
+{
+  "source": "hashicorp-agent-skills",
+  "repository": "hashicorp/agent-skills",
+  "ref": "5e30fa5c867ba6777c37e4206babfd08049c396f",
+  "path": "plugins/packer",
+  "url": "https://github.com/hashicorp/agent-skills/tree/5e30fa5c867ba6777c37e4206babfd08049c396f/plugins/packer",
+  "publisher": "HashiCorp",
+  "tier": "vendor-official",
+  "license": "MPL-2.0",
+  "upstream_name": "packer",
+  "upstream_version": "1.0.0",
+  "removed": [],
+  "skipped_files": []
+}

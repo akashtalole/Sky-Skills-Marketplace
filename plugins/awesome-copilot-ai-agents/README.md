@@ -1,0 +1,86 @@
+# Awesome Copilot: Ai Agents
+
+Community skills for building agents and MCP servers: prompt engineering, evals, tracing, RAG, vector stores and MCP server generators for many languages.
+
+Community skills vendored from [github/awesome-copilot](https://github.com/github/awesome-copilot/tree/a79765242d31b158ce279f11a88f7eb155a52aea/skills) by `scripts/sync_upstream.py`, grouped by name pattern. Published under MIT. Review community skills before enabling them for your whole organisation. Do not edit these files here: change `upstream/sources.yaml` and run the sync again.
+
+## Skills
+
+- `acreadiness-assess`
+- `acreadiness-generate-instructions`
+- `acreadiness-policy`
+- `agent-architecture`
+- `agent-skill-stack`
+- `agentic-eval`
+- `ai-prompt-engineering-safety-review`
+- `ai-ready`
+- `arize-ai-provider-integration`
+- `arize-annotation`
+- `arize-dataset`
+- `arize-evaluator`
+- `arize-experiment`
+- `arize-instrumentation`
+- `arize-link`
+- `arize-prompt-optimization`
+- `arize-trace`
+- `autoresearch`
+- `boost-prompt`
+- `codebase-memory-mcp`
+- `copilot-cli-quickstart`
+- `copilot-instructions-blueprint-generator`
+- `copilot-sdk`
+- `create-agentsmd`
+- `create-llms`
+- `embedding-anisotropy-check`
+- `eval-driven-dev`
+- `finalize-agent-prompt`
+- `first-ask`
+- `generate-custom-instructions-from-codebase`
+- `generate-image`
+- `github-copilot-starter`
+- `go-mcp-server-generator`
+- `harness-engineering`
+- `integrate-context-matic`
+- `intent-drift`
+- `mcp-cli`
+- `mcp-release-qa`
+- `memory-merger`
+- `microsoft-agent-framework`
+- `mini-context-graph`
+- `nano-banana-pro-openrouter`
+- `on-device-delegate`
+- `onboard-context-matic`
+- `phoenix-cli`
+- `phoenix-evals`
+- `phoenix-tracing`
+- `php-mcp-server-generator`
+- `pinecone-rag`
+- `prompt-optimizer`
+- `python-mcp-server-generator`
+- `qdrant-clients-sdk`
+- `qdrant-deployment-options`
+- `qdrant-model-migration`
+- `qdrant-monitoring`
+- `qdrant-performance-optimization`
+- `qdrant-scaling`
+- `qdrant-search-quality`
+- `qdrant-version-upgrade`
+- `remember`
+- `remember-interactive-programming`
+- `ruby-mcp-server-generator`
+- `rust-mcp-server-generator`
+- `semantic-kernel`
+- `skill-distribution-audit`
+- `structured-autonomy-generate`
+- `structured-autonomy-implement`
+- `structured-autonomy-plan`
+- `suggest-awesome-github-copilot-agents`
+- `suggest-awesome-github-copilot-instructions`
+- `suggest-awesome-github-copilot-skills`
+- `swift-mcp-server-generator`
+- `tldr-prompt`
+- `typescript-mcp-server-generator`
+- `update-llms`
+- `verify-agent-action`
+- `webmcpify`
+- `what-context-needed`

@@ -1,0 +1,18 @@
+{
+  "name": "awesome-copilot-dotnet",
+  "displayName": "Awesome Copilot: Dotnet",
+  "version": "1.0.0+f85b73b4",
+  "description": "Community .NET skills: C# async and testing frameworks, ASP.NET Core, EF Core, Blazor, MVVM Toolkit, WinUI 3 migration and Roslyn analyzers.",
+  "author": {
+    "name": "GitHub awesome-copilot community",
+    "url": "https://github.com/github/awesome-copilot"
+  },
+  "homepage": "https://github.com/github/awesome-copilot/tree/a79765242d31b158ce279f11a88f7eb155a52aea/skills",
+  "repository": "https://github.com/github/awesome-copilot",
+  "license": "MIT",
+  "keywords": [
+    "community",
+    "awesome-copilot",
+    "dotnet"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "store-task-promotion-execution",
+  "displayName": "Store Task & Promotion Execution",
+  "version": "1.0.5+ddde767a",
+  "description": "Turn the HQ campaign pack into a store-specific, verifiable execution plan before launch day: map requirements to the store's format and cluster, flag pricing and signage conflicts deterministically, rank exceptions by revenue impact, and draft the readiness checklist and shift brief.",
+  "author": {
+    "name": "Microsoft"
+  },
+  "homepage": "https://github.com/microsoft/cat-agent-skills/tree/8ae0d398403a7dc41b15773a2c93f48586297df6/submissions/store-task-promotion-execution",
+  "repository": "https://github.com/microsoft/cat-agent-skills",
+  "license": "MIT",
+  "keywords": [
+    "retailer",
+    "store-operations",
+    "promotion",
+    "campaign",
+    "execution",
+    "readiness"
+  ]
+}

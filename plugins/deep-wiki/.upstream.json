@@ -1,0 +1,14 @@
+{
+  "source": "microsoft-skills",
+  "repository": "microsoft/skills",
+  "ref": "97ff865966d669c47be27703977f30df64d3533b",
+  "path": ".github/plugins/deep-wiki",
+  "url": "https://github.com/microsoft/skills/tree/97ff865966d669c47be27703977f30df64d3533b/.github/plugins/deep-wiki",
+  "publisher": "Microsoft",
+  "tier": "vendor-official",
+  "license": "MIT",
+  "upstream_name": "deep-wiki",
+  "upstream_version": "2.0.0",
+  "removed": [],
+  "skipped_files": []
+}

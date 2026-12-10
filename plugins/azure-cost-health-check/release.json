@@ -1,0 +1,412 @@
+{
+  "schemaVersion": 2,
+  "format": "plugin",
+  "name": "azure-cost-health-check",
+  "version": "0.4.5",
+  "mutableDocumentation": true,
+  "legalNotices": [
+    "notices/echarts-LICENSE.txt",
+    "notices/echarts-NOTICE-LICENSE.txt",
+    "notices/vega-LICENSE.txt",
+    "notices/vega-embed-LICENSE.txt",
+    "notices/vega-lite-LICENSE.txt",
+    "notices/zrender-LICENSE.txt"
+  ],
+  "plugin": {
+    "manifest": ".github/plugin/plugin.json",
+    "extension": {
+      "name": "azure-cost-health-check",
+      "canvasId": "azure-cost-health-check",
+      "directory": "com.github.copilot/extensions/azure-cost-health-check",
+      "entry": "com.github.copilot/extensions/azure-cost-health-check/extension.mjs"
+    },
+    "preview": {
+      "file": "assets/preview.png"
+    },
+    "skills": [
+      {
+        "name": "azure-cost-health-check",
+        "directory": "skills/azure-cost-health-check",
+        "files": [
+          "SKILL.md"
+        ]
+      }
+    ]
+  },
+  "files": [
+    ".github/plugin/plugin.json",
+    "THIRD_PARTY_NOTICES.txt",
+    "assets/preview.png",
+    "com.github.copilot/extensions/azure-cost-health-check/assets/echarts.min.js",
+    "com.github.copilot/extensions/azure-cost-health-check/assets/plugin-icon.png",
+    "com.github.copilot/extensions/azure-cost-health-check/assets/toolkit/icons/Subscription.svg",
+    "com.github.copilot/extensions/azure-cost-health-check/assets/toolkit/ui.mjs",
+    "com.github.copilot/extensions/azure-cost-health-check/assets/toolkit/ui/azure-subscription-picker.mjs",
+    "com.github.copilot/extensions/azure-cost-health-check/assets/toolkit/ui/commands-log.css",
+    "com.github.copilot/extensions/azure-cost-health-check/assets/toolkit/ui/commands-log.mjs",
+    "com.github.copilot/extensions/azure-cost-health-check/assets/toolkit/ui/icons.mjs",
+    "com.github.copilot/extensions/azure-cost-health-check/assets/toolkit/ui/locations.mjs",
+    "com.github.copilot/extensions/azure-cost-health-check/assets/toolkit/ui/profiles/coreai-azure.css",
+    "com.github.copilot/extensions/azure-cost-health-check/assets/toolkit/ui/styles.css",
+    "com.github.copilot/extensions/azure-cost-health-check/assets/toolkit/ui/subscription-picker.css",
+    "com.github.copilot/extensions/azure-cost-health-check/assets/toolkit/ui/subscription-picker.mjs",
+    "com.github.copilot/extensions/azure-cost-health-check/assets/toolkit/ui/telemetry.mjs",
+    "com.github.copilot/extensions/azure-cost-health-check/assets/toolkit/ui/theme.mjs",
+    "com.github.copilot/extensions/azure-cost-health-check/assets/vega-embed.min.js",
+    "com.github.copilot/extensions/azure-cost-health-check/assets/vega-lite.min.js",
+    "com.github.copilot/extensions/azure-cost-health-check/assets/vega.min.js",
+    "com.github.copilot/extensions/azure-cost-health-check/azure-access.mjs",
+    "com.github.copilot/extensions/azure-cost-health-check/extension.mjs",
+    "notices/echarts-LICENSE.txt",
+    "notices/echarts-NOTICE-LICENSE.txt",
+    "notices/vega-LICENSE.txt",
+    "notices/vega-embed-LICENSE.txt",
+    "notices/vega-lite-LICENSE.txt",
+    "notices/zrender-LICENSE.txt",
+    "package.json",
+    "skills/azure-cost-health-check/SKILL.md"
+  ],
+  "status": "publication-controlled-by-external-approval",
+  "runtime": {
+    "node": ">=22",
+    "sdk": "@github/copilot-sdk/extension",
+    "azureCli": ">=2.61"
+  },
+  "build": {
+    "esbuild": "0.25.12",
+    "lockSha256": "0172a79caa720e5eac81e6db0c203ab705ea3aecbe5fada39cb48f954fe78488",
+    "inputSha256": "6027bebb5ca4823a749081a791c0c6ce1fcab0ac0a8dc71bfa5937ecba4af3c8"
+  },
+  "dependencies": [
+    {
+      "name": "@azure/abort-controller",
+      "version": "2.2.0",
+      "license": "MIT"
+    },
+    {
+      "name": "@azure/core-client",
+      "version": "1.11.1",
+      "license": "MIT"
+    },
+    {
+      "name": "@azure/core-process",
+      "version": "1.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "@azure/core-rest-pipeline",
+      "version": "1.25.0",
+      "license": "MIT"
+    },
+    {
+      "name": "@azure/core-tracing",
+      "version": "1.4.0",
+      "license": "MIT"
+    },
+    {
+      "name": "@azure/core-util",
+      "version": "1.14.0",
+      "license": "MIT"
+    },
+    {
+      "name": "@azure/identity",
+      "version": "4.13.3",
+      "license": "MIT"
+    },
+    {
+      "name": "@azure/logger",
+      "version": "1.4.0",
+      "license": "MIT"
+    },
+    {
+      "name": "@azure/msal-common",
+      "version": "16.14.1",
+      "license": "MIT"
+    },
+    {
+      "name": "@azure/msal-node",
+      "version": "6.0.1",
+      "license": "MIT"
+    },
+    {
+      "name": "@microsoft/canvas-toolkit",
+      "version": "0.1.0",
+      "license": "MIT"
+    },
+    {
+      "name": "@typespec/ts-http-runtime",
+      "version": "0.3.9",
+      "license": "MIT"
+    },
+    {
+      "name": "agent-base",
+      "version": "7.1.4",
+      "license": "MIT"
+    },
+    {
+      "name": "buffer-equal-constant-time",
+      "version": "1.0.1",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "debug",
+      "version": "4.4.3",
+      "license": "MIT"
+    },
+    {
+      "name": "ecdsa-sig-formatter",
+      "version": "1.0.11",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "echarts",
+      "version": "6.1.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "flint-chart",
+      "version": "0.2.0",
+      "license": "MIT"
+    },
+    {
+      "name": "has-flag",
+      "version": "4.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "http-proxy-agent",
+      "version": "7.0.2",
+      "license": "MIT"
+    },
+    {
+      "name": "https-proxy-agent",
+      "version": "7.0.6",
+      "license": "MIT"
+    },
+    {
+      "name": "jsonwebtoken",
+      "version": "9.0.3",
+      "license": "MIT"
+    },
+    {
+      "name": "jwa",
+      "version": "2.0.1",
+      "license": "MIT"
+    },
+    {
+      "name": "jws",
+      "version": "4.0.1",
+      "license": "MIT"
+    },
+    {
+      "name": "lodash.includes",
+      "version": "4.3.0",
+      "license": "MIT"
+    },
+    {
+      "name": "lodash.isboolean",
+      "version": "3.0.3",
+      "license": "MIT"
+    },
+    {
+      "name": "lodash.isinteger",
+      "version": "4.0.4",
+      "license": "MIT"
+    },
+    {
+      "name": "lodash.isnumber",
+      "version": "3.0.3",
+      "license": "MIT"
+    },
+    {
+      "name": "lodash.isplainobject",
+      "version": "4.0.6",
+      "license": "MIT"
+    },
+    {
+      "name": "lodash.isstring",
+      "version": "4.0.1",
+      "license": "MIT"
+    },
+    {
+      "name": "lodash.once",
+      "version": "4.1.1",
+      "license": "MIT"
+    },
+    {
+      "name": "ms",
+      "version": "2.1.3",
+      "license": "MIT"
+    },
+    {
+      "name": "safe-buffer",
+      "version": "5.2.1",
+      "license": "MIT"
+    },
+    {
+      "name": "semver",
+      "version": "7.8.5",
+      "license": "ISC"
+    },
+    {
+      "name": "supports-color",
+      "version": "7.2.0",
+      "license": "MIT"
+    },
+    {
+      "name": "tslib",
+      "version": "2.3.0",
+      "license": "0BSD"
+    },
+    {
+      "name": "zrender",
+      "version": "6.1.0",
+      "license": "BSD-3-Clause"
+    }
+  ],
+  "modules": [
+    {
+      "file": "com.github.copilot/extensions/azure-cost-health-check/assets/echarts.min.js",
+      "platform": "browser"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-cost-health-check/assets/toolkit/ui.mjs",
+      "platform": "node"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-cost-health-check/assets/toolkit/ui/azure-subscription-picker.mjs",
+      "platform": "browser"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-cost-health-check/assets/toolkit/ui/commands-log.mjs",
+      "platform": "browser"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-cost-health-check/assets/toolkit/ui/icons.mjs",
+      "platform": "browser"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-cost-health-check/assets/toolkit/ui/locations.mjs",
+      "platform": "browser"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-cost-health-check/assets/toolkit/ui/subscription-picker.mjs",
+      "platform": "browser"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-cost-health-check/assets/toolkit/ui/telemetry.mjs",
+      "platform": "browser"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-cost-health-check/assets/toolkit/ui/theme.mjs",
+      "platform": "browser"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-cost-health-check/assets/vega-embed.min.js",
+      "platform": "browser"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-cost-health-check/assets/vega-lite.min.js",
+      "platform": "browser"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-cost-health-check/assets/vega.min.js",
+      "platform": "browser"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-cost-health-check/azure-access.mjs",
+      "platform": "node"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-cost-health-check/extension.mjs",
+      "platform": "node"
+    }
+  ],
+  "assets": [
+    {
+      "file": "com.github.copilot/extensions/azure-cost-health-check/assets/echarts.min.js",
+      "route": "assets/echarts.min.js",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-cost-health-check/assets/plugin-icon.png",
+      "route": "assets/plugin-icon.png",
+      "mime": "image/png"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-cost-health-check/assets/toolkit/icons/Subscription.svg",
+      "route": "icons/Subscription.svg",
+      "mime": "image/svg+xml"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-cost-health-check/assets/toolkit/ui/azure-subscription-picker.mjs",
+      "route": "canvas-ui/azure-subscription-picker.mjs",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-cost-health-check/assets/toolkit/ui/commands-log.css",
+      "route": "canvas-ui/commands-log.css",
+      "mime": "text/css; charset=utf-8"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-cost-health-check/assets/toolkit/ui/commands-log.mjs",
+      "route": "canvas-ui/commands-log.mjs",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-cost-health-check/assets/toolkit/ui/icons.mjs",
+      "route": "canvas-ui/icons.mjs",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-cost-health-check/assets/toolkit/ui/locations.mjs",
+      "route": "canvas-ui/locations.mjs",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-cost-health-check/assets/toolkit/ui/profiles/coreai-azure.css",
+      "route": "canvas-ui/profiles/coreai-azure.css",
+      "mime": "text/css; charset=utf-8"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-cost-health-check/assets/toolkit/ui/styles.css",
+      "route": "canvas-ui/styles.css",
+      "mime": "text/css; charset=utf-8"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-cost-health-check/assets/toolkit/ui/subscription-picker.css",
+      "route": "canvas-ui/subscription-picker.css",
+      "mime": "text/css; charset=utf-8"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-cost-health-check/assets/toolkit/ui/subscription-picker.mjs",
+      "route": "canvas-ui/subscription-picker.mjs",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-cost-health-check/assets/toolkit/ui/telemetry.mjs",
+      "route": "canvas-ui/telemetry.mjs",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-cost-health-check/assets/toolkit/ui/theme.mjs",
+      "route": "canvas-ui/theme.mjs",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-cost-health-check/assets/vega-embed.min.js",
+      "route": "assets/vega-embed.min.js",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-cost-health-check/assets/vega-lite.min.js",
+      "route": "assets/vega-lite.min.js",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "file": "com.github.copilot/extensions/azure-cost-health-check/assets/vega.min.js",
+      "route": "assets/vega.min.js",
+      "mime": "text/javascript; charset=utf-8"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "fabric-skills",
+  "version": "0.3.24+3e169af5",
+  "description": "Complete bundle: all Microsoft Skills for Fabric for developers and consumers",
+  "author": {
+    "name": "Microsoft"
+  },
+  "homepage": "https://github.com/microsoft/skills-for-fabric/tree/648d30851e7463701f879d700c2783d820deabba/plugins/fabric-skills",
+  "repository": "https://github.com/microsoft/skills-for-fabric",
+  "license": "MIT",
+  "keywords": [
+    "fabric",
+    "microsoft-fabric",
+    "medallion",
+    "data-warehouse",
+    "sqldatabase",
+    "lakehouse",
+    "analytics",
+    "kql",
+    "kusto",
+    "eventhouse",
+    "real-time-intelligence"
+  ]
+}

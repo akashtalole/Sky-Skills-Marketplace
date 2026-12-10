@@ -1,0 +1,22 @@
+{
+  "name": "powerbi-authoring",
+  "version": "0.3.24+61fbfc7e",
+  "description": "Developer skills for authoring Microsoft Power BI solutions.",
+  "author": {
+    "name": "Microsoft"
+  },
+  "homepage": "https://github.com/microsoft/skills-for-fabric/tree/648d30851e7463701f879d700c2783d820deabba/plugins/powerbi-authoring",
+  "repository": "https://github.com/microsoft/skills-for-fabric",
+  "license": "MIT",
+  "keywords": [
+    "fabric",
+    "microsoft-fabric",
+    "authoring",
+    "powerbi",
+    "semantic-model",
+    "pbip",
+    "pbir",
+    "report",
+    "developer"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "powercat-codeappscompact",
+  "version": "3.1.0-r.1+3a575412",
+  "description": "Build React/TypeScript Power Apps Code Apps by configuring bundled, accessible controls and compositions (record flows, workspaces, tables, editors, dashboards, schedules, CSV), loading only the control cards each app needs.",
+  "author": {
+    "name": "Ilya Fainberg"
+  },
+  "homepage": "https://github.com/microsoft/power-cat-skills/tree/aefc419f1cb953bf26faf9bd315f5e321e989880/plugins/powercat-codeappscompact",
+  "repository": "https://github.com/microsoft/power-cat-skills",
+  "license": "MIT",
+  "keywords": [
+    "power-platform",
+    "powercat",
+    "power-apps",
+    "code-apps",
+    "react",
+    "typescript",
+    "acceptance-testing"
+  ]
+}

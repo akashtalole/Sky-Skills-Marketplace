@@ -1,0 +1,18 @@
+{
+  "name": "awesome-copilot-azure",
+  "displayName": "Awesome Copilot: Azure",
+  "version": "1.0.0+53a16157",
+  "description": "Community Azure skills: cost optimisation, pricing, deployment preflight, Well-Architected reviews, Static Web Apps, Logic Apps, AVM Bicep updates and IaC import.",
+  "author": {
+    "name": "GitHub awesome-copilot community",
+    "url": "https://github.com/github/awesome-copilot"
+  },
+  "homepage": "https://github.com/github/awesome-copilot/tree/a79765242d31b158ce279f11a88f7eb155a52aea/skills",
+  "repository": "https://github.com/github/awesome-copilot",
+  "license": "MIT",
+  "keywords": [
+    "community",
+    "awesome-copilot",
+    "azure"
+  ]
+}

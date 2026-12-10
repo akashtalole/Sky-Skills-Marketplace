@@ -1,0 +1,20 @@
+{
+  "name": "deliverable-review-quality-gate",
+  "displayName": "Deliverable Quality Gate",
+  "version": "1.0.9+3f63502e",
+  "description": "A cited partner review packet before a deliverable goes to the client: map each assertion to the support pack, run the firm's quality-gate criteria and required-language checks, rank the findings by severity and list every release blocker.",
+  "author": {
+    "name": "Microsoft"
+  },
+  "homepage": "https://github.com/microsoft/cat-agent-skills/tree/8ae0d398403a7dc41b15773a2c93f48586297df6/submissions/deliverable-review-quality-gate",
+  "repository": "https://github.com/microsoft/cat-agent-skills",
+  "license": "MIT",
+  "keywords": [
+    "professional-services",
+    "quality-review",
+    "deliverable",
+    "qrm",
+    "evidence",
+    "release-gate"
+  ]
+}
