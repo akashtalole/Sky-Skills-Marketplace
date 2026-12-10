@@ -61,6 +61,12 @@ SCENARIO_TYPES = {
     "brownfield": ("Brownfield", "label-yellow"),
     "hybrid": ("Greenfield + brownfield", "label-blue"),
 }
+# How a scenario's solution is built: (label, icon, description).
+SCENARIO_APPROACHES = {
+    "low-code": ("Low-code", "🧩", "Makers build with Power Platform, Copilot Studio or ready-made skills."),
+    "pro-code": ("Pro-code", "💻", "Developers write the code, infrastructure and tests."),
+    "fusion": ("Fusion", "🤝", "Makers and developers build one solution together."),
+}
 INDEX_FILE = DOCS_DIR / "assets" / "data" / "search-index.json"
 PROVENANCE_FILE = ".upstream.json"
 RESERVED_PLUGIN_NAMES = {"categories"}
@@ -550,6 +556,8 @@ def load_scenarios(plugins: list[Plugin], personas: list[dict], report: Report) 
                 report.error(where, f"'{key}' is required")
         if sc.get("type") not in SCENARIO_TYPES:
             report.error(where, f"type must be one of {', '.join(SCENARIO_TYPES)}")
+        if sc.get("approach") not in SCENARIO_APPROACHES:
+            report.error(where, f"approach must be one of {', '.join(SCENARIO_APPROACHES)}")
         for key in ("goals", "prerequisites", "outcomes", "guardrails"):
             if not _strings(sc.get(key)):
                 report.error(where, f"'{key}' must be a non-empty list of strings")
@@ -590,9 +598,39 @@ def load_scenarios(plugins: list[Plugin], personas: list[dict], report: Report) 
                 plugin = by_plugin.get(plugin_name)
                 if plugin is None or not any(s.name == skill_name for s in plugin.skills):
                     report.error(pwhere, f"skill '{ref}' does not exist (use <plugin>:<skill>)")
+        folders: dict[str, set[str]] = {}
+        for phase in phases:
+            for step in phase.get("steps") or []:
+                plugin_name, _, skill_name = str(step.get("skill", "")).partition(":")
+                folders.setdefault(skill_name, set()).add(plugin_name)
+        for skill_name, owners in sorted(folders.items()):
+            if len(owners) > 1:
+                report.error(
+                    where,
+                    f"skill folders are flat when the scenario kit is installed: '{skill_name}' comes from "
+                    f"{', '.join(sorted(owners))}; use one of them",
+                )
         # Scenario pages go through Liquid; template tags in the text would break the build.
         if re.search(r"\{\{|\{%", json.dumps(sc, ensure_ascii=False)):
             report.error(where, "text must not contain Liquid tags ({{ or {%)")
+
+    # scripts/install-skills.sh reads `--approach` line by line; keep that in step with the YAML.
+    layout: dict[str, str] = {}
+    current = ""
+    for line in SCENARIOS_FILE.read_text(encoding="utf-8").splitlines():
+        m = re.match(r"^  - id: *(\S+)", line)
+        if m:
+            current = m.group(1).strip("\"'")
+            continue
+        m = re.match(r"^    approach: *(\S+)", line)
+        if m and current:
+            layout[current] = m.group(1).strip("\"'")
+    for sc in scenarios:
+        if sc.get("approach") in SCENARIO_APPROACHES and layout.get(sc.get("id")) != sc["approach"]:
+            report.error(
+                f"{_rel(SCENARIOS_FILE)} scenario '{sc.get('id')}'",
+                "write 'approach:' as a plain key at four spaces under '  - id:' so install-skills.sh --approach can read it",
+            )
 
     program = data.get("program") or []
     placed: list[str] = []
@@ -997,7 +1035,7 @@ def build_catalog_data(market: dict, plugins: list[Plugin], taxonomy: dict, repo
         ]
     for persona in personas:
         persona["scenarios"] = [
-            {k: s[k] for k in ("id", "title", "icon", "url", "summary", "type", "type_label", "industry")}
+            {k: s[k] for k in ("id", "title", "icon", "url", "summary", "type", "type_label", "approach", "approach_label", "approach_icon", "industry")}
             for s in scenarios
             if persona["id"] in s["persona_ids"]
         ]
@@ -1054,6 +1092,20 @@ def build_catalog_data(market: dict, plugins: list[Plugin], taxonomy: dict, repo
         "program": program,
         "scenario_industries": sorted({s["industry"] for s in scenarios}),
         "scenario_types": [{"id": k, "label": v[0]} for k, v in SCENARIO_TYPES.items()],
+        "scenario_approaches": [
+            {
+                "id": k,
+                "label": v[0],
+                "icon": v[1],
+                "description": v[2],
+                "scenarios": [
+                    {f: s[f] for f in ("id", "title", "icon", "url", "type_label", "industry", "step_count")}
+                    for s in scenarios
+                    if s["approach"] == k
+                ],
+            }
+            for k, v in SCENARIO_APPROACHES.items()
+        ],
         "sdlc": sdlc,
         "sdlc_json": script_json(
             dict(sdlc, marketplace=market["name"], repository=repo) if sdlc else None
@@ -1124,6 +1176,9 @@ def scenario_data(taxonomy: dict, data_plugins: list[dict], skill_desc: dict) ->
                 "type": sc["type"],
                 "type_label": SCENARIO_TYPES[sc["type"]][0],
                 "type_css": SCENARIO_TYPES[sc["type"]][1],
+                "approach": sc["approach"],
+                "approach_label": SCENARIO_APPROACHES[sc["approach"]][0],
+                "approach_icon": SCENARIO_APPROACHES[sc["approach"]][1],
                 "industry": sc["industry"],
                 "audience": sc.get("audience", ""),
                 "summary": " ".join(sc["summary"].split()),
@@ -1164,7 +1219,10 @@ def scenario_data(taxonomy: dict, data_plugins: list[dict], skill_desc: dict) ->
             "name": stage["name"],
             "description": stage["description"],
             "number": n,
-            "scenarios": [{k: by_id[r][k] for k in ("id", "title", "icon", "url", "type", "type_label")} for r in stage["scenarios"]],
+            "scenarios": [
+                {k: by_id[r][k] for k in ("id", "title", "icon", "url", "type", "type_label", "approach", "approach_label", "approach_icon")}
+                for r in stage["scenarios"]
+            ],
         }
         for n, stage in enumerate(taxonomy.get("program") or [], start=1)
     ]
@@ -1244,6 +1302,7 @@ def sdlc_data(taxonomy: dict, data_plugins: list[dict], skill_desc: dict, scenar
                 "scenario": sc["title"],
                 "scenario_id": sc["id"],
                 "icon": sc["icon"],
+                "approach": sc["approach"],
                 "phase": ph["name"],
                 "number": ph["number"],
                 "lead": ph["lead"],
@@ -1285,6 +1344,9 @@ def sdlc_data(taxonomy: dict, data_plugins: list[dict], skill_desc: dict, scenar
             "icon": sc["icon"],
             "url": sc["url"],
             "type_label": sc["type_label"],
+            "approach": sc["approach"],
+            "approach_label": sc["approach_label"],
+            "approach_icon": sc["approach_icon"],
             "business_phases": sc["business_phases"],
             "cells": {
                 life["id"]: [
@@ -1308,6 +1370,10 @@ def sdlc_data(taxonomy: dict, data_plugins: list[dict], skill_desc: dict, scenar
         for p in taxonomy["personas"]
     ]
     return {
+        "approaches": [
+            {"id": k, "label": v[0], "icon": v[1], "scenarios": sum(1 for sc in scenarios if sc["approach"] == k)}
+            for k, v in SCENARIO_APPROACHES.items()
+        ],
         "tracks": tracks,
         "stages": stages,
         "coverage": coverage,
@@ -1560,7 +1626,9 @@ def scenario_cards(items: list[dict]) -> str:
     if not items:
         return ""
     cards = "\n".join(
-        f'  <li class="card"><div class="card-meta">{html.escape(s["type_label"])} · {html.escape(s["industry"])}</div>'
+        f'  <li class="card"><div class="card-meta">{html.escape(s["type_label"])} · '
+        f'<span class="approach-tag approach-{s["approach"]}">{s["approach_icon"]} {s["approach_label"]}</span> · '
+        f'{html.escape(s["industry"])}</div>'
         f'<h3 class="card-title"><a href="{{{{ \'{s["url"]}\' | relative_url }}}}">{s["icon"]} {html.escape(s["title"])}</a></h3>'
         f'<p class="card-desc">{html.escape(s["summary"])}</p></li>'
         for s in items
@@ -1811,7 +1879,7 @@ description: {yaml_str(sc['summary'])}
 {sc['summary']}
 {{: .fs-6 .fw-300 }}
 
-<p class="scenario-badges"><span class="label {sc['type_css']}">{sc['type_label']}</span> <span class="label label-purple">{html.escape(sc['industry'])}</span> {personas}</p>
+<p class="scenario-badges"><span class="label {sc['type_css']}">{sc['type_label']}</span> <a class="approach-tag approach-{sc['approach']}" href="{{{{ '/scenarios/?approach={sc['approach']}' | relative_url }}}}" title="All {sc['approach_label'].lower()} scenarios">{sc['approach_icon']} {sc['approach_label']}</a> <span class="label label-purple">{html.escape(sc['industry'])}</span> {personas}</p>
 
 <ul class="scenario-glance">
   <li><span class="glance-num">{sc['phase_count']}</span> {plural(sc['phase_count'], 'phase')}</li>

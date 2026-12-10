@@ -12,6 +12,7 @@
 #   scripts/install-skills.sh --target repo --dest ../svc --persona devops
 #   scripts/install-skills.sh --target agents --tier first-party
 #   scripts/install-skills.sh --target claude --scenario azure-landing-zone
+#   scripts/install-skills.sh --target copilot --approach low-code
 #   scripts/install-skills.sh --target copilot --stage test --track low-code
 #   scripts/install-skills.sh --target agents --skill azure:azure-deploy
 #   scripts/install-skills.sh --dest /some/dir --skill code-review --skill adr
@@ -33,6 +34,7 @@ usage() {
   cat <<'USAGE'
 Usage: install-skills.sh [--target copilot|claude|agents|repo] [--dest DIR]
                          [--plugin NAME]... [--persona ID]... [--scenario ID]...
+                         [--approach low-code|pro-code|fusion]...
                          [--stage ID]... [--track ID]... [--tier TIER]...
                          [--skill NAME|PLUGIN:SKILL]... [--force] [--dry-run] [--list]
 
@@ -49,6 +51,9 @@ Options:
                   security, developer, lowcode, architect, data (repeatable)
   --scenario ID   Only the skills an end-to-end scenario in scenarios.yml uses, e.g.
                   azure-landing-zone, helpdesk-agent (repeatable)
+  --approach ID   The skills of every scenario built this way: low-code, pro-code
+                  or fusion (repeatable). A skill name two plugins share is installed
+                  once; use --scenario for one scenario's complete kit
   --stage ID      Only the skills sdlc.yml maps to this app lifecycle stage: plan,
                   design, build, test, secure, release, operate, optimise, or all
                   (repeatable; combine with --track)
@@ -65,7 +70,7 @@ USAGE
 }
 
 target="" dest="" force=0 dry_run=0 list=0
-plugins=() personas=() scenarios=() stages=() tracks=() tiers=() skills=()
+plugins=() personas=() scenarios=() approaches=() stages=() tracks=() tiers=() skills=()
 skill_refs=()       # PLUGIN:SKILL values given to --skill
 pairs=" "           # "plugin:skill" pairs to install, space-delimited
 
@@ -76,6 +81,7 @@ while [[ $# -gt 0 ]]; do
     --plugin) plugins+=("${2:?--plugin needs a value}"); shift 2 ;;
     --persona) personas+=("${2:?--persona needs a value}"); shift 2 ;;
     --scenario) scenarios+=("${2:?--scenario needs a value}"); shift 2 ;;
+    --approach) approaches+=("${2:?--approach needs a value}"); shift 2 ;;
     --stage) stages+=("${2:?--stage needs a value}"); shift 2 ;;
     --track) tracks+=("${2:?--track needs a value}"); shift 2 ;;
     --tier) tiers+=("${2:?--tier needs a value}"); shift 2 ;;
@@ -133,6 +139,17 @@ scenario_skills() {
     !in_scenarios { next }
     /^  - id: / { id = $3; gsub(/["'\'']/, "", id); next }
     id == want && /^ +skill: / { ref = $2; gsub(/["'\'']/, "", ref); print ref }
+  ' "$SCENARIOS"
+}
+
+# Scenario ids in scenarios.yml built with one approach (low-code, pro-code or fusion).
+approach_scenarios() {
+  awk -v want="$1" '
+    /^scenarios:/ { in_scenarios = 1; next }
+    in_scenarios && /^[^ #]/ { in_scenarios = 0 }
+    !in_scenarios { next }
+    /^  - id: / { id = $3; gsub(/["'\'']/, "", id); next }
+    /^    approach: / { a = $2; gsub(/["'\'']/, "", a); if (a == want) print id }
   ' "$SCENARIOS"
 }
 
@@ -194,6 +211,12 @@ for id in ${personas[@]+"${personas[@]}"}; do
   members="$(persona_plugins "$id")"
   [[ -n "$members" ]] || { echo "No such persona: $id (see catalog.yml)" >&2; exit 1; }
   while read -r p; do plugins+=("$p"); done <<< "$members"
+done
+for a in ${approaches[@]+"${approaches[@]}"}; do
+  contains "$a" low-code pro-code fusion || { echo "Unknown approach: $a (use low-code, pro-code or fusion)" >&2; exit 2; }
+  ids="$(approach_scenarios "$a")"
+  [[ -n "$ids" ]] || { echo "No scenario in scenarios.yml uses the $a approach" >&2; exit 1; }
+  while read -r id; do scenarios+=("$id"); done <<< "$ids"
 done
 for id in ${scenarios[@]+"${scenarios[@]}"}; do
   refs="$(scenario_skills "$id")"

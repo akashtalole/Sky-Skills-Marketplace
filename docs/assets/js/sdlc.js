@@ -18,11 +18,14 @@
   stages.forEach(function (s) { stageById[s.id] = s; });
   var trackById = {};
   tracks.forEach(function (t) { trackById[t.id] = t; });
+  var approaches = data.approaches || [];
+  var approachById = {};
+  approaches.forEach(function (a) { approachById[a.id] = a; });
 
   var KIT_KEY = "sky-sdlc-kit";
   var CHECK_KEY = "sky-sdlc-checklist";
 
-  var state = { stage: stages[0].id, track: "all", kit: [], cell: {} };
+  var state = { stage: stages[0].id, track: "all", approach: "", kit: [], cell: {} };
 
   // ---------------------------------------------------------------- helpers
   function esc(text) {
@@ -83,6 +86,8 @@
     var t = params.get("track");
     if (s && stageById[s]) state.stage = s;
     if (t && (t === "all" || trackById[t])) state.track = t;
+    var a = params.get("approach");
+    if (a && approachById[a]) state.approach = a;
     var known = {};
     stages.forEach(function (st) { st.skills.forEach(function (k) { known[k.ref] = true; }); });
     var kit = params.get("kit");
@@ -94,6 +99,7 @@
     var params = new URLSearchParams(window.location.search);
     params.set("stage", state.stage);
     if (state.track === "all") params.delete("track"); else params.set("track", state.track);
+    if (state.approach) params.set("approach", state.approach); else params.delete("approach");
     params.delete("kit");
     var query = params.toString();
     history.replaceState(null, "", window.location.pathname + (query ? "?" + query : "") + window.location.hash);
@@ -333,7 +339,8 @@
         esc(shortName(s.name)) + "</span></button></th>";
     }).join("") + (opts.extra ? '<th scope="col" class="matrix-extra">' + esc(opts.extra.label) + "</th>" : "") + "</tr>";
     var body = opts.rows.map(function (row, ri) {
-      return "<tr><th scope=\"row\"><a href=\"" + esc(url(row.url)) + "\"><span aria-hidden=\"true\">" + row.icon + "</span> " + esc(row.title) + "</a></th>" +
+      return "<tr><th scope=\"row\"><a href=\"" + esc(url(row.url)) + "\"><span aria-hidden=\"true\">" + row.icon + "</span> " + esc(row.title) + "</a>" +
+        (opts.tag ? opts.tag(row) : "") + "</th>" +
         stages.map(function (s) {
           var v = opts.value(row, s);
           var sel = state.cell[key] && state.cell[key].row === ri && state.cell[key].stage === s.id;
@@ -386,11 +393,48 @@
   }
   var coverageEl = document.getElementById("sdlc-coverage");
   var leadsEl = document.getElementById("sdlc-leads");
+  var approachEl = document.getElementById("sdlc-approach");
   function steps(cells) { var n = 0; cells.forEach(function (c) { n += c.steps; }); return n; }
+  function inApproach(item) { return !state.approach || item.approach === state.approach; }
+  function ledPhases(row, s) { return (row.cells[s.id] || []).filter(inApproach); }
+
+  // Build-approach filter for both heatmaps.
+  function renderApproach() {
+    if (!approachEl || !approaches.length) return;
+    var total = data.coverage.length;
+    approachEl.innerHTML = '<span class="sdlc-approach-label">Approach</span>' +
+      '<button type="button" class="sdlc-track-btn' + (state.approach ? "" : " is-active") + '" data-approach="" aria-pressed="' + !state.approach +
+      '">All scenarios <span class="sdlc-track-count">' + total + "</span></button>" +
+      approaches.map(function (a) {
+        var on = state.approach === a.id;
+        return '<button type="button" class="sdlc-track-btn approach-btn approach-' + a.id + (on ? " is-active" : "") + '" data-approach="' + a.id +
+          '" aria-pressed="' + on + '"><span aria-hidden="true">' + a.icon + "</span> " + esc(a.label) +
+          ' <span class="sdlc-track-count">' + a.scenarios + "</span></button>";
+      }).join("");
+  }
+  if (approachEl) {
+    approachEl.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-approach]");
+      if (!btn) return;
+      var value = btn.getAttribute("data-approach");
+      state.approach = state.approach === value ? "" : value;
+      state.cell = {};
+      renderApproach();
+      renderMatrices();
+      writeUrl();
+      var again = approachEl.querySelector('[data-approach="' + state.approach + '"]');
+      if (again) again.focus({ preventScroll: true });
+    });
+  }
+
   function renderMatrices() {
     matrix(coverageEl, "coverage", {
       corner: "Scenario",
-      rows: data.coverage,
+      rows: data.coverage.filter(inApproach),
+      tag: function (row) {
+        return row.approach ? ' <span class="approach-dot approach-' + esc(row.approach) + '" title="' + esc(row.approach_label) + '">' +
+          esc(row.approach_label) + "</span>" : "";
+      },
       value: function (row, s) { return steps(row.cells[s.id] || []); },
       describe: function (row, s) {
         var cells = row.cells[s.id] || [];
@@ -407,10 +451,10 @@
     matrix(leadsEl, "leads", {
       corner: "Persona",
       rows: data.leads,
-      value: function (row, s) { return (row.cells[s.id] || []).length; },
-      describe: function (row, s) { return "leads " + plural((row.cells[s.id] || []).length, "phase"); },
+      value: function (row, s) { return ledPhases(row, s).length; },
+      describe: function (row, s) { return "leads " + plural(ledPhases(row, s).length, "phase"); },
       items: function (row, s) {
-        return (row.cells[s.id] || []).map(function (p) {
+        return ledPhases(row, s).map(function (p) {
           return { url: p.url, label: p.icon + " " + p.scenario + " › " + p.phase, note: plural(p.steps, "step") };
         });
       }
@@ -542,6 +586,7 @@
   // ------------------------------------------------------------------ boot
   function renderAll() {
     renderTracks();
+    renderApproach();
     renderWheel();
     renderPanel();
     renderMatrices();

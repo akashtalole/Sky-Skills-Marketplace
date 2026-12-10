@@ -42,12 +42,40 @@ modernise, build and run. Industry scenarios can start at any time once the guar
     <p class="program-desc">{{ stage.description }}</p>
     <ul class="program-items">
     {% for s in stage.scenarios %}
-      <li><a href="{{ s.url | relative_url }}"><span aria-hidden="true">{{ s.icon }}</span> {{ s.title }}</a></li>
+      <li><a href="{{ s.url | relative_url }}"><span aria-hidden="true">{{ s.icon }}</span> {{ s.title }}</a> <span class="approach-dot approach-{{ s.approach }}" title="{{ s.approach_label }}">{{ s.approach_label }}</span></li>
     {% endfor %}
     </ul>
   </li>
 {% endfor %}
 </ol>
+
+## Low-code, pro-code or fusion
+
+Every scenario says how its solution is built. Low-code scenarios are led by makers with Power Platform, Copilot
+Studio or ready-made skills; pro-code scenarios by developers writing code and infrastructure; fusion scenarios put
+makers and developers on one solution. Select an approach to filter the scenarios below.
+
+<div class="approach-split" role="group" aria-label="Scenarios by build approach">
+{% for a in catalog.scenario_approaches %}{% if a.scenarios.size > 0 %}
+  <button type="button" class="approach-seg approach-{{ a.id }}" data-approach-pick="{{ a.id }}" style="flex-grow: {{ a.scenarios.size }}" aria-pressed="false">
+    <span class="approach-seg-label">{{ a.icon }} {{ a.label }}</span> <span class="approach-seg-count">{{ a.scenarios.size }}</span>
+  </button>
+{% endif %}{% endfor %}
+</div>
+
+<div class="approach-columns">
+{% for a in catalog.scenario_approaches %}
+  <section class="approach-col approach-{{ a.id }}" aria-labelledby="approach-{{ a.id }}">
+    <h3 id="approach-{{ a.id }}"><button type="button" class="approach-pick" data-approach-pick="{{ a.id }}" aria-pressed="false">{{ a.icon }} {{ a.label }} <span class="approach-count">{{ a.scenarios.size }}</span></button></h3>
+    <p class="approach-desc">{{ a.description }}</p>
+    <ul class="approach-list">
+    {% for s in a.scenarios %}
+      <li><a href="{{ s.url | relative_url }}"><span aria-hidden="true">{{ s.icon }}</span> {{ s.title }}</a> <span class="approach-meta">{{ s.type_label }} · {{ s.industry }} · {{ s.step_count }} steps</span></li>
+    {% endfor %}
+    </ul>
+  </section>
+{% endfor %}
+</div>
 
 ## Find a scenario
 
@@ -67,6 +95,12 @@ modernise, build and run. Industry scenarios can start at any time once the guar
       {% for t in catalog.scenario_types %}<option value="{{ t.id }}">{{ t.label }}</option>{% endfor %}
     </select>
   </label>
+  <label class="catalog-filter">Approach
+    <select id="scenario-approach" class="catalog-select">
+      <option value="">Low-code, pro-code and fusion</option>
+      {% for a in catalog.scenario_approaches %}<option value="{{ a.id }}">{{ a.label }}</option>{% endfor %}
+    </select>
+  </label>
   <label class="catalog-filter">Industry
     <select id="scenario-industry" class="catalog-select">
       <option value="">All industries</option>
@@ -78,9 +112,9 @@ modernise, build and run. Industry scenarios can start at any time once the guar
 
 <ul class="card-grid scenario-grid" id="scenario-grid">
 {% for s in catalog.scenarios %}
-  {%- capture search -%}{{ s.title }} {{ s.summary }} {{ s.industry }} {{ s.type_label }}{% for p in s.phases %} {{ p.name }}{% for st in p.steps %} {{ st.skill }} {{ st.plugin }}{% endfor %}{% endfor %}{%- endcapture -%}
-  <li class="card scenario-card" data-personas="{{ s.persona_ids | join: ' ' }}" data-type="{{ s.type }}" data-industry="{{ s.industry }}" data-search="{{ search | downcase | escape }}">
-    <div class="card-meta"><span class="label {{ s.type_css }}">{{ s.type_label }}</span> {{ s.industry }}</div>
+  {%- capture search -%}{{ s.title }} {{ s.summary }} {{ s.industry }} {{ s.type_label }} {{ s.approach_label }}{% for p in s.phases %} {{ p.name }}{% for st in p.steps %} {{ st.skill }} {{ st.plugin }}{% endfor %}{% endfor %}{%- endcapture -%}
+  <li class="card scenario-card" data-personas="{{ s.persona_ids | join: ' ' }}" data-type="{{ s.type }}" data-approach="{{ s.approach }}" data-industry="{{ s.industry }}" data-search="{{ search | downcase | escape }}">
+    <div class="card-meta"><span class="label {{ s.type_css }}">{{ s.type_label }}</span> <span class="approach-tag approach-{{ s.approach }}">{{ s.approach_icon }} {{ s.approach_label }}</span> {{ s.industry }}</div>
     <h3 class="card-title"><a href="{{ s.url | relative_url }}"><span aria-hidden="true">{{ s.icon }}</span> {{ s.title }}</a></h3>
     <p class="card-desc">{{ s.summary }}</p>
     <div class="card-tags">{% for p in s.personas %}<span class="tag">{{ p.title }}</span>{% endfor %}</div>
@@ -92,10 +126,10 @@ modernise, build and run. Industry scenarios can start at any time once the guar
 
 ## All scenarios at a glance
 
-| Scenario | Type | Industry | Personas | Steps |
-|:--|:--|:--|:--|--:|
+| Scenario | Type | Approach | Industry | Personas | Steps |
+|:--|:--|:--|:--|:--|--:|
 {% for s in catalog.scenarios -%}
-| [{{ s.title }}]({{ s.url | relative_url }}) | {{ s.type_label }} | {{ s.industry }} | {% for p in s.personas %}{{ p.title }}{% unless forloop.last %}, {% endunless %}{% endfor %} | {{ s.step_count }} |
+| [{{ s.title }}]({{ s.url | relative_url }}) | {{ s.type_label }} | {{ s.approach_icon }} {{ s.approach_label }} | {{ s.industry }} | {% for p in s.personas %}{{ p.title }}{% unless forloop.last %}, {% endunless %}{% endfor %} | {{ s.step_count }} |
 {% endfor %}
 
 ## How to use a scenario

@@ -84,13 +84,15 @@ deployments onto governed pipelines, close identity gaps and plan the modernizat
 {{ catalog.stats.scenarios }} scenarios walk through a whole enterprise programme, from landing zone to industry
 agents. Every step names the skill, what to ask and the gate to pass, across {{ catalog.stats.scenario_steps }} guided steps.
 
+<p class="approach-links">Built with{% for a in catalog.scenario_approaches %}{% if forloop.last %} and{% elsif forloop.first == false %},{% endif %} <a class="approach-tag approach-{{ a.id }}" href="{{ '/scenarios/' | relative_url }}?approach={{ a.id }}">{{ a.icon }} {{ a.scenarios.size }} {{ a.label | downcase }}</a>{% endfor %} scenarios.</p>
+
 <ol class="program">
 {% for stage in catalog.program %}
   <li class="program-stage">
     <div class="program-head"><span class="program-num">{{ stage.number }}</span><span class="program-name">{{ stage.name }}</span></div>
     <ul class="program-items">
     {% for s in stage.scenarios %}
-      <li><a href="{{ s.url | relative_url }}"><span aria-hidden="true">{{ s.icon }}</span> {{ s.title }}</a></li>
+      <li><a href="{{ s.url | relative_url }}"><span aria-hidden="true">{{ s.icon }}</span> {{ s.title }}</a> <span class="approach-dot approach-{{ s.approach }}" title="{{ s.approach_label }}">{{ s.approach_label }}</span></li>
     {% endfor %}
     </ul>
   </li>

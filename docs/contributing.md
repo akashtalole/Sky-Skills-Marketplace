@@ -175,7 +175,15 @@ make serve    # http://127.0.0.1:4000/Sky-Skills-Marketplace/
 
 [Scenarios]({{ '/scenarios/' | relative_url }}) live in
 [`scenarios.yml`](https://github.com/{{ site.data.catalog.repository | default: "akashtalole/Sky-Skills-Marketplace" }}/blob/main/scenarios.yml).
-Each one has a situation, goals, prerequisites, phases and the measures and guardrails that close it. Inside a phase:
+Each one has a situation, goals, prerequisites, phases and the measures and guardrails that close it. At the top:
+
+- `type` is `greenfield`, `brownfield` or `hybrid`.
+- `approach` is how the solution is built: `low-code` (makers with Power Platform, Copilot Studio or ready-made
+  skills), `pro-code` (developers writing code and infrastructure) or `fusion` (makers and developers on one
+  solution). It drives the approach filter on the scenarios page and `install-skills.sh --approach`, which reads it
+  line by line, so write it as a plain `approach: low-code` line under the scenario's `id`.
+
+Inside a phase:
 
 - `lead` is a persona id from `catalog.yml` (linked on the page) or a business role such as `Compliance analyst`.
 - `stage` is the [app lifecycle]({{ '/sdlc/' | relative_url }}) stage the phase sits in, such as `design` or `release`.
@@ -185,7 +193,8 @@ Each one has a situation, goals, prerequisites, phases and the measures and guar
 - `gate` is the evidence that has to exist before the next phase starts.
 
 Add the scenario to one `program` stage, then run `make validate`. Validation fails if a skill, persona, MCP plugin
-or related scenario doesn't exist, so a renamed upstream skill is caught in the weekly sync pull request rather than
+or related scenario doesn't exist, or if two of the scenario's skills share a folder name and so can't be installed
+together, so a renamed upstream skill is caught in the weekly sync pull request rather than
 on the live site. Keep outcomes as measures to track, not claimed results, and use made-up organisations.
 
 ## Map skills to the lifecycle

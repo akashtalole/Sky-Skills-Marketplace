@@ -43,7 +43,9 @@ many skills the stage has for the chosen track.</p>
 <h2 id="coverage">Where the work happens</h2>
 
 <p>Each scenario phase sits in one stage. Select a cell to list its phases, or a column heading to open that stage
-in the explorer.</p>
+in the explorer. Filter by build approach to compare where low-code and pro-code work spends its effort.</p>
+
+<div class="sdlc-approach" id="sdlc-approach" role="group" aria-label="Filter the heatmaps by build approach"></div>
 
 <h3 id="coverage-scenarios">Scenarios by stage</h3>
 <p class="matrix-legend">Numbers are guided steps; darker cells have more. Phases done by business users, such as

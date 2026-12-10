@@ -44,6 +44,7 @@ git clone https://github.com/akashtalole/Sky-Skills-Marketplace.git
 cd Sky-Skills-Marketplace
 ./scripts/install-skills.sh --target copilot --persona devops            # one persona kit
 ./scripts/install-skills.sh --target claude --scenario azure-landing-zone # one scenario's skills
+./scripts/install-skills.sh --target claude --approach low-code            # every low-code scenario's skills
 ./scripts/install-skills.sh --target copilot --stage test --track low-code  # one lifecycle stage of one app track
 ./scripts/install-skills.sh --target repo --dest ../svc --tier first-party  # ../svc/.github/skills
 ```
@@ -72,14 +73,20 @@ programmes phase by phase: who leads, the skill for each step, an example prompt
 before the next phase. They are defined in [`scenarios.yml`](scenarios.yml), and validation fails if any step
 points at a skill that doesn't exist.
 
+Each scenario is tagged with how it is built: 🧩 **low-code** (makers with Power Platform, Copilot Studio or
+ready-made skills), 💻 **pro-code** (developers writing code and infrastructure) or 🤝 **fusion** (both on one
+solution). Filter by approach on the scenarios page, or install every skill of one approach with
+`install-skills.sh --approach low-code`.
+
 | Stage | Scenarios |
 |---|---|
-| Foundation | Azure landing zone and platform pipeline · Bring a click-ops estate under Terraform · Azure DevOps to GitHub Enterprise |
-| Secure delivery | Secure SDLC for a regulated team · New customer API from idea to production |
-| Modernise | Legacy .NET onto Azure · Retire InfoPath, Access and Nintex forms · Business Central quality gate |
-| Build with low-code, data and AI | Fusion-team inspection app · Microsoft Fabric analytics · Copilot Studio help-desk agent · Agent 365 AI teammate |
-| Run and optimise | Incident to blameless postmortem · Cut Azure spend without cutting reliability |
-| Industry outcomes | Regulatory change, policy gaps and KYC in a bank · Prior authorisation and denial appeals · Plant maintenance, quality and supply |
+| Foundation | 💻 Azure landing zone and platform pipeline · 💻 Bring a click-ops estate under Terraform · 💻 Azure DevOps to GitHub Enterprise · 🧩 Govern citizen development across the tenant |
+| Secure delivery | 💻 Secure SDLC for a regulated team · 💻 New customer API from idea to production |
+| Modernise | 💻 Legacy .NET onto Azure · 💻 Java Struts to Spring Boot on Azure · 💻 Oracle to Azure Database for PostgreSQL · 🧩 Retire InfoPath, Access and Nintex forms · 💻 Business Central quality gate |
+| Build with low-code | 🤝 Fusion-team inspection app · 🧩 Citizen permit portal on Power Pages · 🧩 Supplier onboarding model-driven app · 🧩 Invoice bottleneck with process mining · 🧩 Copilot Studio help-desk agent · 🧩 Customer service agent for orders and returns · 🤝 Time and expense code app · 🤝 Offline mobile app for field crews |
+| Build with pro-code, data and AI | 💻 Microsoft Fabric analytics · 💻 Agent 365 AI teammate · 💻 Grounded assistant on Foundry and AI Search · 💻 Event-driven orders with Functions and Service Bus · 💻 Declarative agent with an API plugin for Microsoft 365 Copilot |
+| Run and optimise | 💻 Incident to blameless postmortem · 💻 Cut Azure spend without cutting reliability |
+| Industry outcomes | 🧩 Regulatory change, policy gaps and KYC in a bank · 🧩 Prior authorisation and denial appeals · 🧩 Plant maintenance, quality and supply |
 
 ## App lifecycle
 

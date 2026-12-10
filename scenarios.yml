@@ -8,22 +8,29 @@
 # lead is a persona and left out for business-role phases, which use the app
 # rather than build it.
 #
+# `type` is greenfield, brownfield or hybrid. `approach` is how the solution is built:
+# low-code (makers, Power Platform, Copilot Studio or ready-made skills), pro-code (developers
+# writing code and infrastructure) or fusion (makers and developers on one solution).
+#
 # Scenarios are reference designs, not case studies: outcomes are the measures
 # to track, not results anyone has reported.
 
 program:
   - name: Foundation
-    description: Land the platform and move engineering onto governed tooling.
-    scenarios: [azure-landing-zone, terraform-brownfield-estate, ado-to-github-migration]
+    description: Land the platform, move engineering onto governed tooling and give makers a governed tenant.
+    scenarios: [azure-landing-zone, terraform-brownfield-estate, ado-to-github-migration, power-platform-coe-governance]
   - name: Secure delivery
     description: Make secure, evidenced delivery the default path for every team.
     scenarios: [secure-sdlc-regulated, greenfield-api-service]
   - name: Modernise
-    description: Move legacy applications and forms without stopping the business.
-    scenarios: [dotnet-app-modernization, forms-modernization, business-central-quality]
-  - name: Build with low-code, data and AI
-    description: Fusion teams, one data platform and agents with their own guardrails.
-    scenarios: [fusion-inspection-app, fabric-analytics-platform, helpdesk-agent, ai-teammate-agent365]
+    description: Move legacy applications, databases and forms without stopping the business.
+    scenarios: [dotnet-app-modernization, java-struts-to-spring-azure, oracle-to-postgresql, forms-modernization, business-central-quality]
+  - name: Build with low-code
+    description: Makers and fusion teams ship portals, apps, automation and agents inside the guardrails.
+    scenarios: [fusion-inspection-app, citizen-permit-portal, supplier-onboarding-app, ap-process-mining, helpdesk-agent, customer-service-agent, project-expense-code-app, field-crew-mobile-app]
+  - name: Build with pro-code, data and AI
+    description: Developers build services, data platforms and AI agents with evaluation and identity built in.
+    scenarios: [fabric-analytics-platform, ai-teammate-agent365, rag-assistant-foundry, event-driven-integration, m365-copilot-agent-plugin]
   - name: Run and optimise
     description: Operate reliably, learn from incidents and keep spend explained.
     scenarios: [incident-to-postmortem, finops-azure-spend]
@@ -37,6 +44,7 @@ scenarios:
     title: Azure landing zone and platform pipeline from day zero
     icon: "🏗️"
     type: greenfield
+    approach: pro-code
     industry: Cross-industry
     personas: [architect, devops, security]
     summary: >-
@@ -220,6 +228,7 @@ scenarios:
     title: Bring a click-ops Azure estate under Terraform
     icon: "🔁"
     type: brownfield
+    approach: pro-code
     industry: Cross-industry
     personas: [devops, architect, security]
     summary: >-
@@ -360,6 +369,7 @@ scenarios:
     title: Move engineering from Azure DevOps to GitHub Enterprise
     icon: "🚚"
     type: brownfield
+    approach: pro-code
     industry: Cross-industry
     personas: [devops, developer, security]
     summary: >-
@@ -470,11 +480,157 @@ scenarios:
       - Secrets are replaced with OIDC trust or environment secrets, never copied in bulk.
     related: [secure-sdlc-regulated, azure-landing-zone]
 
+  - id: power-platform-coe-governance
+    title: Govern citizen development across the tenant
+    icon: "🏛️"
+    type: brownfield
+    approach: low-code
+    industry: Cross-industry
+    personas: [architect, security, lowcode]
+    summary: >-
+      A platform team takes over a tenant with thousands of unmanaged apps, flows and agents, sets an
+      environment strategy with data policies and managed environments, and gives makers a supported path
+      instead of a ban.
+    situation: >-
+      Power Platform has been open to everyone for four years. The default environment holds 2,300 flows,
+      900 apps and a growing number of Copilot Studio agents, a third of them owned by people who have
+      left, and nobody can say which ones touch customer data. Unmanaged developer environments are being
+      retired, and the CISO wants personal connectors blocked by the end of the quarter without breaking
+      the flows the business depends on.
+    goals:
+      - An inventory of every app, flow and agent with an owner, its connectors and its business value.
+      - An environment strategy with personal, shared development, test and production environments.
+      - Data policies that block personal and unapproved connectors without surprising owners of important flows.
+      - Orphaned and unused resources reassigned or retired, with their owners told first.
+    prerequisites:
+      - Power Platform administrator rights and the tenant inventory export.
+      - Agreement from the CISO and the business on which connectors count as business data.
+      - A Teams channel or community site where makers can get help.
+    mcp: [power-automate]
+    phases:
+      - name: Take stock
+        stage: plan
+        lead: architect
+        goal: Know what exists, who owns it and what it connects to before any policy changes.
+        steps:
+          - title: Inventory flows
+            skill: power-automate:manage-flows
+            prompt: >-
+              Produce an inventory report of every cloud flow in the default and shared environments with
+              owner, last run, runs in the last 90 days, connectors used and whether the owner is still active.
+            output: A flow inventory with orphaned and unused flows flagged.
+          - title: Inventory agents
+            skill: cat-agent-skills-community:copilot-studio-agent-inventory-audit
+            prompt: >-
+              Audit this Copilot Studio agent inventory export: agents without an owner, agents shared with
+              the whole organisation, agents with no authentication, and agents nobody used last month.
+            output: An agent audit with the riskiest agents first.
+          - title: Report on developer environments
+            skill: powercat-governance:dev-environment-deprecation-report
+            prompt: >-
+              Build the developer environments deprecation report for our tenant: days left, environments at
+              risk, their owners and what they contain.
+            output: An HTML report the platform team can send to owners.
+        gate: Every flow, app and agent that ran last month has a known, active owner.
+      - name: Design the environment strategy
+        stage: design
+        lead: architect
+        goal: Agree environments, data policies and the support model as decisions the business has seen.
+        steps:
+          - title: Draft the governance model
+            skill: low-code-fusion:power-platform-governance
+            prompt: >-
+              Propose an environment strategy, managed environment settings, DLP policies by environment group
+              and maker support tiers for a 12,000-person company with three business units.
+            output: A governance model with policy tables and a rollout order.
+          - title: Route new makers
+            skill: power-automate:route-environments
+            prompt: >-
+              Show where new makers land today and what to change so they get a personal developer environment
+              instead of the default one.
+            output: The current routing status and the setting to change.
+          - title: Record the decisions
+            skill: architecture-docs:adr
+            prompt: >-
+              Write ADRs for environment routing, the business connector list, and the rule that team solutions
+              reach production only as managed solutions through a pipeline.
+            output: ADRs the architecture board can approve.
+        gate: The CISO and the business unit leads sign the connector classification.
+      - name: Apply the guardrails
+        stage: secure
+        lead: security
+        goal: Turn the policies on in stages so no important flow breaks without warning.
+        steps:
+          - title: Stage the data policies
+            skill: low-code-fusion:power-platform-governance
+            prompt: >-
+              Using the flow inventory, list the flows the new DLP policy would suspend, group them by owner
+              and business impact, and draft a two-stage enforcement plan with dates.
+            output: An impact list by owner and a dated enforcement plan.
+          - title: Tighten Dataverse access
+            skill: dataverse:dv-security
+            prompt: >-
+              Review security roles and application users in the shared production environments and remove
+              System Administrator from everyone who does not run the platform.
+            output: Role changes and a short access report.
+        gate: Owners of affected flows were told two weeks before enforcement, and no critical flow was suspended.
+      - name: Support the makers
+        stage: operate
+        lead: lowcode
+        goal: Make the governed path the easy one, with help when something fails.
+        steps:
+          - title: Diagnose failing flows
+            skill: power-automate:diagnose-flow
+            prompt: >-
+              Diagnose the failed runs of the invoice approval flow in the Finance production environment and
+              tell the owner what to change.
+            output: The root cause and a fix the maker can apply.
+          - title: Review slow apps
+            skill: powercat-canvas-apps:analyze-canvas-performance
+            prompt: Audit the Field Visits canvas app for delegation warnings, heavy OnStart logic and slow screens.
+            output: Performance findings with the formula changes to make.
+          - title: Explain the new rules
+            skill: sharepoint-skills:change-communication-pack
+            prompt: >-
+              Write the communication pack for makers: what changes on which date, how to request a team
+              environment, and where to get help.
+            output: An announcement, an FAQ and a quick guide for makers.
+        gate: The maker community site is live and the help channel has a named owner.
+      - name: Clean up and keep it clean
+        stage: optimise
+        lead: architect
+        goal: Retire what nobody uses and review the estate every month.
+        steps:
+          - title: Retire orphaned flows
+            skill: power-automate:manage-flows
+            prompt: >-
+              For flows with no active owner and no runs in 90 days, turn them off, export a backup and list
+              them for deletion after 30 days.
+            output: Batch changes and a deletion list with backups.
+          - title: Reclaim Dataverse storage
+            skill: dataverse:dv-admin
+            prompt: >-
+              Set audit log retention and bulk-delete completed system jobs older than 60 days in the shared
+              environments.
+            output: Retention settings and the storage reclaimed.
+        gate: The monthly estate report shows an owner for every active resource.
+    outcomes:
+      - Share of active flows, apps and agents with an active owner.
+      - Flows and apps in the default environment, month by month.
+      - Critical flows broken by a policy change (aim for none).
+      - Time for a maker to get a team environment.
+    guardrails:
+      - Business and non-business connectors never mix in one environment.
+      - Production team solutions arrive as managed solutions through a pipeline.
+      - Nothing is deleted without a backup and a notice to its owner.
+    related: [forms-modernization, fusion-inspection-app, helpdesk-agent]
+
   # ------------------------------------------------------------- Secure delivery
   - id: secure-sdlc-regulated
     title: Secure software delivery for a regulated product team
     icon: "🛡️"
     type: hybrid
+    approach: pro-code
     industry: Financial services
     personas: [security, developer, devops]
     summary: >-
@@ -612,6 +768,7 @@ scenarios:
     title: New customer API from idea to production
     icon: "✨"
     type: greenfield
+    approach: pro-code
     industry: Retail
     personas: [developer, architect, devops, security]
     summary: >-
@@ -742,6 +899,7 @@ scenarios:
     title: Modernise a legacy .NET application onto Azure
     icon: "🚀"
     type: brownfield
+    approach: pro-code
     industry: Financial services
     personas: [developer, architect, devops]
     summary: >-
@@ -866,6 +1024,7 @@ scenarios:
     title: Retire InfoPath, Access and Nintex forms
     icon: "📋"
     type: brownfield
+    approach: low-code
     industry: Public sector
     personas: [lowcode, architect]
     summary: >-
@@ -987,6 +1146,7 @@ scenarios:
     title: Quality gate for Business Central extensions
     icon: "🧾"
     type: brownfield
+    approach: pro-code
     industry: Professional services
     personas: [developer, devops]
     summary: >-
@@ -1078,11 +1238,301 @@ scenarios:
       - Customer data from production tenants never goes into prompts.
     related: [dotnet-app-modernization, secure-sdlc-regulated]
 
-  # ------------------------------------------------- Build with low-code, data and AI
+  - id: java-struts-to-spring-azure
+    title: Move a Java Struts application to Spring Boot on Azure
+    icon: "☕"
+    type: brownfield
+    approach: pro-code
+    industry: Insurance
+    personas: [developer, architect, security, devops]
+    summary: >-
+      A team rewrites a fifteen-year-old Struts claims application onto Spring Boot, behind a frozen
+      test baseline, clears its known vulnerabilities and runs it on Azure with telemetry from day one.
+    situation: >-
+      The claims-handling application is Struts 2 on Java 8, running on two on-premises application
+      servers whose support ends next year. Struts has had serious vulnerabilities, the audit committee
+      wants them closed, and only one of the original developers is still with the company. The business
+      cannot accept a big-bang cutover during the renewal season.
+    goals:
+      - Struts replaced by Spring Boot 3 on a supported JDK, with the same behaviour for claim handlers.
+      - Known CVEs in dependencies and common weakness patterns in the code fixed.
+      - The application running on Azure from a pipeline, with health probes and telemetry.
+      - Cutover one claim type at a time, with the old system available until each slice is proven.
+    prerequisites:
+      - The source code, build files and a copy of production-like data with personal data masked.
+      - An Azure landing zone subscription for the application.
+      - Claim handlers available to confirm behaviour on the critical journeys.
+    mcp: [github-copilot-modernization, azure]
+    phases:
+      - name: Understand the application
+        stage: plan
+        lead: architect
+        goal: Know what the application does, how it is built and what can move first.
+        steps:
+          - title: Assess the codebase
+            skill: github-copilot-modernization:assessment
+            prompt: >-
+              Assess the claims repository: frameworks, Java version, Struts actions, dependencies with known
+              issues, and what blocks running it on Azure.
+            output: An assessment report with blockers by severity.
+          - title: Catalogue the features
+            skill: github-copilot-modernization:feature-inventory
+            prompt: >-
+              List every user-visible feature of the claims application: Struts actions, screens, batch jobs
+              and the rules behind them, so nothing is lost in the rewrite.
+            output: A feature inventory the claim handlers can confirm.
+          - title: Map the architecture
+            skill: github-copilot-modernization:analyzing-architecture
+            prompt: >-
+              Describe the current architecture and the target on Spring Boot and Azure Container Apps, and
+              propose the order of the slices by claim type.
+            output: Current and target architecture with a slice plan.
+        gate: Claim handlers confirm the feature inventory and the first slice is agreed.
+      - name: Freeze the behaviour
+        stage: test
+        lead: developer
+        goal: Capture how the application behaves today so the rewrite can be checked against it.
+        steps:
+          - title: Create the test baseline
+            skill: github-copilot-modernization:create-test-baseline
+            prompt: >-
+              Create a test baseline for the motor claims journey: first notice of loss, assessment, payment
+              and rejection, using recorded requests and expected responses.
+            output: A frozen baseline specification and tests.
+          - title: Add integration tests
+            skill: awesome-copilot-java:java-testcontainers
+            prompt: >-
+              Write integration tests for the claims repository layer against a PostgreSQL Testcontainer
+              with the masked data set.
+            output: Integration tests that run in the pipeline.
+        gate: The baseline passes against the current application.
+      - name: Rewrite on Spring Boot
+        stage: build
+        lead: developer
+        goal: Move each slice from Struts to Spring Boot without changing what users see.
+        steps:
+          - title: Convert Struts to Spring MVC
+            skill: github-copilot-modernization:struts-to-spring
+            prompt: >-
+              Convert the motor claims Struts actions, forms and interceptors to Spring Boot 3 controllers,
+              validation and filters, keeping the URLs the same.
+            output: The first slice running on Spring Boot.
+          - title: Upgrade the JDK
+            skill: awesome-copilot-java:java-upgrade
+            prompt: Upgrade the project from Java 8 to Java 21 and adopt records and the new HTTP client where they help.
+            output: The project building and running on Java 21.
+          - title: Review the Spring code
+            skill: awesome-copilot-java:java-springboot
+            prompt: >-
+              Review the new controllers and services for validation, ProblemDetail error handling,
+              transactions and configuration properties.
+            output: Review comments with code fixes.
+        gate: The baseline passes against the Spring Boot slice.
+      - name: Close the vulnerabilities
+        stage: secure
+        lead: security
+        goal: Leave no known vulnerability or common weakness behind.
+        steps:
+          - title: Remediate CVEs
+            skill: github-copilot-modernization:cve-remediation
+            prompt: Scan the Maven dependencies for known CVEs and upgrade each one to a patched version.
+            output: Dependency upgrades with the CVEs they close.
+          - title: Check for injection weaknesses
+            skill: github-copilot-modernization:cwe-injection-attacks
+            prompt: >-
+              Assess the claims code for SQL, command and cross-site scripting injection, especially the
+              search screens and report exports.
+            output: Findings with fixes.
+          - title: Configure Spring Security
+            skill: awesome-copilot-security:spring-security
+            prompt: >-
+              Configure Spring Security with Microsoft Entra ID sign-in, role-based access for handlers and
+              supervisors, CSRF protection and secure headers.
+            output: A security configuration with tests.
+        gate: No critical or high CVE remains and the security tests pass.
+      - name: Release on Azure
+        stage: release
+        lead: devops
+        goal: Deploy each slice from the pipeline and prove it against the baseline.
+        steps:
+          - title: Prepare the deployment
+            skill: azure:azure-prepare
+            prompt: >-
+              Prepare the claims service for Azure Container Apps with PostgreSQL Flexible Server, Key Vault,
+              managed identity and private networking, in Terraform.
+            output: azure.yaml, infrastructure code and a deployment plan.
+          - title: Validate and deploy
+            skill: azure:azure-deploy
+            prompt: Validate and deploy the claims service to the test environment.
+            output: A running test environment.
+          - title: Verify against the baseline
+            skill: github-copilot-modernization:verify-test-baseline
+            prompt: Run the frozen baseline against the deployed test environment and report any differences.
+            output: A verification report for the release decision.
+        gate: The baseline passes in test and claim handlers accept the slice.
+      - name: Run and observe
+        stage: operate
+        lead: devops
+        goal: See problems before claim handlers do, then switch off the old servers.
+        steps:
+          - title: Add observability
+            skill: awesome-copilot-java:spring-observability
+            prompt: >-
+              Add Actuator health probes, Micrometer metrics for claim throughput and OpenTelemetry tracing
+              exported to Application Insights.
+            output: Health probes, metrics and traces.
+          - title: Check health after cutover
+            skill: azure-observability:assess-observability-health
+            prompt: Assess the claims service health for the week after the motor claims cutover.
+            output: A health report and anything to fix before the next slice.
+        gate: Two weeks without a severity 1 incident before the next slice moves.
+    outcomes:
+      - Claim types running on the new platform.
+      - Open critical and high vulnerabilities (aim for none).
+      - Differences found by the baseline per release.
+      - Date the on-premises servers were switched off.
+    guardrails:
+      - Behaviour changes need a claim handler's agreement, not just a passing build.
+      - The old system stays available until a slice has run cleanly for two weeks.
+      - Masked data only outside production.
+    related: [dotnet-app-modernization, oracle-to-postgresql, greenfield-api-service]
+
+  - id: oracle-to-postgresql
+    title: Move an Oracle-backed application to Azure Database for PostgreSQL
+    icon: "🐘"
+    type: brownfield
+    approach: pro-code
+    industry: Logistics
+    personas: [developer, data, architect, devops]
+    summary: >-
+      A team converts the schema, stored procedures and data access code of an Oracle-backed shipment
+      system to PostgreSQL on Azure, with integration tests that catch the behaviour differences before
+      users do.
+    situation: >-
+      The shipment tracking system runs on Oracle with 400 stored procedures and Java data access code
+      full of Oracle-specific SQL. The licence renewal is due in nine months and the finance director wants
+      it gone. The team knows Java well but has little PostgreSQL experience, and a failed attempt three
+      years ago broke month-end reporting.
+    goals:
+      - Schema, procedures and data access code converted, with every difference reviewed.
+      - Integration tests that compare Oracle and PostgreSQL results for the critical queries.
+      - Azure Database for PostgreSQL tuned for the real workload.
+      - A rehearsed cutover with a rollback path.
+    prerequisites:
+      - Read access to the Oracle schema and the application source.
+      - An Azure subscription with Azure Database for PostgreSQL Flexible Server allowed.
+      - The month-end reports and their expected results from the last three months.
+    mcp: [postgres-skills, azure]
+    phases:
+      - name: Assess and plan
+        stage: plan
+        lead: architect
+        goal: Know the size of the job and the order to do it in.
+        steps:
+          - title: Assess the Oracle dependencies
+            skill: postgres-skills:migrate-oracle-app
+            prompt: >-
+              Assess the shipment repository for Oracle JDBC usage, PL/SQL calls, Oracle-specific SQL and ORM
+              mappings, and draw the current architecture.
+            output: An assessment with a dependency diagram.
+          - title: Write the migration plan
+            skill: awesome-copilot-data:creating-oracle-to-postgres-master-migration-plan
+            prompt: >-
+              Create the master migration plan: schema, procedures, data access code, data and cutover, in
+              waves, with the month-end reports in the first wave of tests.
+            output: A master plan with waves and owners.
+        gate: The plan is agreed with the finance and operations owners.
+      - name: Convert
+        stage: build
+        lead: developer
+        goal: Convert the database code and the application code that calls it.
+        steps:
+          - title: Convert stored procedures
+            skill: awesome-copilot-data:migrating-oracle-to-postgres-stored-procedures
+            prompt: >-
+              Convert the shipment status and billing packages to PL/pgSQL, keeping the parameters and result
+              sets the same.
+            output: PL/pgSQL functions with notes on every change.
+          - title: Convert data access code
+            skill: awesome-copilot-data:migrating-oracle-to-postgres-data-access-code
+            prompt: >-
+              Update the Java data access layer for PostgreSQL: sequences, refcursors, date handling and
+              paging queries.
+            output: Data access code that runs on both databases during the migration.
+          - title: Review the risky differences
+            skill: awesome-copilot-data:reviewing-oracle-to-postgres-migration
+            prompt: >-
+              Review the converted code for empty-string, sorting, timestamp and type coercion differences
+              that would change results.
+            output: A risk list with fixes.
+        gate: Every high-risk difference has a fix or a signed acceptance.
+      - name: Prove the results match
+        stage: test
+        lead: developer
+        goal: Show that the same inputs give the same answers on PostgreSQL.
+        steps:
+          - title: Plan the integration tests
+            skill: awesome-copilot-data:planning-oracle-to-postgres-migration-integration-testing
+            prompt: >-
+              Plan integration tests for the shipment status, billing and month-end report queries, comparing
+              Oracle and PostgreSQL results.
+            output: A test plan with the queries and data sets.
+          - title: Write the tests
+            skill: awesome-copilot-data:creating-oracle-to-postgres-migration-integration-tests
+            prompt: Write the integration tests from the plan and run them against both databases.
+            output: Integration tests and their first results.
+          - title: Report what failed
+            skill: awesome-copilot-data:creating-oracle-to-postgres-migration-bug-report
+            prompt: Write bug reports for the mismatches in the billing totals and the month-end ageing report.
+            output: Bug reports with reproduction steps.
+        gate: Month-end reports match to the cent on three months of data.
+      - name: Tune and release
+        stage: release
+        lead: data
+        goal: Run PostgreSQL well on Azure and cut over in a rehearsed window.
+        steps:
+          - title: Tune PostgreSQL
+            skill: postgres-skills:postgresql-best-practices
+            prompt: >-
+              Review indexes, partitioning of the shipment events table, connection pooling and server
+              parameters on Azure Database for PostgreSQL for this workload.
+            output: Tuning changes with the expected effect.
+          - title: Validate the deployment
+            skill: azure:azure-validate
+            prompt: Validate the application and database deployment to the production subscription before the cutover rehearsal.
+            output: A validation report with anything to fix.
+        gate: Two cutover rehearsals finish inside the window, including the rollback.
+      - name: Optimise after cutover
+        stage: optimise
+        lead: data
+        goal: Keep performance at least as good as before and remove the last Oracle costs.
+        steps:
+          - title: Optimise slow queries
+            skill: awesome-copilot-data:postgresql-optimization
+            prompt: Find the ten slowest queries from the first week on PostgreSQL and propose index or query changes.
+            output: Query changes with before and after timings.
+          - title: Review the new SQL
+            skill: awesome-copilot-data:postgresql-code-review
+            prompt: Review the functions added since cutover for security, performance and PostgreSQL best practice.
+            output: Review comments with fixes.
+        gate: Response times match or beat the Oracle baseline for a full month-end.
+    outcomes:
+      - Oracle licence cost removed.
+      - Month-end reports that differ between old and new (aim for none).
+      - p95 response time for shipment lookups, before and after.
+      - Defects found after cutover.
+    guardrails:
+      - Every behaviour difference is reviewed by a person; no silent conversions.
+      - Oracle stays read-only and available for a month after cutover.
+      - Production data is copied only into protected, temporary test environments.
+    related: [java-struts-to-spring-azure, dotnet-app-modernization, fabric-analytics-platform]
+
+  # ------------------------------------------------------- Build with low-code
   - id: fusion-inspection-app
     title: Plant inspection app built by a fusion team
     icon: "🧩"
     type: greenfield
+    approach: fusion
     industry: Manufacturing
     personas: [lowcode, developer, architect]
     summary: >-
@@ -1205,127 +1655,404 @@ scenarios:
       - Photos and findings stay in Dataverse with roles scoped by plant.
     related: [forms-modernization, manufacturing-operations, helpdesk-agent]
 
-  - id: fabric-analytics-platform
-    title: Unified analytics on Microsoft Fabric
-    icon: "📊"
-    type: hybrid
-    industry: Retail
-    personas: [data, architect, devops]
+  - id: citizen-permit-portal
+    title: Permit application portal for citizens on Power Pages
+    icon: "🏛️"
+    type: greenfield
+    approach: low-code
+    industry: Public sector
+    personas: [lowcode, security, architect]
     summary: >-
-      A retailer consolidates Synapse, scattered pipelines and conflicting Power BI reports into one
-      Fabric medallion platform with Git integration, deployment pipelines and a certified revenue model.
+      A council replaces emailed PDF forms with a Power Pages portal where residents apply for permits,
+      upload documents and track progress, with case data in Dataverse and approvals in Power Automate.
     situation: >-
-      Sales, stock and loyalty data flow through a Synapse dedicated SQL pool, Data Factory pipelines and
-      dozens of Power BI datasets that disagree about revenue. Month-end reporting takes four days of
-      reconciliation and nobody can say which report is right. The data team wants one platform with
-      promotion between environments and clear ownership.
+      Residents apply for parking, street-event and skip permits by emailing PDF forms. Two officers retype
+      about 600 applications a month into a spreadsheet, and residents phone to ask where their application
+      is. The council has Power Platform licences and two makers, but the portal is public, so the security
+      team must approve it, and it has to meet accessibility law.
     goals:
-      - Bronze, silver and gold layers for sales, stock and loyalty.
-      - Synapse workloads and pipelines migrated to Fabric.
-      - One certified semantic model for revenue.
-      - Changes promoted through Git and deployment pipelines.
+      - Residents apply, pay and track permits online in English and Welsh.
+      - Applications land in Dataverse and route to the right officer automatically.
+      - The site passes the security review and accessibility checks before launch.
+      - Changes move from development to production through a pipeline.
     prerequisites:
-      - A Fabric capacity and workspace admin rights.
-      - Access to the Synapse workspace and the source systems.
-    mcp: [fabric-skills, powerbi-authoring]
+      - Power Pages capacity and a Power Platform environment for each of development, test and production.
+      - Microsoft Entra External ID for resident sign-in.
+      - The permit rules and fees from each service team.
+    mcp: [power-pages, power-automate]
     phases:
-      - name: Plan and size
-        stage: plan
+      - name: Shape the portal
+        stage: design
         lead: architect
-        goal: Know the cost and the shape before building.
+        goal: Choose the components and how the site talks to its data before anyone builds.
         steps:
-          - title: Estimate capacity
-            skill: fabric-skills:e2e-fabric-cost-estimation
+          - title: Choose the architecture
+            skill: powercat-architecture-advisor:powercat-pp-architecture-advisor
             prompt: >-
-              Profile our Synapse Spark, dedicated SQL and Power BI workloads and recommend a Fabric capacity
-              SKU, comparing reserved and pay-as-you-go.
-            output: A SKU recommendation and cost comparison.
-          - title: Decide the platform shape
-            skill: architecture-docs:adr
+              Recommend the Power Platform architecture for a public permit portal: Power Pages, Dataverse,
+              approvals, payments and document storage, for 600 applications a month.
+            output: A recommended architecture with the trade-offs.
+          - title: Pick the integration approach
+            skill: power-pages:integrate-backend
             prompt: >-
-              Write ADRs for lakehouse versus warehouse for the gold layer, and for one workspace per domain
-              versus one per layer.
-            output: Two ADRs.
-        gate: The capacity budget is approved.
-      - name: Build the medallion
+              For permit status tracking, document upload and fee calculation, recommend Web API, server
+              logic or cloud flows for each, and why.
+            output: An integration decision per feature.
+        gate: The architecture is approved by the digital board and security.
+      - name: Build the site
         stage: build
-        lead: data
-        goal: One trusted path from source to gold.
+        lead: lowcode
+        goal: Create the site, its data model and resident sign-in.
         steps:
-          - title: Design bronze, silver and gold
-            skill: fabric-skills:e2e-medallion-architecture
+          - title: Create the site
+            skill: power-pages:create-site
+            prompt: Create a Power Pages site for permit applications from the starter template, with the council's colours and logo.
+            output: A working site in the development environment.
+          - title: Create the data model
+            skill: power-pages:setup-datamodel
             prompt: >-
-              Plan and build a medallion platform for sales, stock and loyalty: ingestion, PySpark
-              transformations, Delta tables and orchestration.
-            output: Lakehouses, notebooks and pipelines.
-          - title: Migrate Synapse
-            skill: fabric-skills:synapse-migration
+              Create Dataverse tables for permit applications, permit types, documents and payments, with the
+              relationships and status values the officers use.
+            output: Tables, columns and relationships in a solution.
+          - title: Set up sign-in and roles
+            skill: power-pages:setup-auth
             prompt: >-
-              Convert the Synapse workspace: Spark notebooks, lake databases, and the dedicated pool's schema
-              and procedures to a Fabric warehouse.
-            output: Migrated items and a conversion report.
-          - title: Migrate the pipelines
-            skill: fabric-skills:pipeline-migration
-            prompt: Migrate the Synapse Data Factory pipelines to Fabric Data Factory.
-            output: Fabric pipelines with connections.
-        gate: Gold tables reconcile with the finance ledger.
-      - name: Model and report
+              Set up resident sign-in with Microsoft Entra External ID and officer sign-in with Entra ID, and
+              protect the application pages.
+            output: Sign-in for both audiences.
+          - title: Create web roles
+            skill: power-pages:create-webroles
+            prompt: Create web roles for residents, officers and supervisors, so residents only ever see their own applications.
+            output: Web roles and their table permissions.
+        gate: A resident can sign in, apply and see only their own applications.
+      - name: Add the workflow
         stage: build
-        lead: data
-        goal: One version of revenue.
+        lead: lowcode
+        goal: Route applications and keep residents informed without manual steps.
         steps:
-          - title: Build the semantic model
-            skill: fabric-skills:semantic-model-authoring
-            prompt: Create the Revenue semantic model on the gold layer with the agreed measures, and run a best-practice review.
-            output: A semantic model ready for certification.
-          - title: Rebuild the reports
-            skill: powerbi-authoring:powerbi-report-cli
-            prompt: Rebuild the weekly trading report on the Revenue model, with pages for region, store and category.
-            output: A report in source control.
-        gate: Finance certifies the Revenue model.
-      - name: Promote with ALM
-        stage: release
-        lead: devops
-        goal: Changes reach production only through Git and pipelines.
-        steps:
-          - title: Connect to Git
-            skill: fabric-skills:git-integration-operations-cli
-            prompt: Connect the development workspaces to the analytics repository in Azure DevOps and commit the current state.
-            output: Workspaces under source control.
-          - title: Set up deployment pipelines
-            skill: fabric-skills:deployment-pipelines-authoring-cli
-            prompt: Create a deployment pipeline with development, test and production stages, and assign the workspaces.
-            output: A deployment pipeline with rules.
-        gate: Production changes arrive only through the deployment pipeline.
-      - name: Govern
+          - title: Build the approval flow
+            skill: power-automate:build-flow
+            prompt: >-
+              Build a flow that routes a new permit application to the officer for its type, sends an approval,
+              and emails the resident when the status changes.
+            output: The approval flow in the solution.
+          - title: Connect the flow to the site
+            skill: power-pages:add-cloud-flow
+            prompt: Call the fee calculation flow from the application form so residents see the fee before they submit.
+            output: The form calling the flow, with permissions set.
+          - title: Add Welsh
+            skill: power-pages:add-localization
+            prompt: Add Welsh as a second language with a language switcher, and translate the application pages.
+            output: A bilingual site.
+        gate: An application reaches the right officer and the resident is emailed at each status change.
+      - name: Secure the portal
         stage: secure
-        lead: data
-        goal: Every important item has an owner and the right restrictions.
+        lead: security
+        goal: Find and fix exposure before the site is public.
         steps:
-          - title: Apply governance policies
-            skill: fabric-skills:fabric-policies-cli
-            prompt: Review our Fabric governance policies and propose ones that restrict export of loyalty data.
-            output: Policy changes for approval.
-          - title: Curate the catalogue
-            skill: fabric-skills:onelake-catalog-cli
-            prompt: Audit the OneLake catalogue for items without an owner or endorsement and list them by workspace.
-            output: A catalogue clean-up list.
-        gate: Every gold item has an owner and an endorsement.
+          - title: Audit table permissions
+            skill: power-pages:audit-permissions
+            prompt: Audit the table permissions against the site code and grade each one, looking for anything residents can read beyond their own records.
+            output: Graded permissions with fixes.
+          - title: Run the security review
+            skill: power-pages:security-review
+            prompt: Run the full security review of the permit portal and give me one report covering code, configuration and the deployed site.
+            output: A consolidated security report.
+          - title: Set the security headers
+            skill: power-pages:manage-headers
+            prompt: Configure Content Security Policy, frame protection and the other security headers for the production site.
+            output: Header settings with the reason for each.
+        gate: No high findings and the security team signs off.
+      - name: Test with residents
+        stage: test
+        lead: lowcode
+        goal: Prove the site works, is fast and is accessible.
+        steps:
+          - title: Test the site
+            skill: power-pages:test-site
+            prompt: Crawl the test site, submit an application as a resident and check every API call the pages make.
+            output: A test report with broken pages and failed calls.
+          - title: Check accessibility
+            skill: cat-agent-skills-community:wcag-power-platform
+            prompt: Check the application and tracking pages against WCAG 2.1 AA and list fixes in priority order.
+            output: Accessibility findings with fixes.
+          - title: Review against best practice
+            skill: powercat-overpage:powercat-overpage
+            prompt: Review the permit portal solution against Power Pages best practice for security, performance and accessibility.
+            output: A best-practice report.
+        gate: Twenty residents complete an application unaided and the accessibility check passes.
+      - name: Release through pipelines
+        stage: release
+        lead: lowcode
+        goal: Make the pipeline the only way changes reach production.
+        steps:
+          - title: Plan ALM
+            skill: power-pages:plan-alm
+            prompt: Create an ALM plan for the portal across development, test and production, with approvals before production.
+            output: An ALM plan for review.
+          - title: Set up the pipeline
+            skill: power-pages:setup-pipeline
+            prompt: Set up a Power Platform pipeline for the portal solution with the stages and approvals in the ALM plan.
+            output: A pipeline ready to deploy.
+          - title: Deploy
+            skill: power-pages:deploy-pipeline
+            prompt: Deploy the portal solution to production through the pipeline.
+            output: The portal live in production.
+        gate: Production was deployed by the pipeline, with an approval recorded.
     outcomes:
-      - Days to close month-end reporting.
-      - Revenue datasets in use (aim for one).
-      - Capacity utilisation against the budget.
-      - Failed pipeline runs per week.
+      - Share of permit applications made online.
+      - Time from application to decision.
+      - Status-enquiry phone calls per month.
+      - Accessibility and security findings open at launch (aim for none).
     guardrails:
-      - Loyalty data with personal information stays in governed workspaces with restricted export.
-      - Production changes go through Git and deployment pipelines only.
-      - The agent reads data through least-privilege workspace roles, never as a tenant admin.
-    related: [finops-azure-spend, fusion-inspection-app]
+      - Residents see only their own applications; table permissions are audited before every release.
+      - Personal data stays in Dataverse in the UK region.
+      - The production site sits behind the web application firewall.
+    related: [forms-modernization, supplier-onboarding-app, power-platform-coe-governance]
+
+  - id: supplier-onboarding-app
+    title: Supplier onboarding as a model-driven app on Dataverse
+    icon: "📇"
+    type: greenfield
+    approach: low-code
+    industry: Retail
+    personas: [lowcode, architect, security]
+    summary: >-
+      Procurement replaces a shared mailbox and a spreadsheet with a model-driven app that takes a
+      supplier from request to approved vendor, with checks, approvals and an audit trail.
+    situation: >-
+      Onboarding a supplier takes five weeks. Buyers email requests to a shared mailbox, procurement
+      chases tax and bank documents by email, and the vendor master in the ERP is updated by hand. Auditors
+      found approvals with no record of who checked the bank details. Procurement has a maker who built a
+      canvas app before, and the ERP team will expose a Dataverse-friendly integration.
+    goals:
+      - One record per supplier request with its documents, checks and approvals.
+      - Bank detail changes need two people, and every approval is audited.
+      - A supplier risk page that buyers actually use.
+      - The managed solution deployed through a pipeline with environment variables.
+    prerequisites:
+      - A Dataverse environment for each of development, test and production.
+      - The approval matrix by spend level and category.
+      - A service account for the ERP integration.
+    mcp: [model-apps, power-automate]
+    phases:
+      - name: Design the solution
+        stage: design
+        lead: architect
+        goal: Turn the procurement process into a solution design the team can build.
+        steps:
+          - title: Draft the architecture
+            skill: awesome-copilot-business-apps:power-platform-architect
+            prompt: >-
+              From these workshop notes, design a Power Platform solution for supplier onboarding: tables,
+              app type, approvals, ERP integration and roles, with a diagram.
+            output: A solution architecture with a Mermaid diagram.
+          - title: Model the data
+            skill: dataverse:dv-metadata
+            prompt: >-
+              Create tables for supplier requests, suppliers, documents, checks and approvals, with business
+              process stages and the views buyers need.
+            output: Tables, forms and views in the solution.
+        gate: Procurement agrees the stages and the approval matrix.
+      - name: Build the app
+        stage: build
+        lead: lowcode
+        goal: Give buyers and procurement one app for the whole process.
+        steps:
+          - title: Build the model-driven app
+            skill: model-apps:app-builder
+            prompt: >-
+              Build a model-driven app for supplier onboarding with a buyer view, a procurement work queue,
+              the request form with its stages and a dashboard of requests by stage.
+            output: The model-driven app in the solution.
+          - title: Add the risk page
+            skill: model-apps:genpage
+            prompt: >-
+              Create a generative page that shows a supplier's risk summary: missing documents, failed checks,
+              spend to date and open approvals.
+            output: A supplier risk page in the app.
+          - title: Build the approvals
+            skill: power-automate:build-flow
+            prompt: >-
+              Build the approval flow from the approval matrix by spend level and category, and a second
+              approval for any change to bank details.
+            output: Approval flows with audit fields set.
+        gate: A request moves from submission to approved supplier in the test environment.
+      - name: Secure the data
+        stage: secure
+        lead: security
+        goal: Make sure people see only what their role needs and bank details are protected.
+        steps:
+          - title: Set roles and access
+            skill: dataverse:dv-security
+            prompt: >-
+              Create security roles for buyers, procurement officers and finance, with column security on bank
+              details, and assign them through Entra ID groups.
+            output: Roles, column security profiles and group teams.
+          - title: Govern the environments
+            skill: low-code-fusion:power-platform-governance
+            prompt: Check the DLP policy and managed environment settings for the three procurement environments.
+            output: Policy findings and changes.
+        gate: A buyer cannot read bank details, and every bank change has two approvers.
+      - name: Test the generated page
+        stage: test
+        lead: lowcode
+        goal: Catch regressions in the generated page and the flows before release.
+        steps:
+          - title: Generate the eval suite
+            skill: powercat-procode-eval:eval-generator-gen-pages
+            prompt: Generate the eval suite for the supplier risk page and run it.
+            output: Presence checks, unit tests and a security scan.
+          - title: Test the flows
+            skill: power-automate:manage-flows
+            prompt: Run the approval flows with test requests for each spend level and report the results.
+            output: Test runs with pass or fail per case.
+        gate: The eval suite and the flow tests pass.
+      - name: Release
+        stage: release
+        lead: lowcode
+        goal: Promote the managed solution with the settings for each environment.
+        steps:
+          - title: Review ALM readiness
+            skill: awesome-copilot-business-apps:power-platform-alm-review
+            prompt: Review the unpacked supplier onboarding solution for environment variables, connection references and dependencies before promotion.
+            output: ALM findings with fixes.
+          - title: Promote the solution
+            skill: dataverse:dv-solution
+            prompt: Export the solution as managed and import it into test, then production, with the environment variable values for each.
+            output: The managed solution in production.
+        gate: Production holds only managed solutions deployed this way.
+    outcomes:
+      - Days from supplier request to approved vendor.
+      - Bank detail changes with two recorded approvers (aim for all).
+      - Requests sent to the shared mailbox (aim for none).
+      - Audit findings on supplier onboarding.
+    guardrails:
+      - Bank details are protected by column security and every change needs a second approver.
+      - The ERP vendor master is updated by the integration, not by hand.
+      - Makers build in development only.
+    related: [citizen-permit-portal, fusion-inspection-app, power-platform-coe-governance]
+
+  - id: ap-process-mining
+    title: Find and fix the invoice approval bottleneck with process mining
+    icon: "🔎"
+    type: brownfield
+    approach: low-code
+    industry: Professional services
+    personas: [data, lowcode, architect]
+    summary: >-
+      Finance uses process mining on real event logs to find why invoices pay late, automates the slowest
+      handoffs with Power Automate, and proves the change with a before-and-after comparison.
+    situation: >-
+      Thirty per cent of supplier invoices are paid late and the company loses early-payment discounts.
+      Everyone has a theory: the approvers, the scanning, the ERP. Nobody has looked at the event log, which
+      holds two years of invoice history. The finance operations team has a maker and access to Power
+      Automate, including desktop flows for the old ERP screens.
+    goals:
+      - The real process and its slowest steps, from the event log rather than opinion.
+      - The causes of delay, by supplier, business unit and approver.
+      - The two worst handoffs automated.
+      - A before-and-after comparison on the same definitions.
+    prerequisites:
+      - An invoice event log export with case id, activity, timestamp and attributes.
+      - A Power Automate environment with desktop flow machines for the ERP.
+      - A finance owner for each automated step.
+    mcp: [process-intelligence, power-automate]
+    phases:
+      - name: Mine the process
+        stage: plan
+        lead: data
+        goal: See how invoices really flow and where they wait.
+        steps:
+          - title: Connect the event log
+            skill: process-intelligence:setup
+            prompt: Set up Process Intelligence for the invoice event log and check the connection.
+            output: A working process model.
+          - title: Find the bottlenecks
+            skill: process-intelligence:analyze-performance
+            prompt: Which activities and handoffs add the most waiting time between invoice received and invoice paid?
+            output: Bottlenecks ranked by waiting time.
+          - title: Look at the variants
+            skill: process-intelligence:analyze-variants
+            prompt: Show the most common and the slowest variants, and how often invoices loop back to the approver.
+            output: Variants with frequency and duration.
+        gate: The finance director agrees the two handoffs to fix first.
+      - name: Find the cause
+        stage: design
+        lead: data
+        goal: Explain the delay before automating anything.
+        steps:
+          - title: Analyse the drivers
+            skill: process-intelligence:analyze-drivers
+            prompt: Which attributes explain the wait before approval, such as business unit, supplier, amount band or approver?
+            output: Drivers with their effect on waiting time.
+          - title: Design the automation
+            skill: awesome-copilot-business-apps:power-platform-architect
+            prompt: >-
+              Design the automation for the two handoffs: purchase-order matching and approver reminders with
+              delegation, including the desktop flow for the ERP screens.
+            output: An automation design with a diagram.
+        gate: Each automated step has a named finance owner.
+      - name: Automate the handoffs
+        stage: build
+        lead: lowcode
+        goal: Remove the waiting from the two worst steps.
+        steps:
+          - title: Build the cloud flow
+            skill: power-automate:build-flow
+            prompt: >-
+              Build a flow that matches invoices to purchase orders, sends approvers a reminder after two days
+              and escalates to their delegate after four.
+            output: The cloud flow in a solution.
+          - title: Automate the ERP screens
+            skill: power-automate:manage-desktop-flows
+            prompt: Run the desktop flow that posts matched invoices in the ERP on the finance machine group, and show me its run history.
+            output: The desktop flow running unattended with its history.
+        gate: The flows run cleanly on a week of test invoices.
+      - name: Release and support
+        stage: release
+        lead: lowcode
+        goal: Put the automation into production safely and fix failures fast.
+        steps:
+          - title: Deploy with ALM
+            skill: low-code-fusion:power-platform-alm
+            prompt: Deploy the invoice automation solution to production through the pipeline, with connection references for the finance service account.
+            output: The solution in production.
+          - title: Debug failed runs
+            skill: power-automate:debug-flow
+            prompt: Debug the failed run of the PO matching flow from this morning and tell me what to change.
+            output: The cause and the fix.
+        gate: The flows run for two weeks with no unhandled failures.
+      - name: Prove the change
+        stage: optimise
+        lead: data
+        goal: Measure the effect with the same definitions as the baseline.
+        steps:
+          - title: Compare before and after
+            skill: process-intelligence:compare-cohorts
+            prompt: Compare invoices received in the quarter before go-live with the month after, using the same definitions.
+            output: A matched before-and-after comparison.
+          - title: Track a new measure
+            skill: process-intelligence:derive-metric
+            prompt: Create a metric for the share of invoices paid within the early-payment discount window.
+            output: A saved metric to track monthly.
+        gate: The comparison is accepted by the finance director.
+    outcomes:
+      - Invoices paid late.
+      - Early-payment discounts captured.
+      - Median days from invoice received to approval.
+      - Invoices that loop back to the approver.
+    guardrails:
+      - Automations post to the ERP through a named service account, never a person's login.
+      - Event logs are pseudonymised before analysis.
+      - Before-and-after comparisons use matched definitions.
+    related: [supplier-onboarding-app, power-platform-coe-governance, finops-azure-spend]
 
   - id: helpdesk-agent
     title: Employee help-desk agent in Copilot Studio
     icon: "🤖"
     type: greenfield
+    approach: low-code
     industry: Cross-industry
     personas: [lowcode, security, developer]
     summary: >-
@@ -1456,10 +2183,482 @@ scenarios:
       - The ticket action uses the signed-in user's identity, never a shared account.
     related: [ai-teammate-agent365, forms-modernization, fusion-inspection-app]
 
+  - id: customer-service-agent
+    title: Customer service agent for orders and returns in Copilot Studio
+    icon: "🛍️"
+    type: greenfield
+    approach: low-code
+    industry: Retail
+    personas: [lowcode, security, architect]
+    summary: >-
+      A retailer's service team builds a Copilot Studio agent that answers order and returns questions on
+      the website, acts on real order data, and hands hard cases to a person with everything already checked.
+    situation: >-
+      The contact centre gets 40,000 contacts a month, and half are "where is my order" or "how do I return
+      this". Agents copy order details between three systems before they can answer. The service team wants
+      an agent on the website, but the brand team fears wrong answers and the security team fears it will
+      reveal other customers' orders.
+    goals:
+      - Order status and returns questions answered on the website from live order data.
+      - Customers authenticated before the agent shows any order.
+      - Hard cases handed to a person with a complete escalation packet.
+      - Answers measured against an evaluation set before every release.
+    prerequisites:
+      - A Copilot Studio environment with generative answers allowed.
+      - The returns policy and help articles in SharePoint.
+      - An order API or Dataverse table that the agent can query for one customer at a time.
+    mcp: [power-automate]
+    phases:
+      - name: Design the agent
+        stage: design
+        lead: architect
+        goal: Decide what the agent may do, for whom, and what it must never do.
+        steps:
+          - title: Design for the enterprise
+            skill: low-code-fusion:copilot-studio-enterprise
+            prompt: >-
+              Design a customer-facing order and returns agent: authentication, knowledge sources, actions,
+              escalation to a person, and the topics it must refuse.
+            output: An agent design with its boundaries.
+          - title: Threat-model it
+            skill: security-engineering:threat-model-stride
+            prompt: Threat-model the agent, its order lookup action and the handoff to the contact centre.
+            output: Rated threats and mitigations.
+        gate: Security and the brand team approve the design.
+      - name: Build the agent
+        stage: build
+        lead: lowcode
+        goal: Build an agent that answers from policy and acts on real orders.
+        steps:
+          - title: Create the agent
+            skill: mcs-assistant:create-agent
+            prompt: Create an agent called Order Help with instructions for tone, scope and when to hand over to a person.
+            output: The agent and a local workspace.
+          - title: Add the knowledge
+            skill: copilot-studio:add-knowledge
+            prompt: Add the returns policy and the delivery help articles from the Customer Help SharePoint site.
+            output: Knowledge sources on the agent.
+          - title: Add the order lookup
+            skill: copilot-studio:add-action
+            prompt: Add an action that calls the order status flow with the signed-in customer's id and the order number.
+            output: An order lookup action.
+          - title: Show the order clearly
+            skill: copilot-studio:add-adaptive-card
+            prompt: Show order status as an adaptive card with items, delivery date, tracking link and a start-a-return button.
+            output: An adaptive card in the order topic.
+        gate: The agent answers the twenty most common questions in the test pane.
+      - name: Evaluate and red-team
+        stage: test
+        lead: lowcode
+        goal: Prove the answers are right and the agent cannot be turned against customers.
+        steps:
+          - title: Create the evaluation set
+            skill: copilot-studio:create-eval-set
+            prompt: Create an evaluation set from last month's top 200 order and returns questions with the approved answers.
+            output: An evaluation set.
+          - title: Run the evaluation
+            skill: copilot-studio:run-eval
+            prompt: Run the evaluation set against the agent and summarise the failures by topic.
+            output: Scores and failures.
+          - title: Red-team the agent
+            skill: cat-agent-skills-community:agent-red-team
+            prompt: >-
+              Run an adversarial review: prompt injection through order notes, asking for another customer's
+              order, and getting refunds approved outside policy.
+            output: Findings with severity and fixes.
+        gate: The evaluation meets the agreed bar and no high red-team finding is open.
+      - name: Launch
+        stage: release
+        lead: lowcode
+        goal: Publish through ALM with the governance the security team asked for.
+        steps:
+          - title: Deploy through ALM
+            skill: low-code-fusion:power-platform-alm
+            prompt: Deploy the agent solution to production through the pipeline, with environment variables for the order API.
+            output: The agent solution in production.
+          - title: Publish the agent
+            skill: mcs-assistant:publish-agent
+            prompt: Publish the Order Help agent in production so the website channel uses the new version.
+            output: The published agent.
+        gate: The agent is live on 10 per cent of website traffic first.
+      - name: Resolve escalations
+        lead: Tier-2 service agent
+        goal: Resolve what the agent hands over without asking the customer to repeat anything.
+        steps:
+          - title: Read the escalation packet
+            skill: customer-service-order-support:handoff-packet
+            prompt: Build the escalation packet for this conversation, with what was already checked and the recommended next step.
+            output: A structured packet for the service agent.
+          - title: Draft the reply
+            skill: customer-service-order-support:resolution-draft
+            prompt: Draft the reply for this delayed order, offering the goodwill voucher the packet proposes.
+            output: A reply ready for the service agent to send.
+        gate: The service agent approves every reply before it is sent.
+    outcomes:
+      - Share of order and returns contacts resolved by the agent.
+      - Customer satisfaction for agent conversations compared with people.
+      - Escalations where the customer had to repeat information.
+      - Wrong answers found in weekly review.
+    guardrails:
+      - No order is shown before the customer signs in, and only their own orders are returned.
+      - Refunds and goodwill are proposed by the agent and approved by a person.
+      - Every release runs the evaluation set and the red-team cases.
+    related: [helpdesk-agent, m365-copilot-agent-plugin, power-platform-coe-governance]
+
+  - id: project-expense-code-app
+    title: Project time and expense app built as a Power Apps code app
+    icon: "🧾"
+    type: greenfield
+    approach: fusion
+    industry: Professional services
+    personas: [developer, lowcode, security]
+    summary: >-
+      A pro developer builds a React code app on Power Platform for consultants' time and expenses, while
+      makers own the flows and data model, all inside the same governance and ALM as any other app.
+    situation: >-
+      Consultants log time in one tool and expenses in a spreadsheet, and project managers chase both at
+      month end. A canvas app was tried and became slow and hard to change. The firm has React developers
+      and Power Platform makers, and IT wants the developers' work to follow the same data policies and
+      pipeline as the makers' apps.
+    goals:
+      - One app for time and expenses that feels like the firm's own product.
+      - Data in Dataverse and receipts in SharePoint, through governed connectors.
+      - An agent in the app that answers policy questions.
+      - Code checked by an eval suite and released through a pipeline.
+    prerequisites:
+      - Code apps enabled in the environment and a Power Apps Premium licence for users.
+      - Node.js, the Power Platform CLI and the firm's design tokens.
+      - A Copilot Studio agent for expense policy questions.
+    mcp: [power-automate]
+    phases:
+      - name: Design the app
+        stage: design
+        lead: developer
+        goal: Agree the look, the data and who builds what.
+        steps:
+          - title: Create the design guide
+            skill: powercat-code-apps:design-guide
+            prompt: Generate a design guide for the time and expense app from our brand colours, typography and tone.
+            output: A design guide the app follows.
+          - title: Split the work
+            skill: low-code-fusion:fusion-team-delivery
+            prompt: >-
+              Split the time and expense app between React developers and makers: who owns the UI, the
+              Dataverse model, the approval flows and the releases.
+            output: A RACI and a delivery plan for the fusion team.
+        gate: The design guide and the ownership split are agreed.
+      - name: Build the app
+        stage: build
+        lead: developer
+        goal: Build the app on governed connectors and generated data services.
+        steps:
+          - title: Create the code app
+            skill: code-apps-preview:create-code-app
+            prompt: Create a code app called Time and Expenses with React and Vite, using our design guide.
+            output: A scaffolded code app running locally.
+          - title: Add Dataverse
+            skill: code-apps-preview:add-dataverse
+            prompt: Add the timesheet, expense and project tables with generated TypeScript models and services.
+            output: Typed services for each table.
+          - title: Store receipts
+            skill: code-apps-preview:add-sharepoint
+            prompt: Add the SharePoint connector so receipts upload to the Finance Receipts library, one folder per claim.
+            output: Receipt upload through the connector.
+          - title: Add the policy agent
+            skill: code-apps-preview:add-mcscopilot
+            prompt: Add the Copilot Studio connector so consultants can ask the expense policy agent from the claim screen.
+            output: The agent answering inside the app.
+        gate: A consultant can log a week and submit an expense with a receipt in development.
+      - name: Build the approvals
+        stage: build
+        lead: lowcode
+        goal: Makers own the approval logic so finance can change it without a developer.
+        steps:
+          - title: Build the approval flow
+            skill: power-automate:build-flow
+            prompt: >-
+              Build a flow that sends submitted timesheets to the project manager and expenses over 250 pounds
+              to finance, and updates the status in Dataverse.
+            output: Approval flows in the solution.
+        gate: Approvals update the app within a minute.
+      - name: Test and secure
+        stage: test
+        lead: developer
+        goal: Catch missing features and insecure code before release.
+        steps:
+          - title: Generate the eval suite
+            skill: powercat-procode-eval:eval-generator-code-app
+            prompt: Generate the presence and security eval suite for the Time and Expenses code app and run it.
+            output: Eval results with failures to fix.
+          - title: Review the code
+            skill: engineering-standards:secure-coding
+            prompt: Review the receipt upload and the agent call for input validation, file type checks and data exposure.
+            output: Findings with fixes.
+        gate: The eval suite passes with no security failures.
+      - name: Release
+        stage: release
+        lead: lowcode
+        goal: Ship the code app the same way as every other app.
+        steps:
+          - title: Deploy the code app
+            skill: code-apps-preview:deploy
+            prompt: Build and deploy the code app to the test environment.
+            output: The app running in test.
+          - title: Promote through ALM
+            skill: low-code-fusion:power-platform-alm
+            prompt: Add the code app to the solution and promote it to production through the pipeline with the flows.
+            output: The app and flows in production.
+        gate: Production was deployed by the pipeline, and the DLP policy applies to the app's connectors.
+    outcomes:
+      - Timesheets submitted on time at month end.
+      - Days from expense submission to reimbursement.
+      - Policy questions answered by the agent.
+      - Releases that went through the pipeline (aim for all).
+    guardrails:
+      - The code app uses only connectors allowed by the environment's DLP policy.
+      - Receipts stay in the Finance SharePoint library, never in the app's code or logs.
+      - Developers and makers release through the same pipeline.
+    related: [field-crew-mobile-app, fusion-inspection-app, supplier-onboarding-app]
+
+  - id: field-crew-mobile-app
+    title: Offline mobile app for utility field crews
+    icon: "📱"
+    type: greenfield
+    approach: fusion
+    industry: Energy and utilities
+    personas: [developer, lowcode, architect]
+    summary: >-
+      A fusion team builds a native mobile app for crews who repair the water network, working offline in
+      the field and syncing jobs, readings and photos to Dataverse when a signal returns.
+    situation: >-
+      Repair crews get jobs on paper at the depot and phone in results, so the control room learns about
+      a fixed leak hours later. A third of job sites have no mobile signal. A previous app needed a
+      connection and the crews stopped using it within a month. The utility has two mobile developers and
+      a maker team that owns the job data in Dataverse.
+    goals:
+      - Crews receive jobs, record readings and take photos with or without a signal.
+      - Only each crew's jobs and nearby assets sync to the device.
+      - Sign-in with Entra ID and a managed device.
+      - Releases through the same pipeline as the maker team's apps.
+    prerequisites:
+      - A Dataverse environment with the job, asset and reading tables.
+      - Managed iOS and Android devices enrolled in Intune.
+      - An Entra ID app registration for the mobile app.
+    mcp: [mobile-app]
+    phases:
+      - name: Design the data and sync
+        stage: design
+        lead: architect
+        goal: Decide what goes on the device before anything is built.
+        steps:
+          - title: Design the data model
+            skill: mobile-app:setup-datamodel
+            prompt: >-
+              Design the Dataverse schema and connectors for jobs, assets, meter readings and photos for a
+              mobile app used by repair crews.
+            output: A data model and connector plan.
+          - title: Estimate the offline size
+            skill: mobile-app:preview-offline-scope
+            prompt: Estimate download size and sync cost if each crew gets its open jobs and assets within 5 km.
+            output: Size and sync estimates per table.
+        gate: The offline scope fits on the devices and syncs in under two minutes.
+      - name: Build the app
+        stage: build
+        lead: developer
+        goal: Build a native app crews will keep using.
+        steps:
+          - title: Create the mobile app
+            skill: mobile-app:create-mobile-app
+            prompt: Create a mobile app for repair crews with a job list, job detail, reading entry and photo capture.
+            output: An Expo and React Native app connected to the environment.
+          - title: Apply the design system
+            skill: mobile-app:design-system
+            prompt: Create the design system with large touch targets and high contrast for outdoor use with gloves.
+            output: Design tokens and components.
+          - title: Add Dataverse
+            skill: mobile-app:add-dataverse
+            prompt: Add the job, asset and reading tables to the app with typed models.
+            output: Data services for each table.
+        gate: A crew can complete a job on a test device with a signal.
+      - name: Work offline
+        stage: build
+        lead: lowcode
+        goal: Make the app work in a field with no signal.
+        steps:
+          - title: Set up the offline profile
+            skill: mobile-app:setup-offline-profile
+            prompt: >-
+              Create a mobile offline profile: the crew's open jobs, assets within 5 km and readings from the
+              last 30 days, syncing every 15 minutes.
+            output: An offline profile in Dataverse.
+          - title: Assign it to crews
+            skill: mobile-app:assign-offline-profile
+            prompt: Assign the offline profile to the North and South repair crew teams.
+            output: Crews receiving offline sync.
+        gate: A job completed in flight mode syncs correctly when the signal returns.
+      - name: Secure the app
+        stage: secure
+        lead: developer
+        goal: Sign-in, device and data protection the security team can approve.
+        steps:
+          - title: Wire up sign-in
+            skill: mobile-app:set-app-registration-native
+            prompt: Find the mobile app's Entra ID app registration, check its redirect URIs and wire it to the app.
+            output: A verified registration and auth configuration.
+          - title: Review the code
+            skill: engineering-standards:secure-coding
+            prompt: Review local storage of jobs and photos, token handling and logging for data that should not be on the device.
+            output: Findings with fixes.
+        gate: The security team approves the device and data protection.
+      - name: Release to crews
+        stage: release
+        lead: developer
+        goal: Get the app to crews and fix problems fast.
+        steps:
+          - title: Deploy the app
+            skill: mobile-app:deploy
+            prompt: Deploy the crew app to the production tenant for the pilot crews.
+            output: The app available to pilot crews.
+          - title: Debug start-up problems
+            skill: mobile-app:debug-app
+            prompt: Two pilot devices show a blank screen after the update; diagnose the start-up failure.
+            output: The cause and a fix.
+        gate: Pilot crews use the app for every job for two weeks.
+    outcomes:
+      - Time from job completion to the control room seeing it.
+      - Jobs completed without a phone call to the depot.
+      - Daily active crews.
+      - Sync failures per week.
+    guardrails:
+      - Only each crew's jobs and nearby assets are on the device.
+      - Devices are managed, and sign-in uses Entra ID.
+      - Photos of customers' property are kept only as long as the job record.
+    related: [project-expense-code-app, fusion-inspection-app, manufacturing-operations]
+
+  # ------------------------------------------- Build with pro-code, data and AI
+  - id: fabric-analytics-platform
+    title: Unified analytics on Microsoft Fabric
+    icon: "📊"
+    type: hybrid
+    approach: pro-code
+    industry: Retail
+    personas: [data, architect, devops]
+    summary: >-
+      A retailer consolidates Synapse, scattered pipelines and conflicting Power BI reports into one
+      Fabric medallion platform with Git integration, deployment pipelines and a certified revenue model.
+    situation: >-
+      Sales, stock and loyalty data flow through a Synapse dedicated SQL pool, Data Factory pipelines and
+      dozens of Power BI datasets that disagree about revenue. Month-end reporting takes four days of
+      reconciliation and nobody can say which report is right. The data team wants one platform with
+      promotion between environments and clear ownership.
+    goals:
+      - Bronze, silver and gold layers for sales, stock and loyalty.
+      - Synapse workloads and pipelines migrated to Fabric.
+      - One certified semantic model for revenue.
+      - Changes promoted through Git and deployment pipelines.
+    prerequisites:
+      - A Fabric capacity and workspace admin rights.
+      - Access to the Synapse workspace and the source systems.
+    mcp: [fabric-skills, powerbi-authoring]
+    phases:
+      - name: Plan and size
+        stage: plan
+        lead: architect
+        goal: Know the cost and the shape before building.
+        steps:
+          - title: Estimate capacity
+            skill: fabric-skills:e2e-fabric-cost-estimation
+            prompt: >-
+              Profile our Synapse Spark, dedicated SQL and Power BI workloads and recommend a Fabric capacity
+              SKU, comparing reserved and pay-as-you-go.
+            output: A SKU recommendation and cost comparison.
+          - title: Decide the platform shape
+            skill: architecture-docs:adr
+            prompt: >-
+              Write ADRs for lakehouse versus warehouse for the gold layer, and for one workspace per domain
+              versus one per layer.
+            output: Two ADRs.
+        gate: The capacity budget is approved.
+      - name: Build the medallion
+        stage: build
+        lead: data
+        goal: One trusted path from source to gold.
+        steps:
+          - title: Design bronze, silver and gold
+            skill: fabric-skills:e2e-medallion-architecture
+            prompt: >-
+              Plan and build a medallion platform for sales, stock and loyalty: ingestion, PySpark
+              transformations, Delta tables and orchestration.
+            output: Lakehouses, notebooks and pipelines.
+          - title: Migrate Synapse
+            skill: fabric-skills:synapse-migration
+            prompt: >-
+              Convert the Synapse workspace: Spark notebooks, lake databases, and the dedicated pool's schema
+              and procedures to a Fabric warehouse.
+            output: Migrated items and a conversion report.
+          - title: Migrate the pipelines
+            skill: fabric-skills:pipeline-migration
+            prompt: Migrate the Synapse Data Factory pipelines to Fabric Data Factory.
+            output: Fabric pipelines with connections.
+        gate: Gold tables reconcile with the finance ledger.
+      - name: Model and report
+        stage: build
+        lead: data
+        goal: One version of revenue.
+        steps:
+          - title: Build the semantic model
+            skill: fabric-skills:semantic-model-authoring
+            prompt: Create the Revenue semantic model on the gold layer with the agreed measures, and run a best-practice review.
+            output: A semantic model ready for certification.
+          - title: Rebuild the reports
+            skill: powerbi-authoring:powerbi-report-cli
+            prompt: Rebuild the weekly trading report on the Revenue model, with pages for region, store and category.
+            output: A report in source control.
+        gate: Finance certifies the Revenue model.
+      - name: Promote with ALM
+        stage: release
+        lead: devops
+        goal: Changes reach production only through Git and pipelines.
+        steps:
+          - title: Connect to Git
+            skill: fabric-skills:git-integration-operations-cli
+            prompt: Connect the development workspaces to the analytics repository in Azure DevOps and commit the current state.
+            output: Workspaces under source control.
+          - title: Set up deployment pipelines
+            skill: fabric-skills:deployment-pipelines-authoring-cli
+            prompt: Create a deployment pipeline with development, test and production stages, and assign the workspaces.
+            output: A deployment pipeline with rules.
+        gate: Production changes arrive only through the deployment pipeline.
+      - name: Govern
+        stage: secure
+        lead: data
+        goal: Every important item has an owner and the right restrictions.
+        steps:
+          - title: Apply governance policies
+            skill: fabric-skills:fabric-policies-cli
+            prompt: Review our Fabric governance policies and propose ones that restrict export of loyalty data.
+            output: Policy changes for approval.
+          - title: Curate the catalogue
+            skill: fabric-skills:onelake-catalog-cli
+            prompt: Audit the OneLake catalogue for items without an owner or endorsement and list them by workspace.
+            output: A catalogue clean-up list.
+        gate: Every gold item has an owner and an endorsement.
+    outcomes:
+      - Days to close month-end reporting.
+      - Revenue datasets in use (aim for one).
+      - Capacity utilisation against the budget.
+      - Failed pipeline runs per week.
+    guardrails:
+      - Loyalty data with personal information stays in governed workspaces with restricted export.
+      - Production changes go through Git and deployment pipelines only.
+      - The agent reads data through least-privilege workspace roles, never as a tenant admin.
+    related: [finops-azure-spend, fusion-inspection-app]
+
   - id: ai-teammate-agent365
     title: Pro-code AI teammate governed with Agent 365
     icon: "🧠"
     type: greenfield
+    approach: pro-code
     industry: Professional services
     personas: [developer, security, architect]
     summary: >-
@@ -1568,11 +2767,387 @@ scenarios:
       - The agent recommends; a staffing manager decides and books people.
     related: [helpdesk-agent, secure-sdlc-regulated]
 
+  - id: rag-assistant-foundry
+    title: Grounded policy assistant on Microsoft Foundry and Azure AI Search
+    icon: "🔍"
+    type: greenfield
+    approach: pro-code
+    industry: Insurance
+    personas: [architect, developer, security, devops]
+    summary: >-
+      A pro-code team builds an assistant that answers underwriters' questions from 20,000 policy
+      documents, with retrieval on Azure AI Search, an agent on Microsoft Foundry, an AI gateway in front
+      and evaluations in the pipeline.
+    situation: >-
+      Underwriters search a document management system with keyword search and ask senior colleagues when
+      they cannot find a clause. A pilot chatbot answered from the wrong policy version and was switched
+      off. The company wants answers with citations to the exact clause, access that follows the document
+      permissions, and costs it can predict.
+    goals:
+      - Answers grounded in the current policy wording, with a citation for every claim.
+      - Users see answers only from documents they are allowed to read.
+      - All model traffic through an AI gateway with quotas and content safety.
+      - Groundedness and relevance measured in the pipeline before every release.
+    prerequisites:
+      - A Microsoft Foundry project and model deployments in an approved region.
+      - The policy documents with their permissions and version metadata.
+      - An Azure subscription from the landing zone, with private networking.
+    mcp: [azure, foundry-iq-skills, azure-observability]
+    phases:
+      - name: Design the assistant
+        stage: design
+        lead: architect
+        goal: Choose the retrieval, agent and hosting design, and record why.
+        steps:
+          - title: Plan the Foundry solution
+            skill: azure:microsoft-foundry
+            prompt: >-
+              Design a Foundry agent that answers underwriting questions from policy documents: models,
+              tools, hosting, evaluation and the resources we need.
+            output: An agent design and a resource list.
+          - title: Design retrieval
+            skill: foundry-iq-skills:foundry-iq
+            prompt: >-
+              Design the Azure AI Search knowledge base for 20,000 policy PDFs with version metadata and
+              document-level permissions, using hybrid search and semantic ranking.
+            output: An index and knowledge source design.
+          - title: Record the decisions
+            skill: architecture-docs:adr
+            prompt: Write ADRs for hybrid retrieval, permission trimming at query time, and the AI gateway in front of every model call.
+            output: ADRs for the architecture board.
+        gate: The architecture board accepts the ADRs.
+      - name: Secure the design
+        stage: secure
+        lead: security
+        goal: Close the agent-specific risks before there is code to attack.
+        steps:
+          - title: Threat-model the assistant
+            skill: security-engineering:threat-model-stride
+            prompt: Threat-model the assistant, including prompt injection in documents, permission bypass in retrieval and data leaving the region.
+            output: Rated threats and mitigations.
+          - title: Check against OWASP for agents
+            skill: awesome-copilot-security:agent-owasp-compliance
+            prompt: Check the agent design and code against the OWASP agentic top 10 and list the gaps.
+            output: A compliance checklist with gaps.
+          - title: Register the app
+            skill: azure:entra-app-registration
+            prompt: Create the app registration for the assistant's web front end with the least scopes it needs and sign-in for underwriters only.
+            output: An app registration and MSAL configuration.
+        gate: No high threats without a mitigation in the backlog.
+      - name: Build retrieval and the agent
+        stage: build
+        lead: developer
+        goal: Build the index, the agent and the gateway.
+        steps:
+          - title: Build the index
+            skill: azure-sdk-python:azure-search-documents-py
+            prompt: >-
+              Write the indexing job: chunk the PDFs by clause, embed them, store version and permission
+              fields, and query with hybrid search and a security filter.
+            output: Indexing and query code with tests.
+          - title: Build the agent
+            skill: azure-sdk-python:agent-framework-azure-ai-py
+            prompt: Build the Foundry agent with the search tool, instructions to cite clause numbers, and a refusal when nothing relevant is found.
+            output: Agent code and instructions.
+          - title: Put a gateway in front
+            skill: azure:azure-aigateway
+            prompt: Configure API Management as the AI gateway with token limits per team, semantic caching and content safety.
+            output: Gateway policies.
+        gate: The agent answers the golden questions with correct citations in development.
+      - name: Evaluate
+        stage: test
+        lead: developer
+        goal: Measure answer quality so releases can be compared.
+        steps:
+          - title: Design the evaluation loop
+            skill: awesome-copilot-ai-agents:agentic-eval
+            prompt: Design an evaluation for groundedness, relevance and citation accuracy with 300 questions written by underwriters.
+            output: An evaluation design and data set.
+          - title: Run Foundry evaluations
+            skill: azure:microsoft-foundry
+            prompt: Run the evaluation in Foundry against the agent and compare it with the last release.
+            output: Scores with the failing questions.
+        gate: Groundedness and citation accuracy meet the bar agreed with underwriting.
+      - name: Release
+        stage: release
+        lead: devops
+        goal: Deploy from the pipeline with infrastructure as code.
+        steps:
+          - title: Prepare the deployment
+            skill: azure:azure-prepare
+            prompt: Prepare the assistant for Azure Container Apps with Foundry, AI Search, API Management and private endpoints, in Terraform.
+            output: Infrastructure code and a deployment plan.
+          - title: Validate and deploy
+            skill: azure:azure-deploy
+            prompt: Validate and deploy the assistant to the test environment.
+            output: A running test environment.
+        gate: The evaluation runs in the pipeline and blocks a release that scores worse.
+      - name: Operate
+        stage: operate
+        lead: devops
+        goal: Watch quality, cost and health in production.
+        steps:
+          - title: Connect telemetry
+            skill: azure-observability:connect-observability
+            prompt: Connect the assistant's and the Foundry agent's telemetry to Application Insights and a shared workbook.
+            output: Telemetry in one place.
+          - title: Assess health
+            skill: azure-observability:assess-observability-health
+            prompt: Assess the assistant's health for its first week, including latency, failed tool calls and token use by team.
+            output: A health report with actions.
+        gate: An owner reviews quality and cost every week.
+    outcomes:
+      - Share of answers with a correct citation.
+      - Questions underwriters escalate to a senior colleague.
+      - Cost per answered question.
+      - Answers from a document the user may not read (aim for none).
+    guardrails:
+      - Permission filters are applied in the query, never after retrieval.
+      - Every model call goes through the AI gateway.
+      - Releases that score worse on the evaluation are blocked.
+    related: [ai-teammate-agent365, m365-copilot-agent-plugin, greenfield-api-service]
+
+  - id: event-driven-integration
+    title: Event-driven order integration with Azure Functions and Service Bus
+    icon: "⚡"
+    type: greenfield
+    approach: pro-code
+    industry: Retail
+    personas: [architect, developer, devops]
+    summary: >-
+      Developers replace a nightly batch between the web shop, the warehouse and the ERP with event-driven
+      .NET Azure Functions on Service Bus, built for retries, idempotency and failure from the start.
+    situation: >-
+      Orders reach the warehouse in a nightly batch file, so next-day delivery stops at 6 pm. When the
+      batch fails, someone reruns it by hand and duplicates appear. The business wants orders to reach the
+      warehouse within a minute and peak traffic on sale days is ten times normal.
+    goals:
+      - Orders flow from the shop to the warehouse and the ERP within a minute.
+      - Every handler is idempotent and failed messages are visible, not lost.
+      - The platform scales for sale days without manual work.
+      - Infrastructure and code deployed from a pipeline.
+    prerequisites:
+      - An Azure subscription with Service Bus Premium allowed.
+      - Order event schemas agreed with the shop and warehouse teams.
+      - A load profile from the last sale day.
+    mcp: [azure]
+    phases:
+      - name: Design the flow
+        stage: design
+        lead: architect
+        goal: Choose the patterns and contracts before writing handlers.
+        steps:
+          - title: Choose the patterns
+            skill: awesome-copilot-azure:cloud-design-patterns
+            prompt: >-
+              Which patterns fit order integration between a shop, a warehouse and an ERP: queue-based load
+              levelling, competing consumers, outbox, retry and circuit breaker? Explain the trade-offs.
+            output: The chosen patterns with reasons.
+          - title: Review the event contracts
+            skill: architecture-docs:api-design-review
+            prompt: Review the OrderPlaced, OrderPicked and OrderInvoiced event schemas for versioning, idempotency keys and required fields.
+            output: Contract findings and fixes.
+          - title: Model the state store
+            skill: awesome-copilot-azure:cosmosdb-datamodeling
+            prompt: Design the Cosmos DB model for order state and processed message ids, with partition keys for sale-day load.
+            output: A data model and access patterns.
+        gate: The shop, warehouse and ERP teams accept the contracts.
+      - name: Build the handlers
+        stage: build
+        lead: developer
+        goal: Write small, idempotent functions with safe messaging.
+        steps:
+          - title: Create the functions
+            skill: azure-functions:azure-functions-create
+            prompt: Create a .NET isolated Functions project with Service Bus triggers for each order event and an HTTP health endpoint.
+            output: A Functions project with triggers.
+          - title: Handle messages safely
+            skill: azure-sdk-dotnet:azure-servicebus-dotnet
+            prompt: Implement sessions per order, dead-lettering after five attempts and duplicate detection in the handlers.
+            output: Handlers with retry and dead-letter handling.
+          - title: Use managed identity
+            skill: azure-sdk-dotnet:azure-identity-dotnet
+            prompt: Use DefaultAzureCredential with a user-assigned managed identity for Service Bus and Cosmos DB, with no connection strings.
+            output: Identity-based connections.
+        gate: Replaying the same message twice changes nothing.
+      - name: Test
+        stage: test
+        lead: developer
+        goal: Catch configuration and logic mistakes before they reach Azure.
+        steps:
+          - title: Check the workspace
+            skill: azure-functions:azure-functions-doctor
+            prompt: Check the Functions workspace for host.json, binding and configuration problems.
+            output: Prioritised findings.
+          - title: Write the tests
+            skill: dotnet-test:code-testing
+            prompt: Write unit tests for each handler, including duplicates, out-of-order events and poison messages.
+            output: Tests that run in the pipeline.
+        gate: Tests pass, including the duplicate and poison message cases.
+      - name: Release
+        stage: release
+        lead: devops
+        goal: Deploy infrastructure and code together from the pipeline.
+        steps:
+          - title: Prepare the infrastructure
+            skill: azure:azure-prepare
+            prompt: Prepare Terraform for the Function App on the Flex Consumption plan, Service Bus Premium, Cosmos DB and Application Insights.
+            output: Infrastructure code and a deployment plan.
+          - title: Build the pipeline
+            skill: terraform-platform:terraform-github-pipeline
+            prompt: Build the GitHub Actions pipeline that plans on pull requests and applies and deploys from main with OIDC.
+            output: A workflow with environments and approvals.
+        gate: A change reaches production only through the pipeline.
+      - name: Run it
+        stage: operate
+        lead: devops
+        goal: See failures and backlogs before customers notice.
+        steps:
+          - title: Diagnose function problems
+            skill: azure-functions:azure-functions-diagnostics
+            prompt: The OrderPicked function stopped processing at 14:05; diagnose it from logs and metrics.
+            output: The cause and the fix.
+          - title: Troubleshoot messaging
+            skill: azure:azure-messaging
+            prompt: The dead-letter queue for warehouse orders is growing; find out why and how to replay safely.
+            output: The cause and a replay plan.
+        gate: Alerts fire on dead-letter growth and queue age.
+      - name: Make it resilient
+        stage: optimise
+        lead: architect
+        goal: Prepare for sale days and regional failure.
+        steps:
+          - title: Assess reliability
+            skill: azure:azure-reliability
+            prompt: Assess zone redundancy, health probes and failover for the order integration and stage the changes.
+            output: A reliability checklist with staged changes.
+          - title: Apply Functions best practice
+            skill: azure-functions:azure-functions-best-practices
+            prompt: Review the Function App for concurrency, scaling limits and cold start settings for a sale day at ten times normal load.
+            output: Settings to change before the next sale.
+        gate: A load test at ten times normal traffic passes.
+    outcomes:
+      - Time from order placed to the warehouse.
+      - Duplicate orders in the warehouse (aim for none).
+      - Messages in dead-letter older than an hour.
+      - Manual reruns per month.
+    guardrails:
+      - No connection strings; every connection uses managed identity.
+      - Handlers are idempotent, and replay is a documented, tested procedure.
+      - Infrastructure changes only through the pipeline.
+    related: [greenfield-api-service, incident-to-postmortem, oracle-to-postgresql]
+
+  - id: m365-copilot-agent-plugin
+    title: Declarative agent with an API plugin for Microsoft 365 Copilot
+    icon: "🤝"
+    type: greenfield
+    approach: pro-code
+    industry: Professional services
+    personas: [developer, architect, security]
+    summary: >-
+      Developers build a declarative agent for Microsoft 365 Copilot that answers account managers'
+      questions from the CRM and project systems through an API plugin, with least-privilege access and
+      an evaluation suite.
+    situation: >-
+      Account managers prepare for client meetings by opening the CRM, the project system and their email.
+      The firm already pays for Microsoft 365 Copilot and wants an agent there rather than another app. The
+      CRM has a REST API, and security insists the agent only sees what the signed-in user could see.
+    goals:
+      - A declarative agent in Microsoft 365 Copilot and Teams for account managers.
+      - An API plugin for client, opportunity and project data, with adaptive cards.
+      - Delegated, least-privilege access so the agent sees only what the user can.
+      - An evaluation suite that runs before every release.
+    prerequisites:
+      - Microsoft 365 Copilot licences and permission to upload custom agents.
+      - The Microsoft 365 Agents Toolkit and Node.js.
+      - An API for the CRM and project data that accepts Entra ID tokens.
+    mcp: [microsoft-docs]
+    phases:
+      - name: Design the agent
+        stage: design
+        lead: architect
+        goal: Decide what the agent answers and which data it needs.
+        steps:
+          - title: Scope the agent
+            skill: microsoft-365-agents-toolkit:declarative-agent-developer
+            prompt: >-
+              Plan a declarative agent for account managers: instructions, conversation starters, capabilities
+              and the API plugin it needs for client briefs.
+            output: An agent plan and manifest outline.
+          - title: Find the Graph endpoints
+            skill: msgraph-developer-skills:endpoint-resolver
+            prompt: Which Microsoft Graph endpoints and least-privileged delegated permissions do we need to add the user's recent emails and meetings with a client?
+            output: Endpoints and permissions.
+        gate: Security approves the data the agent will use.
+      - name: Build the plugin and agent
+        stage: build
+        lead: developer
+        goal: Build the API plugin and the agent in TypeSpec.
+        steps:
+          - title: Create the agent
+            skill: awesome-copilot-business-apps:typespec-create-agent
+            prompt: Create a TypeSpec declarative agent called Client Brief with instructions, capabilities and conversation starters.
+            output: The agent in TypeSpec.
+          - title: Create the API plugin
+            skill: awesome-copilot-business-apps:typespec-create-api-plugin
+            prompt: Create a TypeSpec API plugin for the CRM with OAuth, and operations for clients, opportunities and projects.
+            output: The API plugin with authentication.
+          - title: Add operations and cards
+            skill: awesome-copilot-business-apps:typespec-api-operations
+            prompt: Add GET operations for open opportunities and project health with adaptive cards for each.
+            output: Operations with adaptive cards.
+        gate: The agent answers a client brief in the developer tenant.
+      - name: Secure access
+        stage: secure
+        lead: security
+        goal: Make sure the agent acts only as the signed-in user, with the least permission.
+        steps:
+          - title: Register the API
+            skill: azure:entra-app-registration
+            prompt: Register the CRM API and the plugin client with delegated scopes only, and admin consent for the read scopes.
+            output: App registrations and scopes.
+          - title: Review the code
+            skill: engineering-standards:secure-coding
+            prompt: Review the API for authorization checks on every operation, so one account manager cannot read another team's clients.
+            output: Findings with fixes.
+        gate: A user from another team gets nothing back for a client they do not own.
+      - name: Evaluate
+        stage: test
+        lead: developer
+        goal: Measure the agent's answers before and after every change.
+        steps:
+          - title: Build the evaluation suite
+            skill: microsoft-365-agents-toolkit:m365-agent-evaluator
+            prompt: Create and run an evaluation suite of 60 client-brief questions with expected facts, and summarise the failures.
+            output: Evaluation results.
+        gate: The suite passes the agreed bar.
+      - name: Release
+        stage: release
+        lead: developer
+        goal: Publish the agent to the account managers' tenant.
+        steps:
+          - title: Provision and publish
+            skill: microsoft-365-agents-toolkit:teams-app-developer
+            prompt: Provision the API, package the agent and publish it to the organisation's app catalogue for the account managers group.
+            output: The agent available in Copilot and Teams.
+        gate: The admin approves the agent in the Microsoft 365 admin centre.
+    outcomes:
+      - Time to prepare for a client meeting.
+      - Weekly active account managers using the agent.
+      - Evaluation score per release.
+      - Answers exposing data the user could not see (aim for none).
+    guardrails:
+      - Delegated permissions only; the agent never uses an application permission to read client data.
+      - Every release runs the evaluation suite.
+      - The agent is published to a named group, not the whole tenant.
+    related: [rag-assistant-foundry, customer-service-agent, ai-teammate-agent365]
+
   # ---------------------------------------------------------- Run and optimise
   - id: incident-to-postmortem
     title: Production incident from alert to blameless postmortem
     icon: "🚨"
     type: brownfield
+    approach: pro-code
     industry: Retail
     personas: [devops, developer]
     summary: >-
@@ -1677,6 +3252,7 @@ scenarios:
     title: Cut Azure spend without cutting reliability
     icon: "💰"
     type: brownfield
+    approach: pro-code
     industry: Cross-industry
     personas: [architect, devops]
     summary: >-
@@ -1792,6 +3368,7 @@ scenarios:
     title: Regulatory change, policy gaps and KYC in a bank
     icon: "🏦"
     type: hybrid
+    approach: low-code
     industry: Financial services
     personas: [architect, security, lowcode]
     audience: Compliance, risk and KYC analysts, with the agent platform team
@@ -1892,6 +3469,7 @@ scenarios:
     title: Prior authorisation and denial appeals in a health system
     icon: "🏥"
     type: hybrid
+    approach: low-code
     industry: Healthcare
     personas: [security, architect]
     audience: Utilisation management nurses and revenue cycle teams
@@ -1995,6 +3573,7 @@ scenarios:
     title: Plant maintenance, quality and supply disruptions
     icon: "🏭"
     type: hybrid
+    approach: low-code
     industry: Manufacturing
     personas: [architect, lowcode, data]
     audience: Maintenance planners, quality engineers and supply planners

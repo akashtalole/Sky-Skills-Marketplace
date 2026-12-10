@@ -58,6 +58,10 @@ jobs:
           scripts/install-skills.sh --dest "$RUNNER_TEMP/scenario" --scenario azure-landing-zone
           test -f "$RUNNER_TEMP/scenario/azure-landing-zone/SKILL.md"
           test -f "$RUNNER_TEMP/scenario/azure-enterprise-infra-planner/SKILL.md"
+          scripts/install-skills.sh --dest "$RUNNER_TEMP/approach" --approach low-code
+          test -f "$RUNNER_TEMP/approach/setup-datamodel/SKILL.md"
+          test -f "$RUNNER_TEMP/approach/analyze-variants/SKILL.md"
+          test ! -e "$RUNNER_TEMP/approach/struts-to-spring"
           scripts/install-skills.sh --dest "$RUNNER_TEMP/lifecycle" --stage test --track platform
           test -f "$RUNNER_TEMP/lifecycle/terraform-test/SKILL.md"
           test -f "$RUNNER_TEMP/lifecycle/azure-validate/SKILL.md"

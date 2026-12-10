@@ -901,3 +901,143 @@ a.stage-tag:hover { background: rgba($link-color, .22); }
 }
 .stage-ref-q { font-size: 13px; opacity: .75; }
 .main-content .stage-ref-table { margin-bottom: $sp-3; font-size: 13px; td:first-child { white-space: nowrap; } }
+
+// ---------------------------------------------------------------- scenario build approach
+// Low-code, pro-code and fusion use fixed hues; tints are translucent so they work on both colour schemes.
+$approach-hues: ("low-code": #7c3aed, "pro-code": #2563eb, "fusion": #0d9488);
+
+.approach-tag,
+.approach-dot {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+  color: $body-text-color;
+  text-decoration: none;
+  vertical-align: middle;
+}
+a.approach-tag:hover { text-decoration: underline; }
+.approach-dot { font-size: 10px; padding: 0 6px; margin-left: 2px; opacity: .9; }
+.scenario-badges .approach-tag { font-size: 12px; padding: 2px 9px; }
+
+@each $id, $hue in $approach-hues {
+  .approach-tag.approach-#{$id},
+  .approach-dot.approach-#{$id} {
+    background: rgba($hue, .14);
+    box-shadow: inset 0 0 0 1px rgba($hue, .45);
+  }
+  .approach-seg.approach-#{$id} { background: $hue; }
+  .approach-col.approach-#{$id} { border-top-color: $hue; }
+}
+
+.approach-split {
+  display: flex;
+  gap: 3px;
+  margin: $sp-4 0 $sp-3;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.approach-seg {
+  flex-basis: 0;
+  min-width: 8.5rem;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $sp-2;
+  padding: 10px 14px;
+  border: 0;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity .15s, filter .15s;
+  &:hover { filter: brightness(1.08); }
+  &:focus-visible { outline: 3px solid $link-color; outline-offset: -3px; }
+  &.is-dimmed { opacity: .35; }
+}
+.approach-seg-count {
+  min-width: 1.75rem;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgba(#fff, .22);
+  text-align: center;
+}
+
+.approach-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: $sp-3;
+  margin-bottom: $sp-6;
+  @media (max-width: 56rem) { grid-template-columns: minmax(0, 1fr); }
+}
+.approach-col {
+  padding: $sp-3 $sp-4 $sp-2;
+  border: 1px solid $border-color;
+  border-top: 4px solid $border-color;
+  border-radius: 10px;
+  transition: opacity .15s;
+  h3 { margin: 0 0 $sp-1; font-size: 16px !important; }
+  &:has(.is-dimmed) { opacity: .55; }
+}
+.approach-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: $body-heading-color;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  &:hover { color: $link-color; }
+  &.is-active { color: $link-color; }
+}
+.approach-count {
+  padding: 0 8px;
+  border-radius: 999px;
+  background: $sidebar-color;
+  border: 1px solid $border-color;
+  font-size: 12px;
+}
+.approach-desc { font-size: 13px !important; margin: 0 0 $sp-2; opacity: .85; }
+.main-content .approach-list {
+  margin: 0;
+  padding: 0;
+  > li {
+    list-style: none;
+    padding: 6px 0;
+    border-top: 1px solid $border-color;
+    font-size: 14px;
+    line-height: 1.35;
+    &::before { content: none !important; }
+  }
+}
+.approach-meta { display: block; font-size: 12px; opacity: .7; }
+
+// Lifecycle heatmap approach filter
+.sdlc-approach {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: $sp-3 0 $sp-2;
+}
+.sdlc-approach-label {
+  margin-right: $sp-1;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  opacity: .75;
+}
+@each $id, $hue in $approach-hues {
+  .sdlc-track-btn.approach-#{$id}.is-active { background: $hue; border-color: $hue; }
+}
+.matrix .approach-dot { margin-left: 4px; }
+.approach-links .approach-tag { font-size: 13px; padding: 2px 10px; margin: 0 2px; }

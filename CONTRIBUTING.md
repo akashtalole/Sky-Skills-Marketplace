@@ -47,7 +47,8 @@ catalog site updates automatically.
 ## Scenarios
 
 End-to-end scenarios live in [`scenarios.yml`](scenarios.yml). Every step references a skill as
-`<plugin>:<skill>`, and `make validate` fails if one doesn't exist. See
+`<plugin>:<skill>`, and `make validate` fails if one doesn't exist. Each scenario has a `type` (greenfield,
+brownfield or hybrid) and an `approach` (low-code, pro-code or fusion). See
 [Add a scenario](https://akashtalole.github.io/Sky-Skills-Marketplace/contributing/#add-a-scenario) for the format.
 
 ## App lifecycle
