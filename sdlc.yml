@@ -1,0 +1,543 @@
+# Enterprise application lifecycle: the stages every app goes through, the kinds of app
+# (tracks) an enterprise builds, and the skills that carry each stage for each track.
+#
+# scripts/catalog.py validates every reference in this file and generates the
+# App lifecycle page of the site from it. scripts/install-skills.sh reads it for
+# --stage and --track, so keep the layout: stages list items start with "  - id:",
+# track keys under "tracks:" are indented six spaces and skill entries start with
+# "        - skill:". Skills are referenced as <plugin>:<skill>.
+#
+# Scenario phases in scenarios.yml point at these stage ids with "stage:".
+
+tracks:
+  - id: pro-code
+    name: Pro-code apps
+    icon: "💻"
+    description: Web apps, APIs and services in .NET, Java, TypeScript and Python on Azure, delivered from GitHub or Azure DevOps.
+  - id: low-code
+    name: Low-code apps
+    icon: "🧩"
+    description: Canvas, model-driven and code apps, Power Automate flows, Power Pages sites and Dataverse, delivered by fusion teams.
+  - id: agents
+    name: AI agents
+    icon: "🤖"
+    description: Copilot Studio, Microsoft Foundry, Microsoft 365 and Agent 365 agents, with knowledge, tools, identity and evaluations.
+  - id: data
+    name: Data & analytics
+    icon: "📊"
+    description: Microsoft Fabric lakehouses, pipelines and real-time data, semantic models and Power BI reports.
+  - id: platform
+    name: Platform & infrastructure
+    icon: "🏗️"
+    description: Landing zones, Terraform, AKS, pipelines and the paved road that every application team builds on.
+
+stages:
+  - id: plan
+    name: Plan
+    icon: "🧭"
+    question: What are we building, for whom, and how will we know it worked?
+    summary: >-
+      Turn an idea, an inherited system or a change request into agreed scope, success measures and a backlog the
+      team can start on. Brownfield work starts here too: inventory what exists before deciding what to change.
+    personas: [architect, devops]
+    artifacts:
+      - Kickoff brief or assessment report
+      - Success measures and quality attributes
+      - Epics, features and stories with acceptance criteria
+      - Risk list and decision backlog
+    checklist:
+      - Goals, users and success measures are written down and agreed.
+      - For brownfield work, existing systems, data and dependencies are inventoried.
+      - The first two iterations are broken into stories with acceptance criteria.
+      - Risks and hard-to-reverse decisions are listed with owners.
+    gate: Scope, success measures and the first two iterations are agreed and in the backlog.
+    mcp: [mcp-azure-devops, mcp-github, mcp-azure]
+    tracks:
+      pro-code:
+        - skill: delivery-playbooks:greenfield-kickoff
+          use: Run the kickoff for a new app - goals, quality attributes, risks and the first decisions.
+        - skill: pro-code-delivery:brownfield-codebase-assessment
+          use: Assess an inherited codebase from evidence before anyone changes it.
+        - skill: azure-devops-platform:ado-boards-planning
+          use: Break the goal or PRD into epics, features and stories in Azure Boards.
+        - skill: awesome-copilot-docs-planning:prd
+          use: Draft a product requirements document from a rough idea.
+      low-code:
+        - skill: powercat-architecture-advisor:powercat-pp-architecture-advisor
+          use: Check that Power Platform fits, and choose the app type and architecture.
+        - skill: low-code-fusion:fusion-team-delivery
+          use: Agree what makers build and what pro developers build, and how they hand over.
+        - skill: process-intelligence:investigate-process
+          use: Mine the current process to find where an app or flow pays off.
+      agents:
+        - skill: low-code-fusion:copilot-studio-enterprise
+          use: Scope the agent - users, tasks, success measures and what it must never do.
+        - skill: sharepoint-skills:knowledge-readiness-advisor
+          use: Check whether the SharePoint content is ready to ground an agent.
+        - skill: cat-agent-skills-community:ai-first-process-redesign
+          use: Redesign the process around the agent instead of bolting the agent on.
+      data:
+        - skill: fabric-skills:e2e-fabric-cost-estimation
+          use: Size Fabric capacity before you build or migrate.
+        - skill: fabric-skills:search-consumption-cli
+          use: Find the Fabric items that already exist across workspaces before building new ones.
+      platform:
+        - skill: delivery-playbooks:brownfield-onboarding
+          use: Discover an inherited Azure estate and bring it under control.
+        - skill: azure:azure-resource-lookup
+          use: Inventory what is already deployed across subscriptions.
+        - skill: azure:azure-quotas
+          use: Check quotas and regional capacity before committing to a plan.
+        - skill: azure-devops-platform:ado-to-github-migration
+          use: Plan migration waves from Azure DevOps to GitHub.
+
+  - id: design
+    name: Design
+    icon: "📐"
+    question: How will it be built, and which decisions are expensive to change later?
+    summary: >-
+      Choose the architecture, data model, interfaces and identity, write down the decisions and model the threats
+      while changing them is still cheap.
+    personas: [architect, security]
+    artifacts:
+      - Architecture and data-flow diagrams
+      - Architecture decision records
+      - API contract or data model
+      - Threat model with mitigations
+    checklist:
+      - Architecture and data flows are drawn and reviewed.
+      - Each hard-to-reverse decision has an ADR.
+      - A threat model exists and its mitigations are backlog items.
+      - Identity, data classification and network boundaries are decided.
+    gate: Architecture, decision records and the threat model are reviewed, and mitigations are in the backlog.
+    mcp: [microsoft-docs, mcp-azure]
+    tracks:
+      pro-code:
+        - skill: pro-code-delivery:greenfield-service-blueprint
+          use: Shape a new service - boundaries, contracts and a production-ready skeleton plan.
+        - skill: architecture-docs:api-design-review
+          use: Review the OpenAPI contract against the enterprise API guidelines.
+        - skill: architecture-docs:adr
+          use: Record each decision with its context, options and consequences.
+        - skill: security-engineering:threat-model-stride
+          use: Model threats from data flows and trust boundaries.
+      low-code:
+        - skill: dataverse:dv-metadata
+          use: Design Dataverse tables, columns and relationships.
+        - skill: dataverse:dv-security
+          use: Design security roles, business units and application users.
+        - skill: powercat-code-apps:design-guide
+          use: Produce a brand-aligned design guide for a code app.
+      agents:
+        - skill: azure:microsoft-foundry
+          use: Choose models, tools and the Foundry project layout for a pro-code agent.
+        - skill: azure:entra-agent-id
+          use: Give the agent its own Entra identity instead of borrowing a user's.
+        - skill: security-engineering:threat-model-stride
+          use: Threat-model prompt injection, data leakage and tool misuse.
+        - skill: awesome-copilot-security:agent-owasp-compliance
+          use: Check the design against the OWASP risks for agentic applications.
+      data:
+        - skill: fabric-skills:e2e-medallion-architecture
+          use: Plan the bronze, silver and gold layers of the data platform.
+        - skill: architecture-docs:adr
+          use: Record capacity, workspace and promotion decisions.
+      platform:
+        - skill: azure:azure-enterprise-infra-planner
+          use: Turn workload needs into a landing zone and subscription design.
+        - skill: delivery-playbooks:well-architected-review
+          use: Review the design against the five Well-Architected pillars.
+        - skill: azure:azure-resource-visualizer
+          use: Draw what already exists before you change it.
+
+  - id: build
+    name: Build
+    icon: "🛠️"
+    question: How do we produce working code, apps and infrastructure that meet the standard?
+    summary: >-
+      Write the code, apps, flows, agents, data pipelines and infrastructure, with the enterprise standards built into
+      the skills instead of a document nobody reads.
+    personas: [developer, lowcode, data, devops]
+    artifacts:
+      - Small pull requests
+      - Terraform modules and environments
+      - Power Platform solutions
+      - Agent definitions, notebooks and semantic models
+    checklist:
+      - Work happens in short-lived branches with small pull requests.
+      - Code and Terraform follow the enterprise standards.
+      - Telemetry is in from the first commit.
+      - Secrets live in Key Vault or pipeline identity, never in code.
+    gate: The feature is complete in a pull request that builds, meets the standards and is ready for review.
+    mcp: [mcp-github, mcp-terraform, canvas-apps, power-automate, fabric-skills]
+    tracks:
+      pro-code:
+        - skill: azure:azure-prepare
+          use: Generate azure.yaml, infrastructure and Dockerfiles for the app.
+        - skill: azure:appinsights-instrumentation
+          use: Add Application Insights telemetry from the first commit.
+        - skill: azure-functions:azure-functions-create
+          use: Scaffold a Functions project or add a new trigger.
+        - skill: engineering-standards:commit-messages
+          use: Write Conventional Commits and clear pull request descriptions.
+      low-code:
+        - skill: canvas-apps:canvas-app
+          use: Build or edit a canvas app with the coauthoring MCP server.
+        - skill: model-apps:app-builder
+          use: Build a model-driven app from a description.
+        - skill: power-automate:build-flow
+          use: Build a complete cloud flow from a description.
+        - skill: code-apps-preview:create-code-app
+          use: Create a Power Apps code app with React and Vite.
+        - skill: power-pages:create-site
+          use: Create a Power Pages site for external users.
+      agents:
+        - skill: copilot-studio:new-topic
+          use: Author Copilot Studio topics as YAML.
+        - skill: copilot-studio:add-knowledge
+          use: Ground the agent in SharePoint or public websites.
+        - skill: copilot-studio:add-action
+          use: Give the agent connector actions.
+        - skill: microsoft-365-agents-toolkit:declarative-agent-developer
+          use: Build a declarative agent for Microsoft 365 Copilot.
+        - skill: agent365:add-workiq-tools
+          use: Add Work IQ MCP tools to a pro-code agent.
+      data:
+        - skill: fabric-skills:spark-cli
+          use: Write and run the Spark notebooks for each lakehouse layer.
+        - skill: fabric-skills:dataflows-cli
+          use: Build Dataflow Gen2 ingestion.
+        - skill: fabric-skills:semantic-model-authoring
+          use: Author the semantic model.
+        - skill: powerbi-authoring:powerbi-report-cli
+          use: Design and author the Power BI reports.
+      platform:
+        - skill: terraform-platform:azure-landing-zone
+          use: Deploy the landing zone with Azure Verified Modules.
+        - skill: terraform-platform:terraform-azure-standards
+          use: Write Terraform that meets the enterprise standard.
+        - skill: mcp-terraform:terraform-mcp-research
+          use: Ground provider and module versions in the live Terraform Registry.
+        - skill: azure-devops-platform:ado-project-as-code
+          use: Manage Azure DevOps projects, repositories and policies as Terraform.
+        - skill: terraform-platform:terraform-brownfield-import
+          use: Bring existing resources under Terraform without recreating them.
+
+  - id: test
+    name: Test
+    icon: "🧪"
+    question: Does it do what we said, and will we find out when it stops?
+    summary: >-
+      Prove behaviour with tests and evaluations, review every change, and keep a baseline so that upgrades and
+      refactors cannot break things silently.
+    personas: [developer, lowcode]
+    artifacts:
+      - Unit, integration and infrastructure tests
+      - Coverage and test-gap report
+      - Behaviour baseline for migrations
+      - Agent evaluation set and results
+    checklist:
+      - New and changed code has tests that would fail if it broke.
+      - Gaps in coverage of changed code are closed or accepted.
+      - Agents have an evaluation set with pass thresholds.
+      - Tests and evaluations run on every pull request.
+    gate: Tests and evaluations pass in CI at the agreed thresholds, and the change is reviewed.
+    mcp: [mcp-github]
+    tracks:
+      pro-code:
+        - skill: dotnet-test:code-testing
+          use: Write, repair or strengthen tests.
+        - skill: dotnet-test:test-gap-analysis
+          use: Find production changes the current tests would miss.
+        - skill: github-copilot-modernization:create-test-baseline
+          use: Freeze today's behaviour before a migration or upgrade.
+        - skill: engineering-standards:code-review
+          use: Review the pull request against the enterprise standard.
+        - skill: awesome-copilot-testing:scoutqa-test
+          use: Run exploratory testing against a running website.
+      low-code:
+        - skill: powercat-overflow:powercat-overflow
+          use: Review every flow in a solution against Microsoft's guidelines.
+        - skill: powercat-canvas-apps:analyze-canvas-performance
+          use: Audit a canvas app for performance and maintainability.
+        - skill: powercat-procode-eval:eval-generator-code-app
+          use: Generate an evaluation suite for a code app.
+        - skill: power-pages:test-site
+          use: Test a Power Pages site before release.
+      agents:
+        - skill: copilot-studio:create-eval-set
+          use: Build a test set for Copilot Studio's Evaluate tab.
+        - skill: copilot-studio:run-eval
+          use: Run evaluations through the Power Platform Evaluation API.
+        - skill: copilot-studio:analyze-evals
+          use: Find the failing patterns in evaluation results.
+        - skill: microsoft-365-agents-toolkit:m365-agent-evaluator
+          use: Create and run evaluations for Microsoft 365 agents.
+        - skill: agent365:test-local
+          use: Run an AI teammate locally in Agents Playground.
+      data:
+        - skill: awesome-copilot-data:sql-code-review
+          use: Review SQL for correctness, security and performance before it ships.
+        - skill: awesome-copilot-data:sql-server-table-reconciliation
+          use: Reconcile tables after a migration to prove nothing was lost.
+      platform:
+        - skill: terraform:terraform-test
+          use: Write .tftest.hcl tests for modules.
+        - skill: azure:azure-validate
+          use: Check configuration, infrastructure and role assignments before deploying.
+        - skill: terraform:terraform-policy
+          use: Write and test policy as code for Terraform plans.
+
+  - id: secure
+    name: Secure & govern
+    icon: "🛡️"
+    question: Is it safe, compliant and governed, and can we prove it?
+    summary: >-
+      Turn on scanning, triage what it finds, review access and apply policy. Security runs through every stage;
+      this stage is where the evidence comes together.
+    personas: [security]
+    artifacts:
+      - Code, secret and dependency scanning
+      - Triaged findings with owners and dates
+      - Access review
+      - Policies and data-loss prevention
+    checklist:
+      - Code, secret and dependency scanning run on every pull request.
+      - High and critical findings are triaged with owners and dates.
+      - Privileged access is reviewed and reduced to least privilege.
+      - Environment, data-loss and resource policies are applied.
+    gate: No untriaged high or critical findings remain, and access and policy have been reviewed.
+    mcp: [mcp-github, mcp-azure]
+    tracks:
+      pro-code:
+        - skill: engineering-standards:secure-coding
+          use: Review code against the OWASP Top 10 and the secure coding rules.
+        - skill: awesome-copilot-security:codeql
+          use: Turn on CodeQL code scanning.
+        - skill: awesome-copilot-security:secret-scanning
+          use: Turn on secret scanning and push protection.
+        - skill: github-copilot-modernization:cve-remediation
+          use: Find and upgrade vulnerable dependencies.
+        - skill: security-engineering:security-findings-triage
+          use: Triage Defender for Cloud and GitHub Advanced Security findings by risk.
+      low-code:
+        - skill: low-code-fusion:power-platform-governance
+          use: Set environment strategy, Managed Environments and data policies.
+        - skill: power-pages:security-review
+          use: Review a Power Pages site's security.
+        - skill: power-pages:audit-permissions
+          use: Audit table permissions and web roles.
+      agents:
+        - skill: agent365:purview-dlp-integration
+          use: Add Purview data-loss prevention and audit to an agent.
+        - skill: sharepoint-skills:permission-report
+          use: Find oversharing in the content the agent can read.
+        - skill: cat-agent-skills-community:agent-red-team
+          use: Red-team a Copilot Studio agent before launch.
+        - skill: awesome-copilot-security:mcp-security-audit
+          use: Audit the MCP servers the agent uses.
+      data:
+        - skill: fabric-skills:fabric-policies-cli
+          use: Author and review Fabric governance policies.
+        - skill: fabric-skills:onelake-catalog-cli
+          use: Curate and govern the OneLake catalog.
+        - skill: fabric-skills:databasehub-cli
+          use: Check the inventory, health and security posture of databases.
+      platform:
+        - skill: security-engineering:iac-security-review
+          use: Review Terraform and Bicep for exposure and misconfiguration.
+        - skill: security-engineering:azure-identity-review
+          use: Review privileged Azure RBAC and Entra ID access.
+        - skill: azure:azure-compliance
+          use: Run compliance and security audits with azqr.
+        - skill: azure-devops:security-alert-review
+          use: Review Advanced Security alerts in Azure Repos.
+
+  - id: release
+    name: Release
+    icon: "🚀"
+    question: How does a change reach production safely and repeatably?
+    summary: >-
+      Promote through environments with pipelines, approvals and a rollback plan, prove where the build came from,
+      and tell people what changed.
+    personas: [devops]
+    artifacts:
+      - Pipeline templates
+      - Promotion from dev to test to production
+      - Build provenance
+      - Release notes
+    checklist:
+      - Every deployment goes through a pipeline built from a template, never by hand.
+      - Cloud access uses workload identity federation with no stored secrets.
+      - Production has approvals and a tested rollback.
+      - Release notes are generated from the commits.
+    gate: The change is in production through the pipeline, with approvals and a rollback plan.
+    mcp: [mcp-azure-devops, mcp-github]
+    tracks:
+      pro-code:
+        - skill: azure:azure-deploy
+          use: Deploy a prepared application with the Azure Developer CLI.
+        - skill: terraform-platform:terraform-github-pipeline
+          use: Run Terraform from GitHub Actions with OpenID Connect.
+        - skill: security-engineering:pipeline-supply-chain
+          use: Harden the pipeline and add build provenance.
+        - skill: devops-toolkit:release-notes
+          use: Generate release notes from the commits.
+      low-code:
+        - skill: low-code-fusion:power-platform-alm
+          use: Promote solutions from dev to test to production with pipelines.
+        - skill: dataverse:dv-solution
+          use: Export, import and promote Dataverse solutions.
+        - skill: power-pages:setup-pipeline
+          use: Set up deployment pipelines for a Power Pages site.
+        - skill: code-apps-preview:deploy
+          use: Build and deploy a code app.
+      agents:
+        - skill: copilot-studio:manage-agent
+          use: Push and pull agent content between local files and the cloud.
+        - skill: mcs-assistant:publish-agent
+          use: Publish the agent with the Power Platform CLI.
+        - skill: low-code-fusion:power-platform-alm
+          use: Promote the agent's solution across environments.
+      data:
+        - skill: fabric-skills:git-integration-operations-cli
+          use: Connect Fabric workspaces to Git.
+        - skill: fabric-skills:deployment-pipelines-authoring-cli
+          use: Promote items through Fabric deployment pipelines.
+        - skill: fabric-skills:variable-library-cli
+          use: Keep per-environment settings in a variable library.
+      platform:
+        - skill: terraform-platform:terraform-ado-pipeline
+          use: Run Terraform in Azure Pipelines with workload identity federation.
+        - skill: azure-devops-platform:ado-pipeline-templates
+          use: Give every pipeline a central extends template.
+        - skill: azure-devops-platform:ado-repo-governance
+          use: Apply branch policies across every repository.
+
+  - id: operate
+    name: Operate
+    icon: "📡"
+    question: Is it healthy, and when it isn't, how fast do we recover?
+    summary: >-
+      Watch health from real signals, diagnose incidents from evidence with read-only tools first, and learn from
+      every outage.
+    personas: [devops, developer]
+    artifacts:
+      - Health signals, dashboards and alerts
+      - Runbooks
+      - Incident timeline
+      - Blameless postmortem with actions
+    checklist:
+      - The user journeys that matter have health signals and alerts.
+      - On-call engineers know the runbook and the read-only diagnostics.
+      - Each incident ends with a verified fix and a blameless postmortem.
+      - Postmortem actions are in the backlog with owners.
+    gate: Service objectives are met, and every incident has a postmortem with tracked actions.
+    mcp: [mcp-azure, azure-observability, mcp-azure-devops]
+    tracks:
+      pro-code:
+        - skill: azure:azure-diagnostics
+          use: Debug production issues with AppLens, Azure Monitor and resource health.
+        - skill: azure-observability:troubleshoot-observability
+          use: Coordinate troubleshooting from application and agent telemetry.
+        - skill: dotnet-diag:dotnet-trace-collect
+          use: Capture traces to diagnose .NET performance in production.
+        - skill: devops-toolkit:incident-postmortem
+          use: Write a blameless postmortem from notes, chat and alerts.
+      low-code:
+        - skill: power-automate:diagnose-flow
+          use: Diagnose a failed flow run end to end.
+        - skill: power-pages:diagnose-deployment
+          use: Diagnose a failing Power Pages deployment.
+        - skill: dataverse:dv-admin
+          use: Run retention, bulk delete and environment administration.
+      agents:
+        - skill: azure-observability:assess-observability-health
+          use: Assess a Foundry agent's health from its telemetry.
+        - skill: agent365:instrument-observability
+          use: Instrument Agent 365 observability so the agent's activity is visible.
+        - skill: foundry-iq-skills:foundry-iq
+          use: Troubleshoot search indexes and grounding for document-based agents.
+      data:
+        - skill: fabric-skills:activator-cli
+          use: Alert on data conditions with Fabric Activator.
+        - skill: fabric-skills:eventhouse-cli
+          use: Query real-time telemetry in Eventhouse and KQL databases.
+        - skill: azure:azure-kusto
+          use: Analyse logs and telemetry with KQL.
+      platform:
+        - skill: aks-skills:aks-troubleshooting
+          use: Investigate live AKS incidents with read-only evidence.
+        - skill: mcp-azure:azure-mcp-operations
+          use: Answer questions about the live estate through the Azure MCP Server.
+        - skill: azure-sre-agent:azure-sre-agent-canvas
+          use: Investigate failing apps with Azure SRE Agent.
+        - skill: azure-support:azure-support
+          use: Check Service Health and Resource Health before raising a support case.
+
+  - id: optimise
+    name: Optimise
+    icon: "📈"
+    question: What should we improve, retire or modernise next?
+    summary: >-
+      Cut cost, raise reliability and performance, and modernise whatever is holding the team back, then feed the
+      results into the next round of planning.
+    personas: [architect, devops]
+    artifacts:
+      - Cost baseline and savings plan
+      - Prioritised Advisor and Well-Architected actions
+      - Upgrade or modernisation roadmap
+      - Retirement list
+    checklist:
+      - Spend is tagged, budgeted and reviewed every month.
+      - Advisor and Well-Architected findings are prioritised.
+      - Upgrades and end-of-support dates are on the roadmap.
+      - Improvements go back into the Plan backlog.
+    gate: Improvements are prioritised in the backlog and the next cycle starts.
+    mcp: [azure-cost, azure-advisor, mcp-azure]
+    tracks:
+      pro-code:
+        - skill: github-copilot-modernization:assessment
+          use: Assess a Java, .NET or JavaScript app for modernisation on Azure.
+        - skill: pro-code-delivery:modernization-roadmap
+          use: Turn an assessment into a phased modernisation roadmap.
+        - skill: dotnet-upgrade:migrate-dotnet9-to-dotnet10
+          use: Move a .NET app to the next release and fix breaking changes.
+        - skill: dotnet-diag:analyzing-dotnet-performance
+          use: Find .NET performance anti-patterns.
+        - skill: azure:azure-upgrade
+          use: Upgrade plans, tiers and Azure SDK dependencies.
+      low-code:
+        - skill: powercat-migration-factory:infopath-to-canvas
+          use: Move InfoPath forms to canvas apps.
+        - skill: process-intelligence:analyze-performance
+          use: Find bottlenecks, waiting and handoffs in the process.
+        - skill: powercat-overpage:powercat-overpage
+          use: Review Power Pages sites for performance, accessibility and maintainability.
+        - skill: powercat-governance:dev-environment-deprecation-report
+          use: Find developer environments to retire.
+      agents:
+        - skill: azure:microsoft-foundry
+          use: Evaluate, optimise and fine-tune Foundry agents and models.
+        - skill: azure:azure-aigateway
+          use: Add semantic caching and token limits with an AI gateway.
+        - skill: awesome-copilot-ai-agents:eval-driven-dev
+          use: Improve the agent by evaluation-driven development.
+      data:
+        - skill: fabric-skills:synapse-migration
+          use: Convert Synapse workspaces to Fabric.
+        - skill: fabric-skills:databricks-migration
+          use: Port Databricks notebooks and jobs to Fabric.
+        - skill: fabric-skills:pipeline-migration
+          use: Move Synapse pipelines to Fabric Data Factory.
+      platform:
+        - skill: azure-cost:cost-optimization
+          use: Right-size resources and analyse reservations and savings plans.
+        - skill: azure-advisor:azure-advisor-cost-optimization
+          use: Validate idle-resource findings before deleting anything.
+        - skill: aks-skills:aks-cost-optimization
+          use: Improve AKS bin packing and node scaling.
+        - skill: azure-cost:cost-governance
+          use: Set budgets, alerts, tags and policy.
+        - skill: delivery-playbooks:well-architected-review
+          use: Review the workload against the Well-Architected pillars.

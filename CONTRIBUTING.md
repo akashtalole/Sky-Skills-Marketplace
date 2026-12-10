@@ -50,6 +50,13 @@ End-to-end scenarios live in [`scenarios.yml`](scenarios.yml). Every step refere
 `<plugin>:<skill>`, and `make validate` fails if one doesn't exist. See
 [Add a scenario](https://akashtalole.github.io/Sky-Skills-Marketplace/contributing/#add-a-scenario) for the format.
 
+## App lifecycle
+
+[`sdlc.yml`](sdlc.yml) maps skills to the eight stages of the application lifecycle for each app track, and drives
+the interactive [App lifecycle](https://akashtalole.github.io/Sky-Skills-Marketplace/sdlc/) page and
+`install-skills.sh --stage/--track`. Each scenario phase names its stage. See
+[Map skills to the lifecycle](https://akashtalole.github.io/Sky-Skills-Marketplace/contributing/#map-skills-to-the-lifecycle).
+
 ## Upstream (vendored) plugins
 
 Plugins with a `.upstream.json` file are copies of an official or community repository. Don't edit them here: the

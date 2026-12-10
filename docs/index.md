@@ -24,6 +24,7 @@ community, each with its source and licence recorded.
 
 [Find your persona kit]({{ '/personas/' | relative_url }}){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
 [See end-to-end scenarios]({{ '/scenarios/' | relative_url }}){: .btn .fs-5 .mb-4 .mb-md-0 .mr-2 }
+[Explore the app lifecycle]({{ '/sdlc/' | relative_url }}){: .btn .fs-5 .mb-4 .mb-md-0 .mr-2 }
 [Browse the catalog]({{ '/catalog/' | relative_url }}){: .btn .fs-5 .mb-4 .mb-md-0 .mr-2 }
 [Install in 2 minutes]({{ '/install/' | relative_url }}){: .btn .fs-5 .mb-4 .mb-md-0 }
 </div>
@@ -37,6 +38,7 @@ community, each with its source and licence recorded.
   <div class="stat"><div class="stat-value">{{ catalog.stats.mcp_plugins }}</div><div class="stat-label">Plugins with MCP</div></div>
   <div class="stat"><div class="stat-value">{{ catalog.stats.personas }}</div><div class="stat-label">Persona kits</div></div>
   <div class="stat"><div class="stat-value">{{ catalog.stats.scenarios }}</div><div class="stat-label">End-to-end scenarios</div></div>
+  {% if catalog.sdlc %}<div class="stat"><div class="stat-value">{{ catalog.sdlc.stats.stages }}</div><div class="stat-label">Lifecycle stages mapped</div></div>{% endif %}
 </div>
 
 ## Start with your persona
@@ -96,6 +98,22 @@ agents. Every step names the skill, what to ask and the gate to pass, across {{ 
 </ol>
 
 [Explore all scenarios]({{ '/scenarios/' | relative_url }}){: .btn .btn-outline }
+{% endif %}
+
+{% if catalog and catalog.sdlc %}
+## Across the app lifecycle
+
+The same skills, arranged by the stage of the application lifecycle they carry, for pro-code apps, low-code apps,
+AI agents, data platforms and the infrastructure underneath. Select a stage to explore its skills, exit checklist and
+the scenario phases that use it, then build a kit to install.
+
+<ol class="lifecycle-strip">
+{% for st in catalog.sdlc.stages %}
+  <li class="is-on"><a href="{{ st.url | relative_url }}" title="{{ st.question }}"><span class="ls-icon" aria-hidden="true">{{ st.icon }}</span><span class="ls-name">{{ st.name }}</span><span class="ls-count">{{ st.skill_count }}</span></a></li>
+{% endfor %}
+</ol>
+
+[Explore the app lifecycle]({{ '/sdlc/' | relative_url }}){: .btn .btn-outline }
 {% endif %}
 
 ## Quick start

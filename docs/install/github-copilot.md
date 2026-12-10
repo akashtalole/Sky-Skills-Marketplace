@@ -103,6 +103,7 @@ If you'd rather not install plugins, copy skills to your personal folder:
 ```bash
 ./scripts/install-skills.sh --target copilot --persona devops  # one persona kit
 ./scripts/install-skills.sh --target copilot --scenario azure-landing-zone  # one scenario's skills
+./scripts/install-skills.sh --target copilot --stage test --track low-code  # one lifecycle stage of one app track
 ./scripts/install-skills.sh --target copilot --tier first-party  # only our own skills
 ./scripts/install-skills.sh --target copilot --skill code-review --skill adr
 ```
@@ -122,7 +123,10 @@ Then run `/skills reload` in an open session, or start a new one.
 | `--persona ID` | Only the plugins in that persona kit: `devops`, `security`, `developer`, `lowcode`, `architect`, `data` (repeatable) |
 | `--scenario ID` | Only the skills an [end-to-end scenario]({{ '/scenarios/' | relative_url }}) uses, e.g. `azure-landing-zone` (repeatable) |
 | `--tier TIER` | Only plugins of that trust tier: `first-party`, `vendor-official`, `community` (repeatable) |
-| `--skill NAME` | Only that skill (repeatable) |
+| `--stage ID` | Only the skills the [app lifecycle]({{ '/sdlc/' | relative_url }}) maps to that stage: `plan`, `design`, `build`, `test`, `secure`, `release`, `operate`, `optimise` or `all` (repeatable) |
+| `--track ID` | Only the skills the app lifecycle maps to that track: `pro-code`, `low-code`, `agents`, `data`, `platform` or `all` (repeatable; combine with `--stage`) |
+| `--skill NAME` | Only skills with that name (repeatable) |
+| `--skill PLUGIN:SKILL` | Add exactly that skill, e.g. `azure:azure-deploy` (repeatable). The [kit builder]({{ '/sdlc/' | relative_url }}#kit) writes these for you |
 | `--force` | Replace skills that already exist |
 | `--dry-run` | Show what would be copied |
 | `--list` | List plugins (with tier) and skills |

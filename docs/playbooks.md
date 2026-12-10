@@ -1,7 +1,7 @@
 ---
 title: Playbooks
 layout: default
-nav_order: 5
+nav_order: 6
 permalink: /playbooks/
 description: "End-to-end greenfield and brownfield delivery playbooks that chain the persona skills together."
 ---

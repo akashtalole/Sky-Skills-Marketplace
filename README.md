@@ -44,6 +44,7 @@ git clone https://github.com/akashtalole/Sky-Skills-Marketplace.git
 cd Sky-Skills-Marketplace
 ./scripts/install-skills.sh --target copilot --persona devops            # one persona kit
 ./scripts/install-skills.sh --target claude --scenario azure-landing-zone # one scenario's skills
+./scripts/install-skills.sh --target copilot --stage test --track low-code  # one lifecycle stage of one app track
 ./scripts/install-skills.sh --target repo --dest ../svc --tier first-party  # ../svc/.github/skills
 ```
 
@@ -78,6 +79,24 @@ points at a skill that doesn't exist.
 | Modernise | Legacy .NET onto Azure · Retire InfoPath, Access and Nintex forms · Business Central quality gate |
 | Build with low-code, data and AI | Fusion-team inspection app · Microsoft Fabric analytics · Copilot Studio help-desk agent · Agent 365 AI teammate |
 | Run and optimise | Incident to blameless postmortem · Cut Azure spend without cutting reliability |
+| Industry outcomes | Regulatory change, policy gaps and KYC in a bank · Prior authorisation and denial appeals · Plant maintenance, quality and supply |
+
+## App lifecycle
+
+The [App lifecycle](https://akashtalole.github.io/Sky-Skills-Marketplace/sdlc/) page maps the skills onto the eight
+stages every enterprise app goes through (plan, design, build, test, secure and govern, release, operate and
+optimise) for five tracks: pro-code apps, low-code apps, AI agents, data and analytics, and platform and
+infrastructure. It is interactive:
+
+- **Lifecycle wheel and track switcher.** Select a stage to see its skills, who leads it, what it produces, the MCP
+  servers it uses, and the scenario phases that sit in it, with example prompts.
+- **Exit checklists.** Tick off each stage's exit criteria; progress is kept in your browser.
+- **Heatmaps.** See where each scenario spends its effort and which persona leads each stage.
+- **Kit builder.** Add skills as you explore and get ready-to-copy install commands for Claude Code, the Copilot CLI
+  or `install-skills.sh`, plus a link to share the kit.
+
+The map lives in [`sdlc.yml`](sdlc.yml), and each scenario phase names its stage. Validation checks every reference,
+and `install-skills.sh --stage <id> --track <id>` installs straight from the same map.
 | Industry outcomes | Bank regulatory change and KYC · Prior authorisation and denial appeals · Plant maintenance, quality and supply |
 
 ## First-party plugins
@@ -120,6 +139,7 @@ commit, licence, and the sources reviewed but not vendored.
 .claude-plugin/marketplace.json     # marketplace manifest (Claude Code + Copilot CLI)
 catalog.yml                         # categories and persona kits (plugins, MCP, greenfield/brownfield steps)
 scenarios.yml                       # end-to-end scenarios: phases, steps (skill, prompt, output) and gates
+sdlc.yml                            # app lifecycle: stages x tracks of skills, checklists and gates
 plugins/<plugin>/
   .claude-plugin/plugin.json        # name, version, owner, license
   .mcp.json                         # MCP servers, for plugins that start one
@@ -130,7 +150,7 @@ templates/skill/SKILL.md            # starting point for new skills
 scripts/catalog.py                  # validate, scaffold, check versions, generate site pages
 scripts/sync_upstream.py            # vendor and bump upstream plugins
 scripts/install-skills.sh           # copy skills into ~/.copilot/skills, .github/skills, ...
-docs/                               # Just the Docs site (catalog, persona and scenario pages generated at build time)
+docs/                               # Just the Docs site (catalog, persona, scenario and lifecycle data generated at build time)
 .github/workflows/                  # validation on every PR, weekly upstream sync PR, Pages deployment
 ```
 

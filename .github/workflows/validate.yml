@@ -58,6 +58,12 @@ jobs:
           scripts/install-skills.sh --dest "$RUNNER_TEMP/scenario" --scenario azure-landing-zone
           test -f "$RUNNER_TEMP/scenario/azure-landing-zone/SKILL.md"
           test -f "$RUNNER_TEMP/scenario/azure-enterprise-infra-planner/SKILL.md"
+          scripts/install-skills.sh --dest "$RUNNER_TEMP/lifecycle" --stage test --track platform
+          test -f "$RUNNER_TEMP/lifecycle/terraform-test/SKILL.md"
+          test -f "$RUNNER_TEMP/lifecycle/azure-validate/SKILL.md"
+          test "$(ls "$RUNNER_TEMP/lifecycle" | wc -l)" -eq 3
+          scripts/install-skills.sh --dest "$RUNNER_TEMP/one" --skill azure:azure-deploy
+          test "$(ls "$RUNNER_TEMP/one")" = azure-deploy
 
   site:
     name: Build catalog site

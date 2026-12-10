@@ -12,6 +12,8 @@
 #   scripts/install-skills.sh --target repo --dest ../svc --persona devops
 #   scripts/install-skills.sh --target agents --tier first-party
 #   scripts/install-skills.sh --target claude --scenario azure-landing-zone
+#   scripts/install-skills.sh --target copilot --stage test --track low-code
+#   scripts/install-skills.sh --target agents --skill azure:azure-deploy
 #   scripts/install-skills.sh --dest /some/dir --skill code-review --skill adr
 #   scripts/install-skills.sh --list
 #
@@ -25,12 +27,14 @@ PLUGINS_DIR="$ROOT/plugins"
 MARKETPLACE="$ROOT/.claude-plugin/marketplace.json"
 TAXONOMY="$ROOT/catalog.yml"
 SCENARIOS="$ROOT/scenarios.yml"
+SDLC="$ROOT/sdlc.yml"
 
 usage() {
   cat <<'USAGE'
 Usage: install-skills.sh [--target copilot|claude|agents|repo] [--dest DIR]
                          [--plugin NAME]... [--persona ID]... [--scenario ID]...
-                         [--tier TIER]... [--skill NAME]... [--force] [--dry-run] [--list]
+                         [--stage ID]... [--track ID]... [--tier TIER]...
+                         [--skill NAME|PLUGIN:SKILL]... [--force] [--dry-run] [--list]
 
 Targets:
   copilot   ~/.copilot/skills          (GitHub Copilot CLI and coding agent, personal)
@@ -45,9 +49,15 @@ Options:
                   security, developer, lowcode, architect, data (repeatable)
   --scenario ID   Only the skills an end-to-end scenario in scenarios.yml uses, e.g.
                   azure-landing-zone, helpdesk-agent (repeatable)
+  --stage ID      Only the skills sdlc.yml maps to this app lifecycle stage: plan,
+                  design, build, test, secure, release, operate, optimise, or all
+                  (repeatable; combine with --track)
+  --track ID      Only the skills sdlc.yml maps to this app track: pro-code,
+                  low-code, agents, data, platform, or all (repeatable)
   --tier TIER     Only plugins of this trust tier: first-party, vendor-official,
                   community (repeatable)
-  --skill NAME    Only this skill (repeatable)
+  --skill NAME    Only this skill (repeatable). Give PLUGIN:SKILL, e.g.
+                  azure:azure-deploy, to add exactly that skill to the selection
   --force         Replace skills that already exist at the destination
   --dry-run       Show what would be copied without copying
   --list          List plugins (with tier) and skills, then exit
@@ -55,8 +65,9 @@ USAGE
 }
 
 target="" dest="" force=0 dry_run=0 list=0
-plugins=() personas=() scenarios=() tiers=() skills=()
-pairs=" "           # "plugin:skill" pairs from --scenario, space-delimited
+plugins=() personas=() scenarios=() stages=() tracks=() tiers=() skills=()
+skill_refs=()       # PLUGIN:SKILL values given to --skill
+pairs=" "           # "plugin:skill" pairs to install, space-delimited
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -65,8 +76,13 @@ while [[ $# -gt 0 ]]; do
     --plugin) plugins+=("${2:?--plugin needs a value}"); shift 2 ;;
     --persona) personas+=("${2:?--persona needs a value}"); shift 2 ;;
     --scenario) scenarios+=("${2:?--scenario needs a value}"); shift 2 ;;
+    --stage) stages+=("${2:?--stage needs a value}"); shift 2 ;;
+    --track) tracks+=("${2:?--track needs a value}"); shift 2 ;;
     --tier) tiers+=("${2:?--tier needs a value}"); shift 2 ;;
-    --skill) skills+=("${2:?--skill needs a value}"); shift 2 ;;
+    --skill)
+      value="${2:?--skill needs a value}"
+      if [[ "$value" == *:* ]]; then skill_refs+=("$value"); else skills+=("$value"); fi
+      shift 2 ;;
     --force) force=1; shift ;;
     --dry-run) dry_run=1; shift ;;
     --list) list=1; shift ;;
@@ -120,6 +136,32 @@ scenario_skills() {
   ' "$SCENARIOS"
 }
 
+# Stage or track ids defined in sdlc.yml ($1 is "stages" or "tracks").
+sdlc_ids() {
+  awk -v want="$1" '
+    /^[a-z]+:/ { section = $1; sub(/:$/, "", section); next }
+    section == want && /^  - id: / { id = $3; gsub(/["'\'']/, "", id); print id }
+  ' "$SDLC"
+}
+
+# "plugin:skill" references sdlc.yml maps to the given stages and tracks
+# (space-separated id lists; an empty list means every stage or track).
+sdlc_skills() {
+  awk -v stages=" $1 " -v tracks=" $2 " '
+    /^stages:/ { in_stages = 1; next }
+    in_stages && /^[^ #]/ { in_stages = 0 }
+    !in_stages { next }
+    /^  - id: / { stage = $3; gsub(/["'\'']/, "", stage); in_tracks = 0; track = ""; next }
+    /^    tracks:/ { in_tracks = 1; next }
+    /^    [a-z]/ { in_tracks = 0; next }
+    in_tracks && /^      [a-z0-9-]+:[ \t]*$/ { track = $1; sub(/:$/, "", track); next }
+    in_tracks && track != "" && /^        - skill: / {
+      ref = $3; gsub(/["'\'']/, "", ref)
+      if ((stages == "  " || index(stages, " " stage " ")) && (tracks == "  " || index(tracks, " " track " "))) print ref
+    }
+  ' "$SDLC"
+}
+
 if [[ $list -eq 1 ]]; then
   while read -r plugin; do
     [[ -d "$PLUGINS_DIR/$plugin" ]] || continue
@@ -157,6 +199,27 @@ for id in ${scenarios[@]+"${scenarios[@]}"}; do
   refs="$(scenario_skills "$id")"
   [[ -n "$refs" ]] || { echo "No such scenario: $id (see scenarios.yml)" >&2; exit 1; }
   while read -r ref; do pairs="$pairs$ref "; done <<< "$refs"
+done
+if [[ ${#stages[@]} -gt 0 || ${#tracks[@]} -gt 0 ]]; then
+  [[ -f "$SDLC" ]] || { echo "sdlc.yml not found" >&2; exit 1; }
+  want_stages="" want_tracks=""
+  for id in ${stages[@]+"${stages[@]}"}; do
+    [[ "$id" == all ]] && { want_stages=""; break; }
+    contains "$id" $(sdlc_ids stages) || { echo "No such stage: $id (see sdlc.yml)" >&2; exit 1; }
+    want_stages="$want_stages $id"
+  done
+  for id in ${tracks[@]+"${tracks[@]}"}; do
+    [[ "$id" == all ]] && { want_tracks=""; break; }
+    contains "$id" $(sdlc_ids tracks) || { echo "No such track: $id (see sdlc.yml)" >&2; exit 1; }
+    want_tracks="$want_tracks $id"
+  done
+  found="$(sdlc_skills "${want_stages# }" "${want_tracks# }")"
+  [[ -n "$found" ]] || { echo "sdlc.yml maps no skills to that stage and track" >&2; exit 1; }
+  while read -r ref; do pairs="$pairs$ref "; done <<< "$found"
+fi
+for ref in ${skill_refs[@]+"${skill_refs[@]}"}; do
+  [[ -f "$PLUGINS_DIR/${ref%%:*}/skills/${ref#*:}/SKILL.md" ]] || { echo "No such skill: $ref (see --list)" >&2; exit 1; }
+  pairs="$pairs$ref "
 done
 for s in ${skills[@]+"${skills[@]}"}; do
   compgen -G "$PLUGINS_DIR/*/skills/$s/SKILL.md" >/dev/null || { echo "No such skill: $s (see --list)" >&2; exit 1; }

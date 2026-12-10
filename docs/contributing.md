@@ -1,7 +1,7 @@
 ---
 title: Publish a skill
 layout: default
-nav_order: 9
+nav_order: 10
 permalink: /contributing/
 description: "Author, test and publish a skill in the Sky Skills Marketplace."
 ---
@@ -35,6 +35,7 @@ plugins/
         template.md, references/…      # optional supporting files
 catalog.yml                            # categories and persona kits
 scenarios.yml                          # end-to-end scenarios
+sdlc.yml                               # app lifecycle: stages, tracks and the skills for each
 scripts/catalog.py                     # validate, scaffold, build the site
 scripts/install-skills.sh              # copy skills into skill folders
 docs/                                  # this site (Just the Docs)
@@ -158,7 +159,7 @@ make serve    # http://127.0.0.1:4000/Sky-Skills-Marketplace/
 | Check | Command |
 |:--|:--|
 | Official manifest validation | `claude plugin validate` on the marketplace and every first-party plugin |
-| Marketplace policy (names, frontmatter, limits, links, duplicates, persona and scenario references) | `python3 scripts/catalog.py validate --strict` |
+| Marketplace policy (names, frontmatter, limits, links, duplicates, persona, scenario and lifecycle references) | `python3 scripts/catalog.py validate --strict` |
 | Changed plugins bump their version | `python3 scripts/catalog.py check-versions --base origin/main` |
 | The catalog site builds | `make site` |
 
@@ -177,12 +178,33 @@ make serve    # http://127.0.0.1:4000/Sky-Skills-Marketplace/
 Each one has a situation, goals, prerequisites, phases and the measures and guardrails that close it. Inside a phase:
 
 - `lead` is a persona id from `catalog.yml` (linked on the page) or a business role such as `Compliance analyst`.
+- `stage` is the [app lifecycle]({{ '/sdlc/' | relative_url }}) stage the phase sits in, such as `design` or `release`.
+  It is required when the lead is a persona, and left out for business-role phases that use the app rather than
+  build it.
 - Each step names a skill as `<plugin>:<skill>`, an example `prompt` and the `output` it produces.
 - `gate` is the evidence that has to exist before the next phase starts.
 
 Add the scenario to one `program` stage, then run `make validate`. Validation fails if a skill, persona, MCP plugin
 or related scenario doesn't exist, so a renamed upstream skill is caught in the weekly sync pull request rather than
 on the live site. Keep outcomes as measures to track, not claimed results, and use made-up organisations.
+
+## Map skills to the lifecycle
+
+The [App lifecycle]({{ '/sdlc/' | relative_url }}) page is generated from
+[`sdlc.yml`](https://github.com/{{ site.data.catalog.repository | default: "akashtalole/Sky-Skills-Marketplace" }}/blob/main/sdlc.yml).
+It defines the tracks (kinds of app) and the stages. Each stage has a question, a summary, the personas that lead
+it, what it produces, an exit checklist, a gate, its MCP plugins and, for each track, the skills that carry it:
+
+```yaml
+    tracks:
+      pro-code:
+        - skill: azure:azure-deploy
+          use: Deploy a prepared application with the Azure Developer CLI.
+```
+
+Keep that layout: `install-skills.sh --stage` and `--track` read the file line by line, and validation fails if the
+YAML and the line-by-line reading disagree. Validation also fails if a skill doesn't exist, a skill is listed twice
+in one track, or two mapped skills share a folder name (skill folders are flat when copied).
 
 ## Upstream (vendored) plugins
 

@@ -4,6 +4,9 @@
 # MCP plugins and related scenarios) and generates one page per scenario under
 # docs/scenarios/. Skills are referenced as <plugin>:<skill>. A phase `lead` is
 # either a persona id from catalog.yml (linked on the page) or a business role.
+# A phase `stage` is a lifecycle stage id from sdlc.yml. It is required when the
+# lead is a persona and left out for business-role phases, which use the app
+# rather than build it.
 #
 # Scenarios are reference designs, not case studies: outcomes are the measures
 # to track, not results anyone has reported.
@@ -58,6 +61,7 @@ scenarios:
     mcp: [mcp-azure-devops, mcp-terraform, mcp-azure]
     phases:
       - name: Frame the platform
+        stage: design
         lead: architect
         goal: Agree scope, quality attributes and the decisions that are expensive to change later.
         steps:
@@ -82,6 +86,7 @@ scenarios:
             output: Three ADRs in `docs/adr`, ready for the architecture board.
         gate: The architecture board accepts the ADRs and the network plan.
       - name: Set up the project as code
+        stage: plan
         lead: devops
         goal: Create the Azure DevOps project, repositories and policies before writing any infrastructure.
         steps:
@@ -106,6 +111,7 @@ scenarios:
             output: A sprint-ready backlog in Azure Boards.
         gate: "`main` is protected in every repo and no service connection holds a secret."
       - name: Build the landing zone
+        stage: build
         lead: devops
         goal: Write the platform in small, reviewed Terraform changes.
         steps:
@@ -129,6 +135,7 @@ scenarios:
             output: Review comments with exact fixes.
         gate: Validate, format and lint pass, and the standards review has no blockers.
       - name: Secure the design
+        stage: secure
         lead: security
         goal: Find exposure and excess privilege before anything reaches production.
         steps:
@@ -152,6 +159,7 @@ scenarios:
             output: Data flow diagram, rated threats and mitigations.
         gate: No high findings open, and the identity model is signed off.
       - name: Ship through the pipeline
+        stage: release
         lead: devops
         goal: Make the pipeline the only way to change the platform.
         steps:
@@ -175,6 +183,7 @@ scenarios:
             output: A central templates repository that every pipeline extends.
         gate: The first application landing zone is vended end to end through a pull request.
       - name: Operate and prove compliance
+        stage: operate
         lead: devops
         goal: Hand over a platform that reports its own health and compliance.
         steps:
@@ -233,6 +242,7 @@ scenarios:
     mcp: [mcp-azure, mcp-terraform, mcp-azure-devops]
     phases:
       - name: Discover
+        stage: plan
         lead: architect
         goal: Know what exists, who owns it and what breaks if it changes.
         steps:
@@ -254,6 +264,7 @@ scenarios:
             output: A Mermaid diagram per resource group.
         gate: Application owners confirm the inventory and agree the import order.
       - name: Import without changes
+        stage: build
         lead: devops
         goal: Generate Terraform that matches what is running, one workload at a time.
         steps:
@@ -275,6 +286,7 @@ scenarios:
             output: Modules that other workloads can reuse.
         gate: Every imported stack plans with no changes.
       - name: Fix what the import revealed
+        stage: secure
         lead: security
         goal: Use the new code to find and fix risky live settings.
         steps:
@@ -298,6 +310,7 @@ scenarios:
             output: A ranked fix list with owners.
         gate: Every high finding has an owner and a date in the backlog.
       - name: Detect drift
+        stage: operate
         lead: devops
         goal: Make the pipeline the only route to production, and catch anything else.
         steps:
@@ -315,6 +328,7 @@ scenarios:
             output: Drift tracked in Azure Boards.
         gate: Two weeks of clean nightly drift checks.
       - name: Close the door
+        stage: secure
         lead: security
         goal: Remove the access that made click-ops possible.
         steps:
@@ -368,6 +382,7 @@ scenarios:
     mcp: [mcp-azure-devops, mcp-github]
     phases:
       - name: Plan the waves
+        stage: plan
         lead: devops
         goal: Know what moves when, and what will not move at all.
         steps:
@@ -385,6 +400,7 @@ scenarios:
             output: An inventory that drives the wave plan.
         gate: Each wave has an owner, a date and a rollback plan.
       - name: Prepare GitHub
+        stage: secure
         lead: security
         goal: Make the secure settings the default before the first repository arrives.
         steps:
@@ -402,6 +418,7 @@ scenarios:
             output: Organisation policy and a reusable workflow baseline.
         gate: The organisation blocks unpinned actions and pushes that contain secrets.
       - name: Move a pilot wave
+        stage: release
         lead: devops
         goal: Prove the method with a real team.
         steps:
@@ -425,6 +442,7 @@ scenarios:
             output: Review comments before the team switches over.
         gate: The pilot team ships a release from GitHub.
       - name: Scale and decommission
+        stage: optimise
         lead: devops
         goal: Repeat by wave and switch off what is no longer used.
         steps:
@@ -478,6 +496,7 @@ scenarios:
     mcp: [mcp-github, mcp-azure]
     phases:
       - name: Model the threats
+        stage: design
         lead: security
         goal: Agree what can go wrong before choosing controls.
         steps:
@@ -496,6 +515,7 @@ scenarios:
             output: Design findings before any code is written.
         gate: Every high-rated threat has a mitigation and an owner.
       - name: Turn on the guardrails
+        stage: secure
         lead: security
         goal: Make scanning and secret protection required, not optional.
         steps:
@@ -517,6 +537,7 @@ scenarios:
             output: "`dependabot.yml` with grouping rules."
         gate: Pull requests cannot merge with failed scans or new secrets.
       - name: Build it securely
+        stage: build
         lead: developer
         goal: Catch issues while the code is being written.
         steps:
@@ -534,6 +555,7 @@ scenarios:
             output: Review comments graded by severity.
         gate: Two approvals, required checks green, and no open high findings.
       - name: Prove the build
+        stage: release
         lead: devops
         goal: Show where every artefact came from.
         steps:
@@ -551,6 +573,7 @@ scenarios:
             output: Findings with fixed workflow snippets.
         gate: Every release image has an attestation that verifies.
       - name: Triage and report
+        stage: secure
         lead: security
         goal: Turn findings into decisions and evidence.
         steps:
@@ -611,6 +634,7 @@ scenarios:
     mcp: [mcp-github, mcp-azure, mcp-terraform]
     phases:
       - name: Shape the service
+        stage: design
         lead: architect
         goal: Decide the hosting model and the API contract, with reasons.
         steps:
@@ -631,6 +655,7 @@ scenarios:
             output: An ADR the team can point to later.
         gate: The contract and the hosting decision are agreed.
       - name: Design for threats
+        stage: design
         lead: security
         goal: Build the mitigations in from the start.
         steps:
@@ -642,6 +667,7 @@ scenarios:
             output: Rated threats with mitigations to build in.
         gate: Mitigations are in the first sprint's backlog.
       - name: Build the skeleton
+        stage: build
         lead: developer
         goal: Get a deployable service with infrastructure in the first week.
         steps:
@@ -663,6 +689,7 @@ scenarios:
             output: Instrumentation code and configuration.
         gate: The service runs locally and in a dev environment from `main`.
       - name: Ship
+        stage: release
         lead: devops
         goal: Release through a pipeline with checks, never by hand.
         steps:
@@ -682,6 +709,7 @@ scenarios:
             output: A running staging deployment.
         gate: Staging passes load and smoke tests.
       - name: Launch and learn
+        stage: operate
         lead: devops
         goal: Know the service is healthy and improve it each sprint.
         steps:
@@ -734,6 +762,7 @@ scenarios:
     mcp: [mcp-azure, mcp-github, github-copilot-modernization]
     phases:
       - name: Assess
+        stage: plan
         lead: architect
         goal: Decide what to move, how, and in what order, from evidence.
         steps:
@@ -755,6 +784,7 @@ scenarios:
             output: A phased roadmap with releasable slices.
         gate: The business accepts the slices and their order.
       - name: Build a safety net
+        stage: test
         lead: developer
         goal: Make behaviour changes visible before changing anything.
         steps:
@@ -768,6 +798,7 @@ scenarios:
             output: A baseline specification and tests.
         gate: The baseline runs green against the current system.
       - name: Upgrade and prepare for Azure
+        stage: build
         lead: developer
         goal: Change the platform, not the behaviour.
         steps:
@@ -785,6 +816,7 @@ scenarios:
             output: A deployment-ready project.
         gate: The baseline tests pass on the upgraded build.
       - name: Release in slices
+        stage: release
         lead: devops
         goal: Move traffic a slice at a time with a rehearsed rollback.
         steps:
@@ -802,6 +834,7 @@ scenarios:
             output: A pass or fail report against the baseline.
         gate: The baseline passes in staging and rollback has been rehearsed.
       - name: Cut over and switch off
+        stage: operate
         lead: devops
         goal: Run on Azure with confidence, then retire the old servers.
         steps:
@@ -854,6 +887,7 @@ scenarios:
     mcp: [canvas-apps, power-automate]
     phases:
       - name: Triage the portfolio
+        stage: plan
         lead: architect
         goal: Decide the fate of every form before migrating any.
         steps:
@@ -871,6 +905,7 @@ scenarios:
             output: Target patterns and a wave plan.
         gate: Every form has a decision and an owner.
       - name: Move the data
+        stage: build
         lead: lowcode
         goal: Get records into Dataverse with security and audit.
         steps:
@@ -886,6 +921,7 @@ scenarios:
             output: Updated Power Fx that uses Dataverse.
         gate: Migrated data reconciles with the source.
       - name: Rebuild the forms
+        stage: build
         lead: lowcode
         goal: Keep the rules people rely on, lose the technology.
         steps:
@@ -905,6 +941,7 @@ scenarios:
             output: A cloud flow in the solution.
         gate: Form owners sign off each app in test.
       - name: Review and release
+        stage: release
         lead: lowcode
         goal: Ship each wave as managed solutions under governance.
         steps:
@@ -924,6 +961,7 @@ scenarios:
             output: Governance settings and a maker guide.
         gate: Each wave is deployed as managed solutions.
       - name: Bring people along
+        stage: operate
         lead: lowcode
         goal: Make sure staff use the new apps, and switch off the old forms.
         steps:
@@ -969,6 +1007,7 @@ scenarios:
     mcp: [mcp-azure-devops]
     phases:
       - name: Plan the change
+        stage: plan
         lead: developer
         goal: Apply known guidance before writing code.
         steps:
@@ -984,6 +1023,7 @@ scenarios:
             output: An answer with exact citations.
         gate: The plan names the events and permissions it will use.
       - name: Review every change
+        stage: test
         lead: developer
         goal: Consistent reviews, whoever is on the rota.
         steps:
@@ -997,6 +1037,7 @@ scenarios:
             output: Review comments graded by severity.
         gate: No blocking findings at merge.
       - name: Standardise the pipeline
+        stage: release
         lead: devops
         goal: Every extension builds, tests and is reviewed the same way.
         steps:
@@ -1014,6 +1055,7 @@ scenarios:
             output: Policies and an audit of exceptions.
         gate: All extensions build from the template.
       - name: Release
+        stage: release
         lead: devops
         goal: Ship with notes customers understand, ahead of each update.
         steps:
@@ -1062,6 +1104,7 @@ scenarios:
     mcp: [canvas-apps, model-apps, power-automate]
     phases:
       - name: Shape the solution
+        stage: design
         lead: architect
         goal: Choose the right mix of low-code and pro-code before building.
         steps:
@@ -1080,6 +1123,7 @@ scenarios:
             output: A working agreement and an owner for each part.
         gate: IT approves the architecture and licensing.
       - name: Set up governed environments
+        stage: secure
         lead: lowcode
         goal: Give makers a safe place to build.
         steps:
@@ -1095,6 +1139,7 @@ scenarios:
             output: A solution ready for components.
         gate: Security approves the DLP policy.
       - name: Model the data
+        stage: design
         lead: lowcode
         goal: A data model the plants agree on, secured by plant.
         steps:
@@ -1108,6 +1153,7 @@ scenarios:
             output: Roles and business units.
         gate: Plant leads review the data model.
       - name: Build the apps and flows
+        stage: build
         lead: lowcode
         goal: Apps that work on the shop floor and a flow that acts on critical findings.
         steps:
@@ -1129,6 +1175,7 @@ scenarios:
             output: A cloud flow in the solution.
         gate: Plant leads accept the apps in test.
       - name: Review and release
+        stage: release
         lead: developer
         goal: Ship like any other enterprise application.
         steps:
@@ -1183,6 +1230,7 @@ scenarios:
     mcp: [fabric-skills, powerbi-authoring]
     phases:
       - name: Plan and size
+        stage: plan
         lead: architect
         goal: Know the cost and the shape before building.
         steps:
@@ -1200,6 +1248,7 @@ scenarios:
             output: Two ADRs.
         gate: The capacity budget is approved.
       - name: Build the medallion
+        stage: build
         lead: data
         goal: One trusted path from source to gold.
         steps:
@@ -1221,6 +1270,7 @@ scenarios:
             output: Fabric pipelines with connections.
         gate: Gold tables reconcile with the finance ledger.
       - name: Model and report
+        stage: build
         lead: data
         goal: One version of revenue.
         steps:
@@ -1234,6 +1284,7 @@ scenarios:
             output: A report in source control.
         gate: Finance certifies the Revenue model.
       - name: Promote with ALM
+        stage: release
         lead: devops
         goal: Changes reach production only through Git and pipelines.
         steps:
@@ -1247,6 +1298,7 @@ scenarios:
             output: A deployment pipeline with rules.
         gate: Production changes arrive only through the deployment pipeline.
       - name: Govern
+        stage: secure
         lead: data
         goal: Every important item has an owner and the right restrictions.
         steps:
@@ -1297,6 +1349,7 @@ scenarios:
     mcp: [power-automate]
     phases:
       - name: Design the agent
+        stage: design
         lead: lowcode
         goal: Agree scope, success measures and controls up front.
         steps:
@@ -1315,6 +1368,7 @@ scenarios:
             output: Threats and the controls to build in.
         gate: Security agrees the controls.
       - name: Prepare the knowledge
+        stage: build
         lead: lowcode
         goal: Ground the agent only on current, correctly shared content.
         steps:
@@ -1332,6 +1386,7 @@ scenarios:
             output: Items to fix, grouped by owner.
         gate: Site owners fix oversharing and retire stale pages.
       - name: Build
+        stage: build
         lead: lowcode
         goal: Build the agent as source files you can review.
         steps:
@@ -1359,6 +1414,7 @@ scenarios:
             output: Diagnostics to fix before publishing.
         gate: The agent validates and pushes cleanly.
       - name: Evaluate
+        stage: test
         lead: lowcode
         goal: Prove answer quality with evidence, not demos.
         steps:
@@ -1376,6 +1432,7 @@ scenarios:
             output: A fix list.
         gate: Answer quality meets the bar agreed in design.
       - name: Govern and launch
+        stage: release
         lead: security
         goal: Launch inside the tenant's rules.
         steps:
@@ -1425,6 +1482,7 @@ scenarios:
     mcp: [mcp-azure]
     phases:
       - name: Design
+        stage: design
         lead: architect
         goal: Agree what the agent may do before building it.
         steps:
@@ -1440,6 +1498,7 @@ scenarios:
             output: Rated threats and the required controls.
         gate: The CISO accepts the control set.
       - name: Give it an identity
+        stage: secure
         lead: security
         goal: The agent is accountable on its own, not through a borrowed account.
         steps:
@@ -1459,6 +1518,7 @@ scenarios:
             output: Identity configuration for review.
         gate: The agent runs under its own identity with least privilege.
       - name: Add tools and controls
+        stage: build
         lead: developer
         goal: Give the agent the context it needs, with the controls on.
         steps:
@@ -1480,6 +1540,7 @@ scenarios:
             output: A validation report and fixes.
         gate: DLP blocks the test prompts and traces appear in the dashboard.
       - name: Test and release
+        stage: test
         lead: developer
         goal: Ship a reviewed, attested build to a pilot group.
         steps:
@@ -1532,6 +1593,7 @@ scenarios:
     mcp: [mcp-azure, mcp-azure-devops, aks-skills]
     phases:
       - name: Triage
+        stage: operate
         lead: devops
         goal: Know what is broken and how badly.
         steps:
@@ -1555,6 +1617,7 @@ scenarios:
             output: Queries and charts for the incident record.
         gate: Severity set, incident commander named, hypothesis agreed.
       - name: Coordinate
+        stage: operate
         lead: devops
         goal: One record, one timeline, regular updates.
         steps:
@@ -1570,6 +1633,7 @@ scenarios:
             output: The suspect release and its changes.
         gate: Stakeholders get an update every 30 minutes.
       - name: Mitigate and verify
+        stage: operate
         lead: developer
         goal: Restore service safely, and prove it.
         steps:
@@ -1585,6 +1649,7 @@ scenarios:
             output: Evidence that the fix worked, or that it did not.
         gate: Latency and error rate stay within SLO for 60 minutes.
       - name: Learn
+        stage: optimise
         lead: devops
         goal: Make sure it does not happen the same way twice.
         steps:
@@ -1633,6 +1698,7 @@ scenarios:
     mcp: [azure-cost, azure-advisor, mcp-azure-devops]
     phases:
       - name: Baseline
+        stage: operate
         lead: architect
         goal: Agree the numbers before arguing about them.
         steps:
@@ -1648,6 +1714,7 @@ scenarios:
             output: A health check with gaps.
         gate: Finance agrees the baseline.
       - name: Find savings
+        stage: optimise
         lead: devops
         goal: Find savings with the risk of each one stated.
         steps:
@@ -1665,6 +1732,7 @@ scenarios:
             output: Cluster changes with expected savings.
         gate: Each saving has an owner and a risk rating.
       - name: Decide
+        stage: plan
         lead: architect
         goal: Do not trade reliability for savings by accident.
         steps:
@@ -1680,6 +1748,7 @@ scenarios:
             output: An ADR for finance and audit.
         gate: Finance and the architecture board approve.
       - name: Deliver
+        stage: build
         lead: devops
         goal: Make the changes through the normal delivery path.
         steps:
@@ -1695,6 +1764,7 @@ scenarios:
             output: Approved, consistent changes.
         gate: Savings are tracked against plan every sprint.
       - name: Govern
+        stage: optimise
         lead: architect
         goal: Keep new spend owned and predictable.
         steps:
@@ -1745,6 +1815,7 @@ scenarios:
     mcp: []
     phases:
       - name: Set up safely
+        stage: secure
         lead: architect
         goal: Agree the controls before analysts use real documents.
         steps:
@@ -1844,6 +1915,7 @@ scenarios:
     mcp: []
     phases:
       - name: Approve the data flow
+        stage: secure
         lead: security
         goal: PHI controls agreed before any real record is used.
         steps:
@@ -1945,6 +2017,7 @@ scenarios:
     mcp: [power-automate]
     phases:
       - name: Connect to the plant systems
+        stage: build
         lead: architect
         goal: Decide how the skills reach plant data, and who owns each link.
         steps:
